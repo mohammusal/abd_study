@@ -91,6 +91,14 @@ The blue text is from VS Code. It is not your program. You can ignore it.
 
 The **debugger** runs the code slowly, one line at a time.
 
+<figure class="lab-media">
+  <video class="lab-video" controls muted playsinline preload="metadata"
+         poster="../../assets/start/debug-poster.png"
+         aria-label="Video: add a red dot, press F5, then press F10 and watch i change from 1 to 3">
+    <source src="../../assets/start/debug.mp4" type="video/mp4">
+  </video>
+</figure>
+
 1. Click to the left of line number **9**. A **red dot** appears. The program will stop there.
 2. Press ++f5++. The yellow line is the line that runs **next**.
 3. Look at `i` on the left, under **Variables**.

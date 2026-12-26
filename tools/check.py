@@ -281,6 +281,14 @@ def check_lab(lab: dict) -> list[str]:
     lines = text.split("\n")
     if not 1 <= lab["watch"]["line"] <= len(lines) or lab["watch"]["has"] not in lines[lab["watch"]["line"] - 1]:
         fail(f"watch line {lab['watch']['line']} does not contain {lab['watch']['has']!r}")
+    if lab.get("trace"):
+        printed = " ".join(re.findall(r"`([^`]+)`", lab["trace"]))
+        if printed.split() != lab["output"].split():
+            fail(f"trace table prints {printed!r}, the program prints {tidy(lab['output'])!r}")
+    if lab.get("video"):
+        for end in (".mp4", "-poster.png"):
+            if not (ROOT / "docs/assets" / (lab["video"]["file"] + end)).is_file():
+                fail(f"video file {lab['video']['file']}{end} not found")
     return bad
 
 
@@ -330,6 +338,23 @@ def answer_md(q: dict, title: str, drawer: bool = True) -> str:
     return f"**{title}** {text}\n"
 
 
+def lab_extra(lab: dict) -> str:
+    """The trace table and the debugger video, for labs that have them."""
+    text = f"\n\n{lab['trace'].strip()}" if lab.get("trace") else ""
+    if lab.get("video"):
+        src = f"../assets/{lab['video']['file']}"
+        text += f"""
+
+<figure class="lab-media">
+  <video class="lab-video" controls muted playsinline preload="metadata"
+         poster="{src}-poster.png"
+         aria-label="{lab['video']['label']}">
+    <source src="{src}.mp4" type="video/mp4">
+  </video>
+</figure>"""
+    return text
+
+
 def lab_md(lab: dict) -> str:
     name = lab["file"]
     out = [f"**Lab file:** `{name}`", "", "```cpp linenums=\"1\"", f'--8<-- "labs/{name}"', "```", ""]
@@ -349,7 +374,7 @@ def lab_md(lab: dict) -> str:
     out += ["1. **Predict** the output. Write it on paper.", "2. **Run** it with ++f5++. Were you right? Take 1 point.",
             f"3. **Watch** it: put a red dot on line {watch['line']}. Press ++f5++, then ++f10++ again and again. "
             f"Look at {watch['vars']} on the left.", "",
-            '??? example "Show the real output"', indent(f"```text\n{tidy(lab['output'])}\n```\n\n{lab['why'].strip()}"), "",
+            '??? example "Show the real output"', indent(f"```text\n{tidy(lab['output'])}\n```\n\n{lab['why'].strip()}{lab_extra(lab)}"), "",
             '!!! try-it "Change and observe"']
     rows = []
     for n, change in enumerate(lab["changes"], 1):

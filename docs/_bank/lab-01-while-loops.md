@@ -15,6 +15,21 @@
 
     `i` goes 1, 3, 5, 7. The test `7 <= 5` is false, so the loop stops. `i` keeps the value 7.
 
+    | Round | i | i <= 5 ? | Prints | i after |
+    | --- | --- | --- | --- | --- |
+    | 1 | 1 | true | `1` | 3 |
+    | 2 | 3 | true | `3` | 5 |
+    | 3 | 5 | true | `5` | 7 |
+    | - | 7 | false | `end 7` | 7 |
+
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../assets/loops/while-poster.png"
+             aria-label="Video: press F10 and watch i go 1, 3, 5, 7">
+        <source src="../assets/loops/while.mp4" type="video/mp4">
+      </video>
+    </figure>
+
 !!! try-it "Change and observe"
     **Change 1.** Make `i <= 5` into `i < 5`
 
