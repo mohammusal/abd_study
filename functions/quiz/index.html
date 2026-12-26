@@ -1766,7 +1766,8 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">A strange one: <code>x + fun(++x)</code></p>
-<p>C++ does not say which side goes first. Two computers can print two answers. If you see it in class, ask your teacher which answer is wanted.</p>
+<p>C++ does not say which side goes first. Two computers can print two answers. Do not write code like this.</p>
+<p>In your slides, <code>fun</code> stops and gives back <code>x</code> when <code>x &gt; 4</code>. There, <code>++x</code> goes first. So <code>fun(1)</code> is 2 + 3 + 4 + 5 + 5 = <strong>19</strong>. With <code>x + fun(x + 1)</code> it is always 15.</p>
 </div>
 <h2 id="quiz">Quiz<a class="headerlink" href="#quiz" title="Permanent link">¶</a></h2>
 <p>10 questions. Take 25 minutes. Draw the boxes for each call.</p>

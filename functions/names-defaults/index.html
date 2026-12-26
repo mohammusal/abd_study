@@ -1840,6 +1840,36 @@
 </code></pre></div>
 <p>A <code>static</code> box is made one time and keeps its value. The second call goes from 6 to 7.</p>
 </details>
+<div class="admonition tip">
+<p class="admonition-title">Extra { } inside a function</p>
+<p>An <code>int x</code> inside <code>{ }</code> is a new box. It is gone after the <code>}</code>. With no <code>int</code>, you use the box outside.</p>
+</div>
+<p><strong>Quick check.</strong> What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="w">    </span><span class="n">x</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="n">y</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>21 7 21 7</code></li>
+<li><strong>B.</strong> <code>21 7 3 6</code></li>
+<li><strong>C.</strong> <code>4 7 4 7</code></li>
+<li><strong>D.</strong> <code>21 7 3 7</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>D.</strong> <code>21 7 3 7</code></p>
+<p><code>int x</code> makes a new box inside the <code>{ }</code>. <code>y</code> has no <code>int</code> there, so the real <code>y</code> changes.</p>
+<ul>
+<li><strong>A:</strong> The box with 21 is gone after the <code>}</code>. The first <code>x</code> is still 3.</li>
+<li><strong>B:</strong> There is only one <code>y</code>. It stays 7.</li>
+<li><strong>C:</strong> <code>x++</code> changes the new box with 20, not the box with 3.</li>
+</ul>
+</details>
 <h2 id="default-values">Default values<a class="headerlink" href="#default-values" title="Permanent link">¶</a></h2>
 <p class="exam-line"><strong>Exam:</strong> A call has fewer inputs than the function.</p>
 
