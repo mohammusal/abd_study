@@ -1,0 +1,283 @@
+/* ==========================================================================
+   C++ Exam Trainer: colours and layout
+   ========================================================================== */
+
+.md-typeset__table {
+    min-width: 100%;
+}
+
+.md-typeset table:not([class]) {
+    display: table;
+}
+
+.md-grid {
+    max-width: 1800px;
+}
+
+:root {
+    --md-primary-fg-color: #0b172c;
+    --md-accent-fg-color: #00bdeb;
+}
+
+[data-md-color-scheme="default"] {
+    --md-typeset-a-color: #3a7fff;
+    --md-accent-fg-color: #00bdeb;
+}
+
+[data-md-color-scheme="slate"] {
+    --md-typeset-a-color: #3a7fff;
+    --md-accent-fg-color: #00bdeb;
+}
+
+.max-code-height pre > code {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Inline code pill polish (light & dark mode) */
+.md-typeset :not(pre) > code {
+    font-size: .84em;
+    padding: .1em .42em;
+    border-radius: 4px;
+    border: 1px solid rgba(11, 23, 44, .12);
+    background-color: rgba(0, 189, 235, .07);
+    color: #0b172c;
+}
+
+[data-md-color-scheme="slate"] .md-typeset :not(pre) > code {
+    border-color: rgba(255, 255, 255, .14);
+    background-color: rgba(0, 189, 235, .12);
+    color: #e6f4fa;
+}
+
+/* ==========================================================================
+   Pictures and videos
+   ========================================================================== */
+
+.md-typeset figure.lab-media {
+    margin: 1rem 0 1.25rem;
+    text-align: left;
+}
+
+.md-typeset video.lab-video {
+    width: 100%;
+    max-width: 1150px;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    border: 1px solid rgba(11, 23, 44, .14);
+    box-shadow: 0 4px 16px rgba(11, 23, 44, .08);
+    background-color: #111622;
+}
+
+.md-typeset img.lab-shot {
+    border-radius: 8px;
+    border: 1px solid rgba(11, 23, 44, .14);
+    box-shadow: 0 4px 16px rgba(11, 23, 44, .08);
+    cursor: zoom-in;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.md-typeset img.lab-shot:hover {
+    transform: translateY(-2px);
+    border-color: rgba(109, 40, 217, .38);
+    box-shadow: 0 8px 24px rgba(11, 23, 44, .14);
+}
+
+.md-typeset img.lab-diagram {
+    border-radius: 10px;
+    border: 1px solid rgba(11, 23, 44, .12);
+    box-shadow: 0 4px 14px rgba(11, 23, 44, .06);
+    background-color: #ffffff;
+}
+
+[data-md-color-scheme="slate"] .md-typeset video.lab-video,
+[data-md-color-scheme="slate"] .md-typeset img.lab-shot {
+    border-color: rgba(255, 255, 255, .14);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .42);
+}
+
+[data-md-color-scheme="slate"] .md-typeset img.lab-shot:hover {
+    border-color: rgba(167, 139, 250, .52);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .55);
+}
+
+[data-md-color-scheme="slate"] .md-typeset img.lab-diagram {
+    border-color: rgba(255, 255, 255, .16);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .38);
+}
+
+/* Step & stability cue pill badges */
+.md-typeset .lab-step-cue {
+    margin: -.4rem 0 .85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    align-items: center;
+}
+
+.md-typeset .lab-step-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: .16rem .62rem;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: #5b21b6;
+    background-color: rgba(109, 40, 217, .09);
+    border: 1px solid rgba(109, 40, 217, .24);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .lab-step-tag {
+    color: #ddd6fe;
+    background-color: rgba(167, 139, 250, .15);
+    border-color: rgba(167, 139, 250, .34);
+}
+
+.md-typeset .lab-meta-line {
+    font-size: .82rem;
+    color: var(--md-default-fg-color--light);
+    margin: -.35rem 0 1rem;
+}
+
+/* ==========================================================================
+   Callout: class code versus modern code
+   ========================================================================== */
+
+/* Amber callout: old or unsafe class code */
+.md-typeset .admonition.class-code,
+.md-typeset details.class-code {
+    border-color: #d97706;
+}
+
+.md-typeset .class-code > .admonition-title,
+.md-typeset .class-code > summary {
+    background-color: rgba(217, 119, 6, .10);
+    border-color: #d97706;
+}
+
+.md-typeset .class-code > .admonition-title::before,
+.md-typeset .class-code > summary::before {
+    background-color: #d97706;
+    -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 14h-2V9h2m0 9h-2v-2h2M1 21h22L12 2 1 21Z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 14h-2V9h2m0 9h-2v-2h2M1 21h22L12 2 1 21Z'/%3E%3C/svg%3E");
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.class-code,
+[data-md-color-scheme="slate"] .md-typeset details.class-code {
+    border-color: #fbbf24;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .class-code > .admonition-title,
+[data-md-color-scheme="slate"] .md-typeset .class-code > summary {
+    background-color: rgba(251, 191, 36, .14);
+    border-color: #fbbf24;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .class-code > .admonition-title::before,
+[data-md-color-scheme="slate"] .md-typeset .class-code > summary::before {
+    background-color: #fbbf24;
+}
+
+/* ==========================================================================
+   Callout: change and observe
+   ========================================================================== */
+
+/* Emerald callout: Try it — change one line and predict */
+.md-typeset .admonition.try-it,
+.md-typeset details.try-it {
+    border-color: #059669;
+}
+
+.md-typeset .try-it > .admonition-title,
+.md-typeset .try-it > summary {
+    background-color: rgba(5, 150, 105, .09);
+    border-color: #059669;
+}
+
+.md-typeset .try-it > .admonition-title::before,
+.md-typeset .try-it > summary::before {
+    background-color: #059669;
+    -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v2h1v14a4 4 0 0 0 4 4 4 4 0 0 0 4-4V4h1V2H7m4 14c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1m2-4c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1m1-5h-4V4h4v3Z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v2h1v14a4 4 0 0 0 4 4 4 4 0 0 0 4-4V4h1V2H7m4 14c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1m2-4c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1m1-5h-4V4h4v3Z'/%3E%3C/svg%3E");
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.try-it,
+[data-md-color-scheme="slate"] .md-typeset details.try-it {
+    border-color: #34d399;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .try-it > .admonition-title,
+[data-md-color-scheme="slate"] .md-typeset .try-it > summary {
+    background-color: rgba(52, 211, 153, .14);
+    border-color: #34d399;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .try-it > .admonition-title::before,
+[data-md-color-scheme="slate"] .md-typeset .try-it > summary::before {
+    background-color: #34d399;
+}
+
+/* ==========================================================================
+   Small helpers for lessons
+   ========================================================================== */
+
+/* One-line exam link at the start of each idea */
+.md-typeset .exam-line {
+    margin: -.3rem 0 1rem;
+    padding: .3rem .8rem;
+    border-left: 3px solid #6d28d9;
+    background-color: rgba(109, 40, 217, .06);
+    font-size: .8rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .exam-line {
+    border-color: #a78bfa;
+    background-color: rgba(167, 139, 250, .12);
+}
+
+/* Place to write a prediction */
+.md-typeset .predict {
+    display: inline-block;
+    min-width: 9rem;
+    border-bottom: 2px dotted currentColor;
+    opacity: .55;
+}
+
+/* Wide tables scroll inside the page on a phone */
+@media screen and (max-width: 600px) {
+    .md-typeset table:not([class]) {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* Blank trace sheet */
+.md-typeset table.trace-sheet {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.md-typeset table.trace-sheet th,
+.md-typeset table.trace-sheet td {
+    border: 1px solid #64748b;
+    height: 1.55rem;
+    padding: .15rem .4rem;
+}
+
+@media print {
+    .md-header, .md-tabs, .md-sidebar, .md-footer, .md-top, .no-print, .headerlink {
+        display: none !important;
+    }
+    .md-main__inner, .md-content__inner { margin: 0; padding: 0; }
+    .md-content__inner::before { display: none; }
+    .md-typeset table.trace-sheet { margin: .3rem 0 .9rem; page-break-inside: avoid; }
+    .md-typeset table.trace-sheet th,
+    .md-typeset table.trace-sheet td { height: 1.3rem; }
+    .md-typeset h1 { margin: 0 0 .6rem; }
+}
+
+@page { margin: 14mm; }

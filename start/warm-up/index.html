@@ -1,0 +1,1591 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Short lessons, clear pictures and tiny C++ programs for a first-year exam.">
+      
+      
+      
+        <link rel="canonical" href="https://mohammusal.github.io/abd_study/start/warm-up/">
+      
+      
+        <link rel="prev" href="../setup/">
+      
+      
+        <link rel="next" href="../how-to-trace/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Warm-Up - C++ Exam Trainer</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#warm-up" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="C++ Exam Trainer" class="md-header__button md-logo" aria-label="C++ Exam Trainer" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 3a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2H3v2h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2v-2H8v-5a2 2 0 0 0-2-2 2 2 0 0 0 2-2V5h2V3m6 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1v2h-1a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2v-2h2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5h-2V3z"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C++ Exam Trainer
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Warm-Up
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mohammusal/abd_study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    mohammusal/abd_study
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+  Start Here
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../loops/" class="md-tabs__link">
+          
+  
+  
+  Loops
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../functions/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Functions (soon)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../recursion/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Recursion (soon)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../arrays/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Arrays (soon)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../pointers/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Pointers (soon)
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../mock/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Mock Exams (soon)
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="C++ Exam Trainer" class="md-nav__button md-logo" aria-label="C++ Exam Trainer" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8 3a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2H3v2h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2v-2H8v-5a2 2 0 0 0-2-2 2 2 0 0 0 2-2V5h2V3m6 0a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1v2h-1a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2v-2h2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5h-2V3z"></path></svg>
+
+    </a>
+    C++ Exam Trainer
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mohammusal/abd_study" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    mohammusal/abd_study
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start Here
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start Here
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6-Day Plan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set Up VS Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Warm-Up
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Warm-Up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#short-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Short notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#old-class-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Old class code
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-to-trace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to Trace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trace-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trace Sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loops
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Loops
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../loops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Three Loops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../loops/stop-skip-nest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stop, Skip, Nest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../loops/quiz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Traps and Quiz
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Functions (soon)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recursion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursion (soon)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../arrays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arrays (soon)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pointers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pointers (soon)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mock/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mock Exams (soon)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#short-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Short notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#old-class-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Old class code
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="warm-up">Warm-Up<a class="headerlink" href="#warm-up" title="Permanent link">¶</a></h1>
+<p>15 quick questions on what you already know. Take 30 minutes.</p>
+<ul>
+<li>Write your answer first. Then open the answer.</li>
+<li><strong>12 or more right?</strong> Great. Go to <a href="../how-to-trace/">How to Trace</a>.</li>
+<li><strong>Wrong answer?</strong> Read only the note it links to.</li>
+</ul>
+<h3 id="question-1">Question 1<a class="headerlink" href="#question-1" title="Permanent link">¶</a></h3>
+<p>What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>4</code></li>
+<li><strong>B.</strong> <code>4.5</code></li>
+<li><strong>C.</strong> <code>3</code></li>
+<li><strong>D.</strong> <code>5</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>A.</strong> <code>4</code></p>
+<p><code>7 / 2</code> is 3, and <code>7 % 2</code> is 1. 3 + 1 = 4. <a href="#note-1">Read note 1</a></p>
+<ul>
+<li><strong>B:</strong> Two <code>int</code> numbers give an <code>int</code>. There is no <code>.5</code>.</li>
+<li><strong>C:</strong> You forgot to add the rest, which is 1.</li>
+<li><strong>D:</strong> <code>7 / 2</code> is cut to 3, not rounded to 4.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-2">Question 2<a class="headerlink" href="#question-2" title="Permanent link">¶</a></h3>
+<p>What is the data type of <code>5 / 2.0</code>?</p>
+<ul>
+<li><strong>A.</strong> <code>int</code></li>
+<li><strong>B.</strong> <code>float</code></li>
+<li><strong>C.</strong> <code>double</code></li>
+<li><strong>D.</strong> <code>bool</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>C.</strong> <code>double</code></p>
+<p>One side is a <code>double</code>, so the result is a <code>double</code>. <a href="#note-2">Read note 2</a></p>
+<ul>
+<li><strong>A:</strong> This is true for <code>5 / 2</code>. Look at the <code>.0</code>.</li>
+<li><strong>B:</strong> <code>2.0</code> is a <code>double</code>. <code>2.0f</code> is a <code>float</code>.</li>
+<li><strong>D:</strong> This is a number, not a test.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-3">Question 3<a class="headerlink" href="#question-3" title="Permanent link">¶</a></h3>
+<p>What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.9</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">price</span><span class="p">;</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>3.9</code></li>
+<li><strong>B.</strong> <code>4</code></li>
+<li><strong>C.</strong> It does not compile</li>
+<li><strong>D.</strong> <code>3</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>D.</strong> <code>3</code></p>
+<p>An <code>int</code> cannot keep <code>.9</code>. C++ cuts it off. <a href="#note-3">Read note 3</a></p>
+<ul>
+<li><strong>A:</strong> <code>x</code> is an <code>int</code>. It has no decimal part.</li>
+<li><strong>B:</strong> C++ does not round here. It cuts.</li>
+<li><strong>C:</strong> This is allowed. C++ changes the value for you.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-4">Question 4<a class="headerlink" href="#question-4" title="Permanent link">¶</a></h3>
+<p>What is the data type of <code>'A' + 1</code>?</p>
+<ul>
+<li><strong>A.</strong> <code>char</code></li>
+<li><strong>B.</strong> <code>int</code></li>
+<li><strong>C.</strong> <code>string</code></li>
+<li><strong>D.</strong> <code>double</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>B.</strong> <code>int</code></p>
+<p>A <code>char</code> is a small number inside. In math it becomes an <code>int</code>: 65 + 1 = 66. <a href="#note-4">Read note 4</a></p>
+<ul>
+<li><strong>A:</strong> It is a <code>char</code> again only if you save it in a <code>char</code>.</li>
+<li><strong>C:</strong> <code>'A'</code> with single quotes is one <code>char</code>, not a string.</li>
+<li><strong>D:</strong> There is no decimal point here.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-5">Question 5<a class="headerlink" href="#question-5" title="Permanent link">¶</a></h3>
+<p>What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="o">++</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>6 8</code></li>
+<li><strong>B.</strong> <code>5 7</code></li>
+<li><strong>C.</strong> <code>6 7</code></li>
+<li><strong>D.</strong> <code>5 8</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>C.</strong> <code>6 7</code></p>
+<p><code>a++</code> gives the old value 5 first. Then <code>a</code> becomes 6. So <code>b</code> is 5 + 2. <a href="#note-5">Read note 5</a></p>
+<ul>
+<li><strong>A:</strong> This is true for <code>++a</code>. Here <code>++</code> comes after.</li>
+<li><strong>B:</strong> <code>a++</code> still changes <code>a</code> to 6.</li>
+<li><strong>D:</strong> Both parts are wrong. <code>a</code> changes, and <code>b</code> uses the old <code>a</code>.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-6">Question 6<a class="headerlink" href="#question-6" title="Permanent link">¶</a></h3>
+<p>What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>4</code></li>
+<li><strong>B.</strong> <code>0</code></li>
+<li><strong>C.</strong> <code>14</code></li>
+<li><strong>D.</strong> <code>10</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>A.</strong> <code>4</code></p>
+<p><code>*</code> and <code>%</code> go first, from left to right: 12, then 2. Then 2 + 2 = 4. <a href="#note-6">Read note 6</a></p>
+<ul>
+<li><strong>B:</strong> Do not add first. <code>+</code> waits.</li>
+<li><strong>C:</strong> You forgot <code>% 5</code>.</li>
+<li><strong>D:</strong> Go from left to right: <code>3 * 4</code> comes before <code>4 % 5</code>.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-7">Question 7<a class="headerlink" href="#question-7" title="Permanent link">¶</a></h3>
+<p>What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">fixed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">setprecision</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mf">3.14159</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>3.1</code></li>
+<li><strong>B.</strong> <code>3.14</code></li>
+<li><strong>C.</strong> <code>3.14159</code></li>
+<li><strong>D.</strong> <code>3.142</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>B.</strong> <code>3.14</code></p>
+<p>With <code>fixed</code>, the 2 means two digits after the point. <a href="#note-7">Read note 7</a></p>
+<ul>
+<li><strong>A:</strong> This happens without <code>fixed</code>. Then 2 means two digits in total.</li>
+<li><strong>C:</strong> <code>setprecision</code> changes how many digits you see.</li>
+<li><strong>D:</strong> This has three digits after the point.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-8">Question 8<a class="headerlink" href="#question-8" title="Permanent link">¶</a></h3>
+<p>What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">age</span><span class="p">;</span>
+<span class="kt">char</span><span class="w"> </span><span class="n">letter</span><span class="p">;</span>
+<span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">letter</span><span class="p">;</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">letter</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">age</span><span class="p">;</span>
+</code></pre></div>
+<p>The user types: <code>25x</code></p>
+<ul>
+<li><strong>A.</strong> <code>25 x</code></li>
+<li><strong>B.</strong> <code>2 5</code></li>
+<li><strong>C.</strong> <code>5 2</code></li>
+<li><strong>D.</strong> <code>x 25</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>D.</strong> <code>x 25</code></p>
+<p><code>cin</code> reads digits into <code>age</code> and stops at <code>x</code>. Then <code>x</code> goes into <code>letter</code>. <a href="#note-8">Read note 8</a></p>
+<ul>
+<li><strong>A:</strong> Look at the <code>cout</code> line. <code>letter</code> is printed first.</li>
+<li><strong>B:</strong> An <code>int</code> takes all the digits together: 25.</li>
+<li><strong>C:</strong> An <code>int</code> takes all the digits together: 25.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-9">Question 9<a class="headerlink" href="#question-9" title="Permanent link">¶</a></h3>
+<p>What does it print? Look at the <code>=</code></p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"yes"</span><span class="p">;</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"no"</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>no</code></li>
+<li><strong>B.</strong> <code>yes</code></li>
+<li><strong>C.</strong> It does not compile</li>
+<li><strong>D.</strong> <code>5</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>B.</strong> <code>yes</code></p>
+<p>One <code>=</code> saves 5 in <code>x</code>. The test is then 5, and any number except 0 is true. <a href="#note-9">Read note 9</a></p>
+<ul>
+<li><strong>A:</strong> This is true for <code>x == 5</code>, with two <code>=</code>.</li>
+<li><strong>C:</strong> It compiles, and it is a famous trap.</li>
+<li><strong>D:</strong> Nothing prints <code>x</code>.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-10">Question 10<a class="headerlink" href="#question-10" title="Permanent link">¶</a></h3>
+<p>What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>10</code></li>
+<li><strong>B.</strong> <code>truefalse</code></li>
+<li><strong>C.</strong> <code>11</code></li>
+<li><strong>D.</strong> <code>01</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>A.</strong> <code>10</code></p>
+<p><code>1 &lt; 10</code> is true and prints 1. <code>10 &lt; 5</code> is false and prints 0. <a href="#note-10">Read note 10</a></p>
+<ul>
+<li><strong>B:</strong> <code>cout</code> prints a test as 1 or 0, not as a word.</li>
+<li><strong>C:</strong> 10 is not less than 5, so the second test is 0.</li>
+<li><strong>D:</strong> The order is wrong. The first test is the true one.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-11">Question 11<a class="headerlink" href="#question-11" title="Permanent link">¶</a></h3>
+<p>What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span>
+<span class="w">        </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"A"</span><span class="p">;</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"B"</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>A</code></li>
+<li><strong>B.</strong> Nothing</li>
+<li><strong>C.</strong> <code>B</code></li>
+<li><strong>D.</strong> <code>AB</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>C.</strong> <code>B</code></p>
+<p><code>else</code> belongs to the nearest <code>if</code>, which is <code>a &gt; 5</code>. That is false, so it prints B. <a href="#note-11">Read note 11</a></p>
+<ul>
+<li><strong>A:</strong> 3 is not bigger than 5.</li>
+<li><strong>B:</strong> The spaces trick you. <code>else</code> belongs to the second <code>if</code>.</li>
+<li><strong>D:</strong> <code>if</code> and <code>else</code> never both run.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-12">Question 12<a class="headerlink" href="#question-12" title="Permanent link">¶</a></h3>
+<p>What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">day</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">1</span><span class="p">:</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"one "</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">2</span><span class="p">:</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"two "</span><span class="p">;</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="mi">3</span><span class="p">:</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"three "</span><span class="p">;</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="k">default</span><span class="o">:</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"other "</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>two</code></li>
+<li><strong>B.</strong> <code>two three</code></li>
+<li><strong>C.</strong> <code>one two three</code></li>
+<li><strong>D.</strong> <code>two three other</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>B.</strong> <code>two three</code></p>
+<p>It starts at <code>case 2</code>. There is no <code>break</code>, so it falls into <code>case 3</code>. <a href="#note-12">Read note 12</a></p>
+<ul>
+<li><strong>A:</strong> There is no <code>break</code> after <code>case 2</code>.</li>
+<li><strong>C:</strong> It jumps to <code>case 2</code>. It does not start at <code>case 1</code>.</li>
+<li><strong>D:</strong> The <code>break</code> in <code>case 3</code> stops it.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-13">Question 13<a class="headerlink" href="#question-13" title="Permanent link">¶</a></h3>
+<p>Which line has the error?</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">MAX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="n">MAX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MAX</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+</code></pre></div></td></tr></tbody></table></div>
+<ul>
+<li><strong>A.</strong> Line 1</li>
+<li><strong>B.</strong> Line 3</li>
+<li><strong>C.</strong> Line 4</li>
+<li><strong>D.</strong> Line 2</li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>D.</strong> Line 2</p>
+<p><code>const</code> means the value can never change. Line 2 tries to change it. <a href="#note-13">Read note 13</a></p>
+<ul>
+<li><strong>A:</strong> This is correct. A <code>const</code> gets its value here.</li>
+<li><strong>B:</strong> Reading <code>MAX</code> is fine. Only changing it is wrong.</li>
+<li><strong>C:</strong> This line is correct.</li>
+</ul>
+<p>Fixed code:</p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">MAX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MAX</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+</code></pre></div>
+</details>
+<hr>
+<h3 id="question-14">Question 14<a class="headerlink" href="#question-14" title="Permanent link">¶</a></h3>
+<p>What does it print? Look at every <code>;</code></p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"big"</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>big</code></li>
+<li><strong>B.</strong> Nothing</li>
+<li><strong>C.</strong> It does not compile</li>
+<li><strong>D.</strong> <code>2</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>A.</strong> <code>big</code></p>
+<p>The <code>;</code> ends the <code>if</code>. So the <code>cout</code> line always runs. <a href="#note-14">Read note 14</a></p>
+<ul>
+<li><strong>B:</strong> The <code>cout</code> line does not belong to the <code>if</code>.</li>
+<li><strong>C:</strong> It compiles. You may see only a warning.</li>
+<li><strong>D:</strong> Nothing prints <code>x</code>.</li>
+</ul>
+</details>
+<hr>
+<h3 id="question-15">Question 15<a class="headerlink" href="#question-15" title="Permanent link">¶</a></h3>
+<p>What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"A"</span><span class="p">;</span>
+<span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"B"</span><span class="p">;</span>
+<span class="k">else</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"C"</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>A</code></li>
+<li><strong>B.</strong> <code>C</code></li>
+<li><strong>C.</strong> <code>B</code></li>
+<li><strong>D.</strong> <code>AB</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>C.</strong> <code>B</code></p>
+<p><code>&amp;&amp;</code> needs both sides true, but 7 is odd. <code>||</code> needs only one true side, and <code>7 &gt; 5</code> is true. <a href="#note-15">Read note 15</a></p>
+<ul>
+<li><strong>A:</strong> <code>7 % 2</code> is 1, so the second side is false.</li>
+<li><strong>B:</strong> The second test is true, so <code>else</code> does not run.</li>
+<li><strong>D:</strong> In an <code>if / else if</code> list, only one part runs.</li>
+</ul>
+</details>
+<h2 id="short-notes">Short notes<a class="headerlink" href="#short-notes" title="Permanent link">¶</a></h2>
+<p>Open a note only if you need it.</p>
+<details class="note">
+<summary>Note 1: Whole-number division</summary>
+<p><a id="note-1"></a><code>7 / 2</code> is 3. Two <code>int</code> numbers give an <code>int</code>, so the rest is cut off. <code>7 % 2</code> gives the rest: 1.</p>
+</details>
+<details class="note">
+<summary>Note 2: When a double joins</summary>
+<p><a id="note-2"></a>If one side is a <code>double</code>, the result is a <code>double</code>. <code>5 / 2.0</code> is 2.5.</p>
+</details>
+<details class="note">
+<summary>Note 3: Saving a double in an int</summary>
+<p><a id="note-3"></a>The part after the point is cut off. <code>int x = 3.9;</code> keeps 3. C++ does not round.</p>
+</details>
+<details class="note">
+<summary>Note 4: A char is also a number</summary>
+<p><a id="note-4"></a><code>'A'</code> is 65 inside. <code>'A' + 1</code> is 66, an <code>int</code>. Save it in a <code>char</code> and it is <code>'B'</code>.</p>
+</details>
+<details class="note">
+<summary>Note 5: a++ and ++a</summary>
+<p><a id="note-5"></a><code>a++</code> uses the old value, then adds 1. <code>++a</code> adds 1, then uses the new value.</p>
+</details>
+<details class="note">
+<summary>Note 6: Which goes first</summary>
+<p><a id="note-6"></a>First <code>( )</code>. Then <code>*</code>, <code>/</code>, <code>%</code>, from left to right. Then <code>+</code> and <code>-</code>.</p>
+</details>
+<details class="note">
+<summary>Note 7: Digits after the point</summary>
+<p><a id="note-7"></a><code>fixed &lt;&lt; setprecision(2)</code> prints two digits after the point. Without <code>fixed</code>, the 2 counts all digits.</p>
+<div class="admonition class-code">
+<p class="admonition-title">Class code and modern code</p>
+<p>Some class slides show <code>setprecision</code> without <code>fixed</code> and still get two digits after the point. On your compiler, add <code>fixed</code>.</p>
+</div>
+</details>
+<details class="note">
+<summary>Note 8: How cin reads</summary>
+<p><a id="note-8"></a><code>cin &gt;&gt;</code> skips spaces. For an <code>int</code>, it reads digits and stops at the first other sign.</p>
+</details>
+<details class="note">
+<summary>Note 9: = and ==</summary>
+<p><a id="note-9"></a><code>=</code> saves a value. <code>==</code> asks if two values are equal. In a test you nearly always want <code>==</code>.</p>
+</details>
+<details class="note">
+<summary>Note 10: Tests are 1 or 0</summary>
+<p><a id="note-10"></a>True prints 1 and false prints 0. To test between two numbers, write <code>1 &lt; x &amp;&amp; x &lt; 5</code>. Never write <code>1 &lt; x &lt; 5</code>.</p>
+</details>
+<details class="note">
+<summary>Note 11: Which if gets the else</summary>
+<p><a id="note-11"></a><code>else</code> belongs to the nearest <code>if</code> above it. Spaces do not matter. Use <code>{ }</code> to be clear.</p>
+</details>
+<details class="note">
+<summary>Note 12: switch and break</summary>
+<p><a id="note-12"></a><code>switch</code> jumps to the right <code>case</code>. Then it runs down until it meets a <code>break</code>.</p>
+</details>
+<details class="note">
+<summary>Note 13: const</summary>
+<p><a id="note-13"></a>A <code>const</code> value is set one time. After that, no line can change it.</p>
+</details>
+<details class="note">
+<summary>Note 14: ; after if</summary>
+<p><a id="note-14"></a><code>if (test);</code> is a finished <code>if</code> that does nothing. The next line always runs.</p>
+</details>
+<details class="note">
+<summary>Note 15: &amp;&amp; and ||</summary>
+<p><a id="note-15"></a><code>&amp;&amp;</code> means and: both sides must be true. <code>||</code> means or: one true side is enough.</p>
+</details>
+<h2 id="old-class-code">Old class code<a class="headerlink" href="#old-class-code" title="Permanent link">¶</a></h2>
+<div class="admonition class-code">
+<p class="admonition-title">Class code and modern code</p>
+<p>Your class sheets use <code>#include &lt;iostream.h&gt;</code> and <code>void main()</code>. Your compiler does not accept them. Write <code>#include &lt;iostream&gt;</code>, <code>using namespace std;</code> and <code>int main()</code>.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../setup/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Set Up VS Code">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Set Up VS Code
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../how-to-trace/" class="md-footer__link md-footer__link--next" aria-label="Next: How to Trace">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                How to Trace
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.footer", "content.code.copy", "search.suggest"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
