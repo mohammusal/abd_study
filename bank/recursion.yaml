@@ -1,0 +1,353 @@
+# ---------------------------------------------------------------- in the lessons
+- id: recursion-before-1
+  group: lesson
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void f(int n) {
+        if (n == 0) return;
+        cout << n;
+        f(n - 2);
+    }
+    int main() {
+        f(6);
+    }
+  options: ["246", "6420", "642", "654321"]
+  answer: C
+  why: "It prints, then calls with 2 less: 6, 4, 2. At 0 it stops before the print."
+  wrong:
+    A: "The print is before the call. So the big number is first."
+    B: "At 0, `return` runs before `cout`."
+    D: "`n - 2` takes 2 away each time."
+
+- id: recursion-after-1
+  group: lesson
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void f(int n) {
+        if (n == 0) return;
+        f(n - 1);
+        cout << n * 2 << " ";
+    }
+    int main() {
+        f(3);
+    }
+  options: ["2 4 6", "6 4 2", "0 2 4 6", "6"]
+  answer: A
+  why: "The print waits for the smaller call. So `f(1)` prints first: 2, then 4, then 6."
+  wrong:
+    B: "This is the order when the print is before the call."
+    C: "`f(0)` stops at `return`. It prints nothing."
+    D: "Every call prints when it finishes, not only the first."
+
+- id: recursion-return-1
+  group: lesson
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int f(int n) {
+        if (n == 0) return 5;
+        return 2 + f(n - 1);
+    }
+    int main() {
+        cout << f(3);
+    }
+  options: ["6", "5", "13", "11"]
+  answer: D
+  why: "`f(0)` is 5. Coming back, each call adds 2: 7, 9, 11."
+  wrong:
+    A: "Do not forget the 5 from the last call."
+    B: "5 is only `f(0)`. Three calls add 2 each."
+    C: "`f(0)` gives 5. It does not add 2."
+
+- id: recursion-change-1
+  group: lesson
+  topic: recursion
+  kind: output
+  change: true
+  ask: "This code printed `10`. Then `n == 0` was changed to `n == 2`. What does it print now?"
+  code: |
+    int f(int n) {
+        if (n == 2) return 0;
+        return n + f(n - 1);
+    }
+    int main() {
+        cout << f(4);
+    }
+  options: ["10", "7", "9", "4"]
+  answer: B
+  why: "Now it stops at 2 and gives 0. So 4 + 3 + 0 = 7."
+  wrong:
+    A: "This is the old output: 4 + 3 + 2 + 1."
+    C: "At 2 it gives 0, not 2."
+    D: "`f(3)` adds 3 too."
+
+- id: recursion-digits-1
+  group: lesson
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void f(int n) {
+        cout << n % 10;
+        if (n >= 10) f(n / 10);
+    }
+    int main() {
+        f(123);
+    }
+  options: ["123", "6", "321", "3"]
+  answer: C
+  why: "`n % 10` is the last digit. So 3 is first, then 2 from 12, then 1."
+  wrong:
+    A: "The last digit is printed first."
+    B: "The digits are printed, not added."
+    D: "123 is bigger than 10, so it calls again."
+
+- id: recursion-type-1
+  group: lesson
+  topic: recursion
+  kind: type
+  ask: "The function is `int power(int b, int e)`. What is the data type of `power(2, 3) / 3`?"
+  setup: "int power(int b, int e);"
+  expr: "power(2, 3) / 3"
+  options: ["int", "double", "float", "bool"]
+  answer: A
+  why: "`int` divided by `int` is an `int`. 8 / 3 is 2."
+  wrong:
+    B: "For a `double`, one side must be a `double`, such as `3.0`."
+    C: "There is no `float` here."
+    D: "This is a number, not a test."
+
+# ------------------------------------------------------------------------- quiz
+- id: recursion-quiz-1
+  group: quiz
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void f(int n) {
+        if (n == 0) return;
+        cout << n;
+        f(n - 1);
+        cout << n;
+    }
+    int main() {
+        f(3);
+    }
+  options: ["332211", "321321", "321123", "321"]
+  answer: C
+  why: "Going down it prints 3, 2, 1. Coming back it prints 1, 2, 3."
+  wrong:
+    A: "The second print waits for the smaller call."
+    B: "Coming back, the smallest call finishes first."
+    D: "There is a print after the call too."
+
+- id: recursion-quiz-2
+  group: quiz
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int p(int b, int e) {
+        if (e == 0) return 1;
+        return b * p(b, e - 1);
+    }
+    int main() {
+        cout << p(2, 5);
+    }
+  options: ["10", "32", "16", "25"]
+  answer: B
+  why: "It multiplies by 2 five times: 2, 4, 8, 16, 32."
+  wrong:
+    A: "It is not 2 x 5. Each call multiplies by 2 again."
+    C: "This is 4 times. `e` goes 5, 4, 3, 2, 1."
+    D: "This is 5 x 5. The number that repeats is 2."
+
+- id: recursion-quiz-3
+  group: quiz
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int fib(int n) {
+        if (n <= 1) return n;
+        return fib(n - 1) + fib(n - 2);
+    }
+    int main() {
+        cout << fib(6);
+    }
+  options: ["13", "5", "9", "8"]
+  answer: D
+  why: "Start small: 0, 1, 1, 2, 3, 5, 8. Each number is the two before it, added."
+  wrong:
+    A: "This is `fib(7)`, one step too far."
+    B: "This is `fib(5)`, one step too early."
+    C: "This is 5 + 4. Those are the inputs, not the answers."
+
+- id: recursion-quiz-4
+  group: quiz
+  topic: recursion
+  kind: output
+  expect: unsafe
+  ask: "What happens when it runs?"
+  code: |
+    int f(int n) {
+        if (n == 0) return 0;
+        return 1 + f(n - 2);
+    }
+    int main() {
+        cout << f(5);
+    }
+  options: ["It never reaches 0, and it crashes", "It prints 3", "It prints 2", "It does not compile"]
+  answer: A
+  why: "`n` is 5, 3, 1, -1, -3... It jumps over 0. So the calls never stop."
+  wrong:
+    B: "This needs a stop at 1 or less, such as `n <= 0`."
+    C: "This is for `f(4)`: 4, 2, 0. But 5 is odd."
+    D: "The code is correct C++. The problem is in the idea."
+
+- id: recursion-quiz-5
+  group: quiz
+  topic: recursion
+  kind: output
+  change: true
+  ask: "This code printed `1234`. Then `cout` was moved above the call. What does it print now?"
+  code: |
+    void f(int n) {
+        if (n == 0) return;
+        cout << n;
+        f(n - 1);
+    }
+    int main() {
+        f(4);
+    }
+  options: ["1234", "4321", "43210", "4"]
+  answer: B
+  why: "Now each call prints before the smaller call. So 4 is first."
+  wrong:
+    A: "This is the old output, with the print after the call."
+    C: "At 0 it stops before the print."
+    D: "The calls still happen: 3, 2 and 1 print too."
+
+- id: recursion-quiz-6
+  group: quiz
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int f(int a, int b) {
+        if (a < b) return a;
+        return f(a - b, b);
+    }
+    int main() {
+        cout << f(17, 5);
+    }
+  options: ["3", "12", "2", "0"]
+  answer: C
+  why: "`a` is 17, 12, 7, 2. Now `2 < 5` is true, so it gives back 2. It is the same as `17 % 5`."
+  wrong:
+    A: "3 is how many times it takes 5 away."
+    B: "12 is not less than 5. It goes on."
+    D: "It stops at 2, before 0."
+
+- id: recursion-quiz-7
+  group: quiz
+  topic: recursion
+  kind: error
+  line: 2
+  ask: "Which line has the error?"
+  code: |
+    int sum(int n) {
+        if (n == 0) return;
+        return n + sum(n - 1);
+    }
+    int main() {
+        cout << sum(3);
+    }
+  fixed: |
+    int sum(int n) {
+        if (n == 0) return 0;
+        return n + sum(n - 1);
+    }
+    int main() {
+        cout << sum(3);
+    }
+  options: ["Line 1", "Line 3", "Line 6", "Line 2"]
+  answer: D
+  why: "The function is `int`. So every `return` must give back a number."
+  wrong:
+    A: "This line is correct."
+    B: "This line is correct. The next call is smaller."
+    C: "This line is correct. It prints the answer."
+
+- id: recursion-quiz-8
+  group: quiz
+  topic: recursion
+  kind: error
+  expect: unsafe
+  line: 3
+  ask: "It compiles, but it crashes. Which line is wrong?"
+  code: |
+    int fact(int n) {
+        if (n <= 1) return 1;
+        return n * fact(n);
+    }
+    int main() {
+        cout << fact(4);
+    }
+  fixed: |
+    int fact(int n) {
+        if (n <= 1) return 1;
+        return n * fact(n - 1);
+    }
+    int main() {
+        cout << fact(4);
+    }
+  options: ["Line 3", "Line 2", "Line 1", "Line 6"]
+  answer: A
+  why: "`fact(n)` calls with the same number. It must be smaller: `n - 1`."
+  wrong:
+    B: "This is a good stop. But `n` never gets there."
+    C: "This line is correct."
+    D: "4 is a fine input."
+
+- id: recursion-quiz-9
+  group: quiz
+  topic: recursion
+  kind: type
+  ask: "`bool isEven(int n)` calls itself. What is the data type of `isEven(n - 2)`?"
+  setup: "bool isEven(int n); int n = 8;"
+  expr: "isEven(n - 2)"
+  options: ["int", "char", "bool", "void"]
+  answer: C
+  why: "Every call of the function gives back the same type: `bool`."
+  wrong:
+    A: "`n - 2` is an `int`. But the question is about the whole call."
+    B: "There is no letter here."
+    D: "Something comes back: true or false."
+
+- id: recursion-quiz-10
+  group: quiz
+  topic: recursion
+  kind: same
+  goal: "123"
+  ask: "It must print `123`. What goes in the empty place?"
+  code: |
+    void f(int n) {
+        if (n == 0) return;
+        ____
+    }
+    int main() {
+        f(3);
+    }
+  options: ["cout << n; f(n - 1);", "f(n - 1); cout << n;", "f(n - 1);", "cout << n; f(n + 1);"]
+  answer: B
+  why: "The small numbers must be first. So call first, then print."
+  wrong:
+    A: "The print is first here. It prints `321`."
+    C: "Nothing is printed."
+    D: "`n` gets bigger and never reaches 0."

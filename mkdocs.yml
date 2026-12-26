@@ -81,8 +81,13 @@ nav:
       - Three Loops: loops/index.md
       - Stop, Skip, Nest: loops/stop-skip-nest.md
       - Traps and Quiz: loops/quiz.md
-  - Functions (soon): functions/index.md
-  - Recursion (soon): recursion/index.md
+  - Functions:
+      - Call, Copy or Original: functions/index.md
+      - Names and Defaults: functions/names-defaults.md
+      - Traps and Quiz: functions/quiz.md
+  - Recursion:
+      - Recursion: recursion/index.md
+      - Traps and Quiz: recursion/quiz.md
   - Arrays (soon): arrays/index.md
   - Pointers (soon): pointers/index.md
   - Mock Exams (soon): mock/index.md

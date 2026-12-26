@@ -25,7 +25,7 @@ Study 2 to 3 hours each day. Take a short break after each part.
 | --- | --- | --- |
 | [Stop, skip, nest](../loops/stop-skip-nest.md), files `04` and `05` | 40 min | First |
 | [Traps and quiz](../loops/quiz.md), file `06` | 40 min | First |
-| [Functions](../functions/index.md): call, copy or original | 65 min | First |
+| [Call, copy or original](../functions/index.md), files `01` to `03` | 65 min | First |
 | Fix the quiz questions you got wrong | 20 min | Skip |
 
 ## Day 3
@@ -34,11 +34,11 @@ Study 2 to 3 hours each day. Take a short break after each part.
 
 | Do | Time | |
 | --- | --- | --- |
-| [Functions](../functions/index.md): scope and default values | 35 min | First |
-| [Functions](../functions/index.md): same name, different inputs | 15 min | Skip |
-| Functions quiz | 30 min | First |
-| [Recursion](../recursion/index.md): lesson and files | 60 min | First |
-| Recursion quiz | 30 min | First |
+| [Names and defaults](../functions/names-defaults.md), files `04` and `05` | 35 min | First |
+| [Same name, different inputs](../functions/names-defaults.md#same-name-different-inputs) | 15 min | Skip |
+| [Functions quiz](../functions/quiz.md), file `06` | 30 min | First |
+| [Recursion](../recursion/index.md), files `01` to `04` | 60 min | First |
+| [Recursion quiz](../recursion/quiz.md), file `05` | 30 min | First |
 
 ## Day 4
 

@@ -17,6 +17,7 @@ import tempfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from textwrap import dedent
 
 import yaml
 
@@ -334,15 +335,15 @@ def lab_md(lab: dict) -> str:
     out = [f"**Lab file:** `{name}`", "", "```cpp linenums=\"1\"", f'--8<-- "labs/{name}"', "```", ""]
     if lab.get("bug"):
         bug = lab["bug"]
-        wrong = "It does not compile." if bug.get("expect") == "compile" else (
+        wrong = bug["now"] if "now" in bug else "It does not compile." if bug.get("expect") == "compile" else (
             "It crashes or reads the wrong memory." if bug.get("expect") == "unsafe" else (
                 "It never stops. Press ++shift+f5++ to stop it." if bug.get("expect") == "endless" else f"It prints {show(bug['output'])}"))
         out += ["1. **Read** the comment. What should it print?", "2. **Run** it with ++f5++. What is wrong?",
                 "3. **Find** the bug and fix it.", "",
                 '??? bug "Show the bug and the fix"', indent("\n".join([
                     f"**Now:** {wrong}", "", f"**The bug:** {bug['why']}", "",
-                    "**Change this:**", "", f"```cpp\n{bug['fix']['find'].strip()}\n```", "", "**To this:**", "",
-                    f"```cpp\n{bug['fix']['replace'].strip()}\n```", "", f"**Now it prints:** {show(lab['output'])}"])), ""]
+                    "**Change this:**", "", f"```cpp\n{dedent(bug['fix']['find']).strip()}\n```", "", "**To this:**", "",
+                    f"```cpp\n{dedent(bug['fix']['replace']).strip()}\n```", "", f"**Now it prints:** {show(lab['output'])}"])), ""]
         return "\n".join(out)
     watch = lab["watch"]
     out += ["1. **Predict** the output. Write it on paper.", "2. **Run** it with ++f5++. Were you right? Take 1 point.",

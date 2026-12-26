@@ -78,3 +78,150 @@
     fix:
       find: "i++);"
       replace: "i++)"
+
+# ------------------------------------------------------------------- functions
+- file: 02_functions/01_call.cpp
+  output: "5 9 18"
+  why: "The first call gives 5, and `x` keeps it. The next call uses that 5: 5 + 4 = 9. The last one is 9 + 9."
+  watch: {line: 8, has: "return sum", vars: "`a`, `b` and `sum`"}
+  changes:
+    - find: "add(x, 4)"
+      replace: "add(x, x)"
+      output: "5 10 20"
+      why: "Both inputs are now 5. So `y` is 10, and the last call is 10 + 10."
+    - find: "a + b"
+      replace: "a - b"
+      output: "-1 -5 0"
+      why: "One change in the function changes every call: 2 - 3, then -1 - 4, then -5 - (-5)."
+
+- file: 02_functions/02_copy.cpp
+  output: "in 15\nmain 5"
+  why: "The function changes its own copy. The box in `main` is still 5."
+  watch: {line: 8, has: "cout << \"in \"", vars: "`n`"}
+  changes:
+    - find: "int n)"
+      replace: "int &n)"
+      output: "in 15\nmain 15"
+      why: "With `&` there is only one box. So `main` sees the change."
+    - find: "int n = 5;"
+      replace: "int n = 20;"
+      output: "in 30\nmain 20"
+      why: "It is still a copy. The function has 30, and `main` keeps 20."
+
+- file: 02_functions/03_reference.cpp
+  output: "8 3"
+  why: "`a` is another name for `x`, and `b` is another name for `y`. `keep` saves the 3 before it is lost."
+  watch: {line: 8, has: "a = b", vars: "`a`, `b` and `keep`"}
+  changes:
+    - find: "int &b)"
+      replace: "int b)"
+      output: "8 8"
+      why: "Now `b` is a copy. `x` gets 8, but `y` never changes."
+    - find: "int keep = a;"
+      replace: "int keep = 0;"
+      output: "8 0"
+      why: "The old 3 is not saved. So `y` gets 0."
+
+- file: 02_functions/04_scope.cpp
+  output: "6 2 6 2"
+  why: "`show()` makes its own `x` each time: 5, then 6. The `x++` in `main` uses the `x` at the top: 1, then 2."
+  watch: {line: 11, has: "cout << x", vars: "`x`"}
+  changes:
+    - find: "int x = 5;"
+      replace: "x = 5;"
+      output: "6 7 6 6"
+      why: "No `int` means no new box. Now everyone uses the `x` at the top."
+    - find: "int x = 5;"
+      replace: "static int x = 5;"
+      output: "6 2 7 2"
+      why: "A `static` box is made one time and keeps its value. The second call goes from 6 to 7."
+
+- file: 02_functions/05_default.cpp
+  output: "20 8 4.5"
+  why: "4 x 5 = 20. Then `h` is missing, so it is 2: 4 x 2 = 8. `1.5` is a `double`, so the second function runs."
+  watch: {line: 7, has: "return w * h", vars: "`w` and `h`"}
+  changes:
+    - find: "h = 2"
+      replace: "h = 10"
+      output: "20 40 4.5"
+      why: "Only the second call uses the default value. The first call gives its own 5."
+    - find: "area(1.5)"
+      replace: "area(2.0)"
+      output: "20 8 6"
+      why: "`2.0` is still a `double`. The answer is 6.0, but `cout` prints `6`."
+
+- file: 02_functions/06_bug_bonus.cpp
+  output: "15"
+  bug:
+    output: "10"
+    why: "**The Lost Copy.** The function adds 5 to its own copy. Then the copy is gone, and `main` still has 10."
+    fix:
+      find: "int score)"
+      replace: "int &score)"
+
+# ------------------------------------------------------------------- recursion
+- file: 03_recursion/01_countdown.cpp
+  output: "3 2 1 go"
+  why: "Each call prints first, then calls with a smaller number. At 0 it stops."
+  watch: {line: 8, has: "cout << n", vars: "`n`"}
+  changes:
+    - find: "n == 0"
+      replace: "n == 1"
+      output: "3 2 go"
+      why: "Now it stops at 1, before the print."
+    - find: "n - 1"
+      replace: "n - 3"
+      output: "3 go"
+      why: "The next call is `down(0)`, and that one stops."
+
+- file: 03_recursion/02_print_after.cpp
+  output: "1 2 3 4 end"
+  why: "Every call waits. `up(1)` finishes first, so 1 is printed first."
+  watch: {line: 9, has: "cout << n", vars: "`n`"}
+  changes:
+    - find: "up(4)"
+      replace: "up(2)"
+      output: "1 2 end"
+      why: "Only two calls print. The smaller one is still first."
+    - find: "n == 0"
+      replace: "n == 2"
+      output: "3 4 end"
+      why: "It stops at 2 without a print. Then 3 and 4 finish."
+
+- file: 03_recursion/03_factorial.cpp
+  output: "24"
+  why: "Coming back: 1, then 2 x 1 = 2, then 3 x 2 = 6, then 4 x 6 = 24."
+  watch: {line: 9, has: "return n * small", vars: "`n` and `small`"}
+  changes:
+    - find: "n * small"
+      replace: "n + small"
+      output: "10"
+      why: "Now it adds: 1, then 2 + 1 = 3, then 3 + 3 = 6, then 4 + 6 = 10."
+    - find: "return 1;"
+      replace: "return 2;"
+      output: "48"
+      why: "The last call gives 2, not 1. So the answer is two times bigger."
+
+- file: 03_recursion/04_digits.cpp
+  output: "13"
+  why: "2 + digitSum(47), then 7 + digitSum(4), then 4. So 2 + 7 + 4 = 13."
+  watch: {line: 7, has: "if (n < 10)", vars: "`n`"}
+  changes:
+    - find: "return n;"
+      replace: "return 1;"
+      output: "10"
+      why: "The last call gives 1, not 4. So 2 + 7 + 1 = 10."
+    - find: "n % 10 +"
+      replace: "1 +"
+      output: "6"
+      why: "Each step adds 1, not the digit. The last call gives 4. So 1 + 1 + 4 = 6."
+
+- file: 03_recursion/05_bug_no_stop.cpp
+  output: "10"
+  bug:
+    expect: unsafe
+    now: "It crashes. The calls never stop, and the memory is full."
+    why: "**The Missing Stop.** After 1 comes 0, then -1, then -2. Nothing says stop."
+    fix:
+      find: "    return n + sum(n - 1);"
+      replace: "    if (n == 0) return 0;\n    return n + sum(n - 1);"

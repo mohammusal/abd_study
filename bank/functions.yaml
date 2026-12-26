@@ -1,0 +1,357 @@
+# ---------------------------------------------------------------- in the lessons
+- id: functions-call-1
+  group: lesson
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int twice(int n) {
+        return n * 2;
+    }
+    int main() {
+        cout << twice(3) + twice(twice(1));
+    }
+  options: ["8", "10", "12", "64"]
+  answer: B
+  why: "`twice(3)` is 6. Inside first: `twice(1)` is 2, then `twice(2)` is 4. 6 + 4 = 10."
+  wrong:
+    A: "You used `twice(1)` only one time. Its answer goes in again."
+    C: "`twice(twice(1))` is 4, not 6."
+    D: "The two answers are added. They are not put side by side."
+
+- id: functions-type-1
+  group: lesson
+  topic: functions
+  kind: type
+  ask: "A function starts with `int half(int n)` and ends with `return n / 2.0;`. What is the data type of `half(5)`?"
+  setup: "int half(int n);"
+  expr: "half(5)"
+  options: ["double", "float", "int", "void"]
+  answer: C
+  why: "The word before the name decides: `int`. So 2.5 is cut to 2."
+  wrong:
+    A: "`n / 2.0` is a `double`. But the function gives back an `int`."
+    B: "There is no `float` in this function."
+    D: "`void` means nothing comes back. Here a number comes back."
+
+- id: functions-copy-1
+  group: lesson
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void change(int a) {
+        a = a * 2;
+        cout << a << " ";
+    }
+    int main() {
+        int a = 7;
+        change(a);
+        cout << a;
+    }
+  options: ["14 7", "14 14", "7 7", "7 14"]
+  answer: A
+  why: "No `&`, so the function has a copy. The copy is 14. The `a` in `main` is still 7."
+  wrong:
+    B: "This is the answer with `int &a`."
+    C: "The copy changes before it is printed."
+    D: "The function prints first, and its copy is 14."
+
+- id: functions-ref-1
+  group: lesson
+  topic: functions
+  kind: output
+  change: true
+  ask: "This code printed `5`. Then `int n` was changed to `int &n`. What does it print now?"
+  code: |
+    void addOne(int &n) {
+        n++;
+    }
+    int main() {
+        int n = 5;
+        addOne(n);
+        addOne(n);
+        cout << n;
+    }
+  options: ["5", "6", "8", "7"]
+  answer: D
+  why: "Now the function uses the box in `main`. Two calls add 1 two times."
+  wrong:
+    A: "This is the old output. `&` changes it."
+    B: "There are two calls, not one."
+    C: "Each call adds 1. Two calls add 2."
+
+- id: functions-scope-1
+  group: lesson
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int x = 4;
+    void f(int y) {
+        x = x + y;
+    }
+    int main() {
+        f(2);
+        int x = 3;
+        f(x);
+        cout << x << " " << ::x;
+    }
+  options: ["9 9", "3 9", "3 6", "6 9"]
+  answer: B
+  why: "`f` always uses the `x` at the top: 4 + 2 = 6, then 6 + 3 = 9. The `x` in `main` stays 3."
+  wrong:
+    A: "`main` has its own `x`, and it is 3."
+    C: "`f` runs two times. The second call adds 3 more."
+    D: "After `int x = 3;`, the name `x` in `main` means the new box."
+
+- id: functions-default-1
+  group: lesson
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int f(int a, int b = 3, int c = 1) {
+        return a + b * c;
+    }
+    int main() {
+        cout << f(2) << " " << f(2, 5) << " " << f(2, 5, 2);
+    }
+  options: ["6 7 14", "2 7 12", "5 7 12", "5 5 12"]
+  answer: C
+  why: "2 + 3 x 1 = 5. Then 2 + 5 x 1 = 7. Then 2 + 5 x 2 = 12."
+  wrong:
+    A: "`*` goes before `+`."
+    B: "A missing `b` is 3, not 0."
+    D: "In `f(2, 5)`, the 5 goes to `b`. It takes the place of 3."
+
+# ------------------------------------------------------------------------- quiz
+- id: functions-quiz-1
+  group: quiz
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void mix(int a, int &b) {
+        a = a + 1;
+        b = b + a;
+    }
+    int main() {
+        int x = 1, y = 1;
+        mix(x, y);
+        mix(x, y);
+        cout << x << y;
+    }
+  options: ["36", "13", "11", "15"]
+  answer: D
+  why: "`x` is copied, so it stays 1. In each call `a` is 2. So `y` is 3, then 5. There is no space in the print."
+  wrong:
+    A: "Only `b` has `&`. `x` never changes."
+    B: "This is `y` after one call. There are two calls."
+    C: "`y` does change, because `b` has `&`."
+
+- id: functions-quiz-2
+  group: quiz
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int check(int n) {
+        if (n > 5) return 1;
+        n = n + 10;
+        return n;
+    }
+    int main() {
+        cout << check(6) << " " << check(2);
+    }
+  options: ["1 12", "16 12", "1 1", "1 2"]
+  answer: A
+  why: "`return` ends the function. For 6 it gives 1 and leaves. For 2 it goes on and gives 12."
+  wrong:
+    B: "After `return 1`, the next lines do not run."
+    C: "2 is not bigger than 5. So `return 1` is skipped."
+    D: "`n` gets 10 more before the last `return`."
+
+- id: functions-quiz-3
+  group: quiz
+  topic: functions
+  kind: output
+  change: true
+  ask: "`power(3)` printed `9`. Then the call was changed to `power(3, 3)`. What does it print now?"
+  code: |
+    int power(int b, int e = 2) {
+        int r = 1;
+        for (int i = 0; i < e; i++) r *= b;
+        return r;
+    }
+    int main() {
+        cout << power(3, 3);
+    }
+  options: ["9", "81", "27", "6"]
+  answer: C
+  why: "`e` is now 3, not the default 2. So 3 x 3 x 3 = 27."
+  wrong:
+    A: "This is the old output. The default is used only when the input is missing."
+    B: "81 needs 4 rounds. Here there are 3."
+    D: "The loop multiplies. It does not add."
+
+- id: functions-quiz-4
+  group: quiz
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void show(int n)    { cout << "I" << n << " "; }
+    void show(char n)   { cout << "C" << n << " "; }
+    void show(double n) { cout << "D" << n << " "; }
+    int main() {
+        show('7');
+        show(7);
+        show(7.0);
+    }
+  options: ["I7 I7 D7", "C7 I7 D7", "C7 I7 I7", "I7 I7 I7"]
+  answer: B
+  why: "`'7'` is a `char`, `7` is an `int`, and `7.0` is a `double`. The type picks the function."
+  wrong:
+    A: "`'7'` has single quotes. It is a `char`."
+    C: "`7.0` has a point. It is a `double`, but `cout` prints `7`."
+    D: "The three inputs have three types."
+
+- id: functions-quiz-5
+  group: quiz
+  topic: functions
+  kind: output
+  ask: "What does it print? Look at `static`."
+  code: |
+    int tick() {
+        static int n = 0;
+        n++;
+        return n;
+    }
+    int main() {
+        tick();
+        tick();
+        cout << tick();
+    }
+  options: ["1", "0", "2", "3"]
+  answer: D
+  why: "A `static` box is made one time and keeps its value. Three calls: 1, 2, 3."
+  wrong:
+    A: "This is right without `static`. Then `n` starts at 0 in every call."
+    B: "`n++` runs before `return`."
+    C: "The first two calls count too, even with no print."
+
+- id: functions-quiz-6
+  group: quiz
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int f(int a) { return a + 1; }
+    int g(int a) { return a * 2; }
+    int main() {
+        cout << f(g(3)) << " " << g(f(3));
+    }
+  options: ["7 8", "8 7", "7 7", "8 8"]
+  answer: A
+  why: "The inside call runs first. 3 x 2 = 6, then + 1 = 7. Then 3 + 1 = 4, then x 2 = 8."
+  wrong:
+    B: "You started from the outside. Start from the inside."
+    C: "The order changes the answer in the second one."
+    D: "In `f(g(3))`, `g` runs first."
+
+- id: functions-quiz-7
+  group: quiz
+  topic: functions
+  kind: error
+  line: 5
+  ask: "Which line has the error?"
+  code: |
+    int add(int a, int b) {
+        return a + b;
+    }
+    int main() {
+        int x = add(4);
+        cout << x;
+    }
+  fixed: |
+    int add(int a, int b) {
+        return a + b;
+    }
+    int main() {
+        int x = add(4, 1);
+        cout << x;
+    }
+  options: ["Line 1", "Line 5", "Line 2", "Line 6"]
+  answer: B
+  why: "`add` needs two inputs. There is no default value, so one input is not enough."
+  wrong:
+    A: "This line is correct. Each input has its own type."
+    C: "This line is correct. It gives back an `int`."
+    D: "Printing `x` is fine."
+
+- id: functions-quiz-8
+  group: quiz
+  topic: functions
+  kind: error
+  line: 1
+  ask: "Which line has the error?"
+  code: |
+    int box(int w = 1, int h) {
+        return w * h;
+    }
+    int main() {
+        cout << box(2, 3);
+    }
+  fixed: |
+    int box(int w, int h = 1) {
+        return w * h;
+    }
+    int main() {
+        cout << box(2, 3);
+    }
+  options: ["Line 2", "Line 4", "Line 1", "Line 5"]
+  answer: C
+  why: "Default values must be on the right. After `w = 1`, `h` needs a default value too."
+  wrong:
+    A: "This line is correct."
+    B: "`int main()` is correct."
+    D: "The call gives both inputs. It is fine."
+
+- id: functions-quiz-9
+  group: quiz
+  topic: functions
+  kind: type
+  ask: "The function is `double avg(int a, int b)`. What is the data type of `avg(4, 6)`?"
+  setup: "double avg(int a, int b);"
+  expr: "avg(4, 6)"
+  options: ["int", "void", "bool", "double"]
+  answer: D
+  why: "Look at the word before the name. It is `double`."
+  wrong:
+    A: "The inputs are `int`. The question is about what comes back."
+    B: "`void` means nothing comes back."
+    C: "This is not a true or false answer."
+
+- id: functions-quiz-10
+  group: quiz
+  topic: functions
+  kind: same
+  goal: "8 3"
+  ask: "It must print `8 3`. What goes in the empty place?"
+  code: |
+    void change(____) {
+        a = a + b;
+    }
+    int main() {
+        int x = 5, y = 3;
+        change(x, y);
+        cout << x << " " << y;
+    }
+  options: ["int &a, int b", "int a, int &b", "int a, int b", "&a, int b"]
+  answer: A
+  why: "`x` must change, so `a` needs `&`. `y` does not change, so `b` can be a copy."
+  wrong:
+    B: "Now `b` has `&`, but the code changes `a`. It prints `5 3`."
+    C: "Two copies. `x` stays 5."
+    D: "The type is missing. It does not compile."

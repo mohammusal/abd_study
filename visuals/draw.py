@@ -230,6 +230,151 @@ def sneaky_semicolon():
     return p
 
 
+# ------------------------------------------------------------------ functions
+
+@picture("functions/call-path")
+def call_path():
+    """int add(int a, int b) { return a + b; }  int x = add(2, 3);"""
+    p = Picture(236)
+    p.text(150, 34, "main", 16, 700, mono=True)
+    p.rect(40, 56, 220, 146, "normal")
+    p.text(150, 92, "x = add(2, 3)", 17, 700, mono=True)
+    p.box(108, 138, "x", 5, w=84, h=50)
+    p.text(560, 34, "add", 16, 700, mono=True)
+    p.rect(440, 56, 240, 146, "focal")
+    p.box(476, 100, "a", 2, w=70, h=48)
+    p.box(574, 100, "b", 3, w=70, h=48)
+    p.text(560, 176, "return a + b", 16, 700, mono=True)
+    p.arrow((268, 92), (432, 92), strong=True)
+    p.text(350, 74, "1. inputs go in", 13, 600)
+    p.arrow((432, 176), (268, 176), strong=True)
+    p.text(350, 158, "2. 5 comes back", 13, 600)
+    return p
+
+
+@picture("functions/copy-or-same")
+def copy_or_same():
+    """n = 5 in main, the function adds 1"""
+    p = Picture(290)
+    p.text(190, 34, "int n", 18, 700, mono=True)
+    p.box(70, 96, "main: n", 5, w=90)
+    p.box(224, 96, "fun: n", 6, w=104, old=5, style="dashed")
+    p.arrow((166, 127), (216, 127), dashed=True)
+    p.text(191, 112, "copy", 12.5, 600, SOFT)
+    p.pill(190, 206, "two boxes")
+    p.text(190, 244, "main keeps 5", 14, 600, MID)
+    p.parts.append('<path d="M 360 30 V 262" stroke="#CBD5E1" stroke-width="1.4"/>')
+    p.text(540, 34, "int &n", 18, 700, mono=True)
+    p.box(482, 96, "main: n", 6, w=116, old=5, style="focal")
+    p.text(654, 90, "fun: n", 16, 600, mono=True)
+    p.arrow((654, 104), (654, 127), (606, 127), strong=True)
+    p.pill(540, 206, "one box, two names", dark=True)
+    p.text(540, 244, "main has 6", 14, 600, MID)
+    return p
+
+
+@picture("functions/scope-boxes")
+def scope_boxes():
+    """int x = 10;  main has int x = 1;  grow() has no x"""
+    p = Picture(262)
+    p.rect(28, 24, 664, 214, "quiet", rx=14)
+    p.text(118, 50, "whole file", 13, 600, SOFT)
+    p.box(76, 118, "x", 10, w=88, style="focal")
+    p.rect(228, 58, 200, 156, "normal")
+    p.text(328, 82, "grow()", 16, 700, mono=True)
+    p.text(328, 128, "x = x + 5", 16, 600, mono=True)
+    p.text(328, 178, "no x inside", 13, 600, SOFT)
+    p.arrow((222, 149), (172, 149), strong=True)
+    p.rect(464, 58, 200, 156, "normal")
+    p.text(564, 82, "main()", 16, 700, mono=True)
+    p.box(522, 126, "x", 1, w=84)
+    return p
+
+
+@picture("functions/default-fill")
+def default_fill():
+    """int f(int a, int b = 3, int c = 1)"""
+    p = Picture(262)
+    for i, name in enumerate(["a", "b = 3", "c = 1"]):
+        p.text(290 + i * 130, 36, name, 16, 700, mono=True)
+    for r, (call, vals) in enumerate([("f(2)", [2, 3, 1]), ("f(2, 5)", [2, 5, 1]), ("f(2, 5, 2)", [2, 5, 2])]):
+        y = 60 + r * 62
+        p.text(110, y + 24, call, 17, 700, mono=True)
+        p.arrow((184, y + 24), (226, y + 24))
+        for i, v in enumerate(vals):
+            given = i <= r
+            p.rect(244 + i * 130, y, 92, 48, "normal" if given else "dashed")
+            p.text(290 + i * 130, y + 24, v, 22, 700 if given else 500, "#0F172A" if given else SOFT, mono=True)
+    p.rect(622, 122, 26, 18, "dashed", rx=4)
+    p.text(635, 156, "default", 12.5, 600, SOFT)
+    return p
+
+
+# ------------------------------------------------------------------ recursion
+
+@picture("recursion/two-parts")
+def two_parts():
+    p = Picture(214)
+    p.rect(40, 40, 300, 132, "focal")
+    p.text(190, 68, "1. The stop", 16, 700)
+    p.text(190, 106, "if (n == 0) return;", 17, 700, mono=True)
+    p.text(190, 146, "no more calls", 13, 600, SOFT)
+    p.rect(380, 40, 300, 132, "normal")
+    p.text(530, 68, "2. The smaller call", 16, 700)
+    p.text(530, 106, "f(n - 1);", 17, 700, mono=True)
+    p.text(530, 146, "closer to the stop", 13, 600, SOFT)
+    return p
+
+
+@picture("recursion/down-and-back")
+def down_and_back():
+    """fact(3)"""
+    p = Picture(318)
+    p.text(150, 32, "going down", 14, 700, MID)
+    p.text(570, 32, "coming back", 14, 700, MID)
+    for i, (call, work, back) in enumerate([("fact(3)", "3 * fact(2)", "3 * 2 = 6"), ("fact(2)", "2 * fact(1)", "2 * 1 = 2"), ("fact(1)", "stop", "1")]):
+        y = 54 + i * 86
+        last = i == 2
+        p.rect(230, y, 260, 62, "focal" if last else "normal")
+        p.text(360, y + 20, call, 16, 700, mono=True)
+        p.text(360, y + 43, work, 14, 500, MID, mono=True)
+        p.text(588, y + 31, back, 17, 700, mono=True)
+        if not last:
+            p.arrow((150, y + 31), (150, y + 109), strong=True)
+            p.arrow((520, y + 109), (520, y + 31), strong=True)
+    return p
+
+
+@picture("recursion/print-place")
+def print_place():
+    p = Picture(262)
+    for x, title, lines, out, note in [(40, "Print, then call", ("cout << n;", "f(n - 1);"), "3 2 1", "big number first"),
+                                       (380, "Call, then print", ("f(n - 1);", "cout << n;"), "1 2 3", "small number first")]:
+        focal = x > 100
+        p.text(x + 150, 36, title, 16, 700)
+        p.rect(x, 58, 300, 84, "focal" if focal else "normal")
+        for i, line in enumerate(lines):
+            p.text(x + 150, 84 + i * 32, line, 17, 700, mono=True)
+        p.arrow((x + 150, 148), (x + 150, 172))
+        p.text(x + 150, 194, out, 24, 700, mono=True)
+        p.pill(x + 150, 230, note, dark=focal)
+    return p
+
+
+@picture("recursion/no-stop")
+def no_stop():
+    p = Picture(176)
+    for i, n in enumerate(["2", "1", "0", "-1", "-2"]):
+        x = 34 + i * 116
+        p.rect(x, 50, 86, 58, "normal" if i < 3 else "dashed")
+        p.text(x + 43, 79, n, 23, 700, mono=True)
+        p.arrow((x + 90, 79), (x + 112, 79))
+    p.rect(614, 50, 82, 58, "ink")
+    p.text(655, 79, "crash", 16, 700, "#FFFFFF")
+    p.text(309, 134, "should stop here", 13, 600)
+    return p
+
+
 # ------------------------------------------------------------------------ run
 
 def check(path: Path) -> str:
