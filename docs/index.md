@@ -29,7 +29,5 @@ Count your points on the [trace sheet](start/trace-sheet.md).
 | [Pointers](pointers/index.md) | How to keep an address |
 | [Mock Exams](mock/index.md) | Two full practice exams |
 
-Parts marked "soon" are not ready yet. They will come in study order.
-
 ??? note "Is this the real exam?"
     No. We do not know the real exam format. The practice is based on the kind of questions in your class sheets.

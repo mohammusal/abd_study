@@ -59,7 +59,7 @@ Study 2 to 3 hours each day. Take a short break after each part.
 | --- | --- | --- |
 | [Pointers](../pointers/index.md), files `01` to `04` | 60 min | First |
 | [Pointers quiz](../pointers/quiz.md), file `05` | 30 min | Skip |
-| [Mock exam 1](../mock/index.md) | 60 min | First |
+| [Mock exam 1](../mock/exam-1.md) | 60 min | First |
 | Check your answers | 20 min | First |
 
 ## Day 6
@@ -69,6 +69,6 @@ Study 2 to 3 hours each day. Take a short break after each part.
 | Do | Time | |
 | --- | --- | --- |
 | Study your 2 weakest parts from mock exam 1 | 60 min | First |
-| [Mock exam 2](../mock/index.md) | 60 min | First |
+| [Mock exam 2](../mock/exam-2.md) | 60 min | First |
 | Check your answers | 20 min | First |
 | Read all the trap tables | 25 min | Skip |

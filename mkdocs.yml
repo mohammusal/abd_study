@@ -95,4 +95,9 @@ nav:
   - Pointers:
       - Pointers: pointers/index.md
       - Traps and Quiz: pointers/quiz.md
-  - Mock Exams (soon): mock/index.md
+  - Mock Exams:
+      - How to Do It: mock/index.md
+      - Mock Exam 1: mock/exam-1.md
+      - "Answers: Exam 1": mock/exam-1-answers.md
+      - Mock Exam 2: mock/exam-2.md
+      - "Answers: Exam 2": mock/exam-2-answers.md

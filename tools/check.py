@@ -391,6 +391,10 @@ def write_snippets(labs: list[dict], questions: list[dict]) -> int:
             f"### Question {n}\n\n" + question_md(q, "").replace("**** ", "", 1) for n, q in enumerate(mine, 1))
         files[f"{mock}-answers"] = "\n".join(
             answer_md(q, f"Answer {n}") for n, q in enumerate(mine, 1))
+        key = ["| Questions | " + " | ".join(["1st", "2nd", "3rd", *(f"{n}th" for n in range(4, 11))]) + " |", "| --- " * 11 + "|"]
+        for start in range(0, len(mine), 10):
+            key.append(f"| **{start + 1} to {start + 10}** | " + " | ".join(q["answer"] for q in mine[start:start + 10]) + " |")
+        files[f"{mock}-key"] = "\n".join(key) + "\n"
         rows = ["| Topic | Questions | My mistakes |", "| --- | --- | --- |"]
         for topic, (label, link) in TOPIC_LINKS.items():
             numbers = [str(n) for n, q in enumerate(mine, 1) if q["topic"] == topic]

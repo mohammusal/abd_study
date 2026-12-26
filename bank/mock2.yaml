@@ -1,0 +1,953 @@
+# mock2: 40 new questions.
+- id: "mock2-01"
+  group: mock2
+  topic: warmup
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a = 2, b = 3;
+    a += b;
+    b = a - b;
+    a -= b;
+    cout << a << b;
+  options:
+  - "32"
+  - "33"
+  - "23"
+  - "52"
+  answer: A
+  why: "`a` is 5, then `b` is 2, then `a` is 3. The values changed places."
+  wrong:
+    B: "`b` is `a - b`: 5 - 3 = 2."
+    C: "Trace it: both values change."
+    D: "The last line takes 2 from `a`."
+
+- id: "mock2-02"
+  group: mock2
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    for (int i = 1, j = 10; i < j; i++, j -= 2) {
+        cout << j - i << " ";
+    }
+  options:
+  - "9 8 7"
+  - "9 6 3 0"
+  - "10 8 6"
+  - "9 6 3"
+  answer: D
+  why: "`i`, `j` are 1, 10, then 2, 8, then 3, 6. At 4, 4 it stops."
+  wrong:
+    A: "Both change: `i` goes up 1, `j` goes down 2."
+    B: "`4 < 4` is false. So 0 is not printed."
+    C: "It prints `j - i`, not `j`."
+
+- id: "mock2-03"
+  group: mock2
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int x = 3;
+    int f() {
+        x++;
+        return x;
+    }
+    int main() {
+        int a = f();
+        int x = 10;
+        cout << a << x << f();
+    }
+  options:
+  - "4104"
+  - "41011"
+  - "3105"
+  - "4105"
+  answer: D
+  why: "`f` uses the `x` at the top: 4, then 5. `main` has its own `x`: 10."
+  wrong:
+    A: "The `x` at the top keeps its value. The second call gives 5."
+    B: "`f` cannot see the `x` inside `main`."
+    C: "`x++` runs before `return`."
+
+- id: "mock2-04"
+  group: mock2
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int f(int a, int b) {
+        if (b == 0) return 0;
+        return a + f(a, b - 1);
+    }
+    int main() {
+        cout << f(6, 4);
+    }
+  options:
+  - "1296"
+  - "10"
+  - "18"
+  - "24"
+  answer: D
+  why: "It adds 6 four times. It is the same as 6 x 4."
+  wrong:
+    A: "The calls add. They do not multiply."
+    B: "It adds `a` again and again. It is not 6 + 4."
+    C: "This is 3 times. `b` goes 4, 3, 2, 1."
+
+- id: "mock2-05"
+  group: mock2
+  topic: arrays
+  kind: idea
+  ask: "`int a[10];` What is the last box?"
+  options:
+  - "`a[10]`"
+  - "`a[9]`"
+  - "`a[0]`"
+  - "`a[11]`"
+  answer: B
+  why: "10 boxes have the numbers 0 to 9."
+  wrong:
+    A: "This box does not exist."
+    C: "This is the first box."
+    D: "This is far outside the array."
+
+- id: "mock2-06"
+  group: mock2
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[5] = {1, 2, 3, 4, 5};
+    int *p = a;
+    int s = 0;
+    while (p < a + 5) {
+        s += *p;
+        p += 2;
+    }
+    cout << s;
+  options:
+  - "4"
+  - "6"
+  - "15"
+  - "9"
+  answer: D
+  why: "`p` moves 2 boxes each time: 1 + 3 + 5 = 9."
+  wrong:
+    A: "Box 4 is still inside the array. 5 is added too."
+    B: "It starts at box 0, not at box 1."
+    C: "`p += 2` jumps over 2 and 4."
+
+- id: "mock2-07"
+  group: mock2
+  topic: warmup
+  kind: type
+  ask: "What is the data type of `'a' < 'b'`?"
+  setup: ""
+  expr: "'a' < 'b'"
+  options:
+  - "bool"
+  - "int"
+  - "string"
+  - "char"
+  answer: A
+  why: "`<` is a test. A test is true or false."
+  wrong:
+    B: "It prints 1, but its type is `bool`."
+    C: "There is no text here."
+    D: "Each side is a `char`. The whole test is not."
+
+- id: "mock2-08"
+  group: mock2
+  topic: loops
+  kind: output
+  ask: "This code printed `024`. Then `i += 2` was changed to `i += 3`. What does it print now?"
+  change: true
+  code: |
+    for (int i = 0; i < 6; i += 3) {
+        cout << i;
+    }
+  options:
+  - "036"
+  - "35"
+  - "03"
+  - "024"
+  answer: C
+  why: "`i` is 0, then 3. At 6 the test is false."
+  wrong:
+    A: "6 is not less than 6."
+    B: "`i` starts at 0 and goes up by 3."
+    D: "This is the old output, with `i += 2`."
+
+- id: "mock2-09"
+  group: mock2
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void f(int &a, int &b) {
+        a = a + b;
+        b = a - b;
+        a = a - b;
+    }
+    int main() {
+        int x = 3, y = 9;
+        f(x, y);
+        cout << x << y;
+    }
+  options:
+  - "123"
+  - "99"
+  - "39"
+  - "93"
+  answer: D
+  why: "`a` is 12, `b` is 3, `a` is 9. Both have `&`, so `x` and `y` change places."
+  wrong:
+    A: "The last line changes `a` from 12 to 9."
+    B: "`b` is 12 - 9 = 3."
+    C: "Both inputs have `&`. `main` sees the change."
+
+- id: "mock2-10"
+  group: mock2
+  topic: recursion
+  kind: same
+  ask: "It must print `10`. What goes in the empty place?"
+  goal: "10"
+  code: |
+    int f(int n) {
+        if (n == 0) return 0;
+        return ____;
+    }
+    int main() {
+        cout << f(4);
+    }
+  options:
+  - "n * f(n - 1)"
+  - "n + f(n - 2)"
+  - "1 + f(n - 1)"
+  - "n + f(n - 1)"
+  answer: D
+  why: "4 + 3 + 2 + 1 + 0 = 10."
+  wrong:
+    A: "The stop gives 0. Anything times 0 is 0."
+    B: "This jumps: 4 + 2 = 6."
+    C: "This counts the calls. It prints `4`."
+
+- id: "mock2-11"
+  group: mock2
+  topic: arrays
+  kind: error
+  ask: "Which line has the error?"
+  line: 2
+  code: |
+    int n = 3;
+    char s[3] = "cat";
+    cout << s;
+    cout << n;
+  fixed: |
+    int n = 3;
+    char s[4] = "cat";
+    cout << s;
+    cout << n;
+  options:
+  - "Line 1"
+  - "Line 2"
+  - "Line 3"
+  - "Line 4"
+  answer: B
+  why: "\"cat\" needs 4 boxes: 3 letters and the end mark `\\0`."
+  wrong:
+    A: "This line is correct."
+    C: "Printing a `char` array is fine."
+    D: "This line is correct."
+
+- id: "mock2-12"
+  group: mock2
+  topic: pointers
+  kind: error
+  ask: "Which line has the error?"
+  line: 3
+  code: |
+    int *p = new int(4);
+    cout << *p;
+    delete *p;
+    cout << "end";
+  fixed: |
+    int *p = new int(4);
+    cout << *p;
+    delete p;
+    cout << "end";
+  options:
+  - "Line 1"
+  - "Line 2"
+  - "Line 3"
+  - "Line 4"
+  answer: C
+  why: "`delete` needs the pointer, not the value. Write `delete p;`."
+  wrong:
+    A: "This line is correct. The box starts with 4."
+    B: "This line is correct. It prints 4."
+    D: "This line is correct."
+
+- id: "mock2-13"
+  group: mock2
+  topic: warmup
+  kind: output
+  ask: "What does it print?"
+  code: |
+    double d = 7.9;
+    int k = d;
+    k += 'B' - 'A';
+    cout << k;
+  options:
+  - "8"
+  - "8.9"
+  - "7"
+  - "9"
+  answer: A
+  why: "`k` gets 7, and .9 is cut. `'B' - 'A'` is 1. So 8."
+  wrong:
+    B: "`k` is an `int`. It has no point."
+    C: "`'B'` is one more than `'A'`, so 1 is added."
+    D: "C++ cuts. It does not round 7.9 to 8."
+
+- id: "mock2-14"
+  group: mock2
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int x = 20;
+    while (x > 5) {
+        x /= 2;
+        if (x % 2 == 0) continue;
+        cout << x;
+    }
+  options:
+  - "5"
+  - "52"
+  - "105"
+  - "10"
+  answer: A
+  why: "`x` is 10: even, so it is skipped. Then `x` is 5: it is printed. `5 > 5` is false."
+  wrong:
+    B: "The loop stops when `x` is 5."
+    C: "10 is even. `continue` skips the print."
+    D: "Even numbers are skipped, not printed."
+
+- id: "mock2-15"
+  group: mock2
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int f(int a) {
+        if (a % 2 == 0) return a / 2;
+        return 3 * a + 1;
+    }
+    int main() {
+        cout << f(f(f(5)));
+    }
+  options:
+  - "16"
+  - "4"
+  - "8"
+  - "2"
+  answer: B
+  why: "Inside first: 5 gives 16, 16 gives 8, 8 gives 4."
+  wrong:
+    A: "This is only the first call."
+    C: "There are three calls. This is after two."
+    D: "This is after four calls."
+
+- id: "mock2-16"
+  group: mock2
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void f(char c) {
+        if (c > 'D') return;
+        f(c + 1);
+        cout << c;
+    }
+    int main() {
+        f('A');
+    }
+  options:
+  - "ABCD"
+  - "D"
+  - "DCBA"
+  - "EDCBA"
+  answer: C
+  why: "The print waits for the next letter. So `D` is printed first."
+  wrong:
+    A: "This is with the print before the call."
+    B: "The other calls print too, when they finish."
+    D: "`E` is bigger than `D`, so it stops before the print."
+
+- id: "mock2-17"
+  group: mock2
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[6] = {1};
+    for (int i = 1; i < 6; i++) {
+        a[i] = a[i - 1] * 2;
+    }
+    cout << a[5];
+  options:
+  - "10"
+  - "16"
+  - "64"
+  - "32"
+  answer: D
+  why: "Each box is 2 times the box before: 1, 2, 4, 8, 16, 32."
+  wrong:
+    A: "It is not 5 x 2. It doubles every time."
+    B: "This is `a[4]`."
+    C: "There is no box 6. The last one is `a[5]`."
+
+- id: "mock2-18"
+  group: mock2
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int x = 6;
+    int *p = &x;
+    x = x + 2;
+    *p = *p / 4;
+    cout << x << *p;
+  options:
+  - "62"
+  - "22"
+  - "82"
+  - "11"
+  answer: B
+  why: "`x` is 8. `*p` is the same box, so 8 / 4 = 2 goes in `x`."
+  wrong:
+    A: "`x` changes two times."
+    C: "`x` and `*p` are one box. They are always equal."
+    D: "`x` is already 8 when `*p` is read."
+
+- id: "mock2-19"
+  group: mock2
+  topic: warmup
+  kind: output
+  ask: "What does it print?"
+  code: |
+    cout << 3 + 4 * 2 - 9 / 2;
+  options:
+  - "1"
+  - "6.5"
+  - "10"
+  - "7"
+  answer: D
+  why: "4 * 2 is 8 and 9 / 2 is 4. So 3 + 8 - 4 = 7."
+  wrong:
+    A: "`/` goes before `-`."
+    B: "`9 / 2` is 4, because both are `int`."
+    C: "`*` goes before `+`. Do not add 3 + 4 first."
+
+- id: "mock2-20"
+  group: mock2
+  topic: loops
+  kind: error
+  ask: "Which line has the error?"
+  line: 2
+  code: |
+    int s = 0;
+    for (int i = 0, i < 4, i++) {
+        s += i;
+    }
+    cout << s;
+  fixed: |
+    int s = 0;
+    for (int i = 0; i < 4; i++) {
+        s += i;
+    }
+    cout << s;
+  options:
+  - "Line 1"
+  - "Line 2"
+  - "Line 3"
+  - "Line 5"
+  answer: B
+  why: "The three parts of `for` need `;` between them, not `,`."
+  wrong:
+    A: "This line is correct."
+    C: "This line is correct."
+    D: "This line is correct."
+
+- id: "mock2-21"
+  group: mock2
+  topic: functions
+  kind: error
+  ask: "Which line has the error?"
+  line: 1
+  code: |
+    int area(int w, h) {
+        return w * h;
+    }
+    int main() {
+        cout << area(2, 3);
+    }
+  fixed: |
+    int area(int w, int h) {
+        return w * h;
+    }
+    int main() {
+        cout << area(2, 3);
+    }
+  options:
+  - "Line 1"
+  - "Line 2"
+  - "Line 4"
+  - "Line 5"
+  answer: A
+  why: "Every input needs its own type: `int w, int h`."
+  wrong:
+    B: "This line is correct."
+    C: "This line is correct."
+    D: "The call has two inputs. This is fine."
+
+- id: "mock2-22"
+  group: mock2
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void f(int n) {
+        if (n == 0) return;
+        if (n % 2 == 1) cout << n;
+        f(n - 1);
+        if (n % 2 == 0) cout << n;
+    }
+    int main() {
+        f(4);
+    }
+  options:
+  - "4321"
+  - "1234"
+  - "3142"
+  - "3124"
+  answer: D
+  why: "Odd numbers print going down: 3, 1. Even numbers print coming back: 2, 4."
+  wrong:
+    A: "Even numbers wait for the smaller call."
+    B: "Going down, 3 comes before 1."
+    C: "Coming back, 2 finishes before 4."
+
+- id: "mock2-23"
+  group: mock2
+  topic: arrays
+  kind: same
+  ask: "It must print `987`. What goes in the empty place?"
+  goal: "987"
+  code: |
+    int a[3] = {7, 8, 9};
+    for (int i = 0; i < 3; i++) {
+        cout << a[____];
+    }
+  options:
+  - "i - 2"
+  - "i"
+  - "2 - i"
+  - "3 - i"
+  answer: C
+  why: "`i` is 0, 1, 2. So the boxes are 2, 1, 0."
+  wrong:
+    A: "The first one is `a[-2]`. That box does not exist."
+    B: "It goes from the start. It prints `789`."
+    D: "The first one is `a[3]`. That box does not exist."
+
+- id: "mock2-24"
+  group: mock2
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[3] = {4, 5, 6};
+    int *p = a;
+    ++*p;
+    cout << *p;
+    ++p;
+    cout << *p;
+  options:
+  - "46"
+  - "56"
+  - "55"
+  - "45"
+  answer: C
+  why: "`++*p` adds 1 to box 0: 5. `++p` moves to box 1, and it has 5."
+  wrong:
+    A: "`++p` moves one box, not two. And box 0 is 5 now."
+    B: "Box 1 is still 5. Only box 0 changed."
+    D: "`++*p` changes the value to 5."
+
+- id: "mock2-25"
+  group: mock2
+  topic: warmup
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a = 4;
+    cout << (a > 2) << (a == 5) << !(a < 4);
+  options:
+  - "111"
+  - "truefalsetrue"
+  - "101"
+  - "100"
+  answer: C
+  why: "True prints 1 and false prints 0. `a < 4` is false, and `!` turns it into true."
+  wrong:
+    A: "4 is not equal to 5."
+    B: "`cout` prints 1 and 0 for tests."
+    D: "`!` turns false into true."
+
+- id: "mock2-26"
+  group: mock2
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int n = 1234, r = 0;
+    while (n > 0) {
+        r = r * 10 + n % 10;
+        n /= 10;
+    }
+    cout << r;
+  options:
+  - "10"
+  - "432"
+  - "4321"
+  - "1234"
+  answer: C
+  why: "`r` is 4, 43, 432, 4321. It builds the number from the last digit."
+  wrong:
+    A: "`r * 10` moves the digits. They are not only added."
+    B: "The last round is for `n` = 1."
+    D: "The last digit is taken first. So the number turns around."
+
+- id: "mock2-27"
+  group: mock2
+  topic: functions
+  kind: idea
+  ask: "What does a `void` function give back?"
+  options:
+  - "Only text"
+  - "Any type you want"
+  - "Nothing"
+  - "The number 0"
+  answer: C
+  why: "`void` means no value comes back. So you cannot save it in a variable."
+  wrong:
+    A: "It can print text. But printing is not giving back."
+    B: "The type is fixed: no value."
+    D: "0 is a value. `void` gives no value."
+
+- id: "mock2-28"
+  group: mock2
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int f(int n) {
+        if (n == 1) return 1;
+        return f(n - 1) * 2 + 1;
+    }
+    int main() {
+        cout << f(4);
+    }
+  options:
+  - "8"
+  - "15"
+  - "7"
+  - "31"
+  answer: B
+  why: "Start from the stop: 1, then 3, then 7, then 15."
+  wrong:
+    A: "Do not forget the `+ 1` in each step."
+    C: "This is `f(3)`."
+    D: "This is `f(5)`."
+
+- id: "mock2-29"
+  group: mock2
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int m[2][3] = {{1, 0, 2}, {0, 3, 0}};
+    int z = 0;
+    for (int r = 0; r < 2; r++) {
+        for (int c = 0; c < 3; c++) {
+            if (m[r][c] == 0) z += r;
+        }
+    }
+    cout << z;
+  options:
+  - "3"
+  - "2"
+  - "6"
+  - "0"
+  answer: B
+  why: "For each 0 it adds the row number: 0 in row 0, then 1 + 1 in row 1."
+  wrong:
+    A: "3 is how many zeros there are. The code adds `r`."
+    C: "6 is the sum of all values."
+    D: "Row 1 has two zeros, and each adds 1."
+
+- id: "mock2-30"
+  group: mock2
+  topic: pointers
+  kind: idea
+  ask: "`int x = 5; int *p = &x;` Which one is the same box as `x`?"
+  options:
+  - "`*p`"
+  - "`p`"
+  - "`&x`"
+  - "`&p`"
+  answer: A
+  why: "`*p` opens the box at the address in `p`. That box is `x`."
+  wrong:
+    B: "`p` is the address of `x`, not the box."
+    C: "This is the address of `x`."
+    D: "This is the address of `p` itself."
+
+- id: "mock2-31"
+  group: mock2
+  topic: loops
+  kind: same
+  ask: "It must print `1234`. What goes in the empty place?"
+  goal: "1234"
+  code: |
+    int i = 0;
+    while (i < 4) {
+        ____
+    }
+  options:
+  - "i++; cout << i;"
+  - "cout << i++;"
+  - "cout << ++i + 1;"
+  - "cout << i; i++;"
+  answer: A
+  why: "First go up, then print: 1, 2, 3, 4."
+  wrong:
+    B: "`i++` gives the old value. The output is `0123`."
+    C: "It adds 1 two times. The output is `2345`."
+    D: "It prints first. The output is `0123`."
+
+- id: "mock2-32"
+  group: mock2
+  topic: functions
+  kind: same
+  ask: "`last` must give the last digit. The program must print `80`. What goes in the empty place?"
+  goal: "80"
+  code: |
+    int last(int n) {
+        return ____;
+    }
+    int main() {
+        cout << last(358) << last(40);
+    }
+  options:
+  - "n % 100"
+  - "n % 10"
+  - "n - 10"
+  - "n / 10"
+  answer: B
+  why: "The rest after dividing by 10 is the last digit: 8 and 0."
+  wrong:
+    A: "This gives the last two digits. It prints `5840`."
+    C: "This only takes 10 away. It prints `34830`."
+    D: "This removes the last digit. It prints `354`."
+
+- id: "mock2-33"
+  group: mock2
+  topic: recursion
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int f(int n) {
+        if (n < 10) return 1;
+        return 1 + f(n / 10);
+    }
+    int main() {
+        cout << f(5072);
+    }
+  options:
+  - "3"
+  - "4"
+  - "14"
+  - "5"
+  answer: B
+  why: "It counts the digits: 5072, 507, 50, 5. That is 4 calls, and each gives 1."
+  wrong:
+    A: "The last call gives 1 too."
+    C: "This is the sum of the digits. The code adds 1 each time."
+    D: "`n` is 5072, 507, 50, 5. Only 4 calls."
+
+- id: "mock2-34"
+  group: mock2
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[5] = {3, 1, 3, 2, 3};
+    int c = 0;
+    for (int i = 0; i < 5; i++) {
+        if (a[i] == a[0]) c++;
+    }
+    cout << c;
+  options:
+  - "3"
+  - "5"
+  - "9"
+  - "2"
+  answer: A
+  why: "It counts the boxes that are equal to `a[0]`: boxes 0, 2 and 4."
+  wrong:
+    B: "Only the boxes with a 3 count."
+    C: "It adds 1 for each one, not 3."
+    D: "`i` starts at 0. So box 0 counts too."
+
+- id: "mock2-35"
+  group: mock2
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    void f(int *a, int b) {
+        *a = b;
+        b = 100;
+        cout << *a;
+    }
+    int main() {
+        int x = 1, y = 2;
+        f(&x, y);
+        cout << x << y;
+    }
+  options:
+  - "212"
+  - "10022"
+  - "22100"
+  - "222"
+  answer: D
+  why: "`x` gets 2, and it is printed. Then `main` prints `x` = 2 and `y` = 2."
+  wrong:
+    A: "`f` has the address of `x`. So `x` really changes."
+    B: "`*a` got 2 before `b` became 100."
+    C: "`b` is a copy. `y` stays 2."
+
+- id: "mock2-36"
+  group: mock2
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int c = 0;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < i; j++) {
+            c++;
+        }
+    }
+    cout << c;
+  options:
+  - "2"
+  - "6"
+  - "3"
+  - "9"
+  answer: C
+  why: "The inner loop runs 0 times, then 1, then 2. 0 + 1 + 2 = 3."
+  wrong:
+    A: "2 is only the last round of the outer loop."
+    B: "This is with `j <= i`."
+    D: "The inner loop stops at `i`, not at 3."
+
+- id: "mock2-37"
+  group: mock2
+  topic: functions
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int f(int a) { return a; }
+    int f(int a, int b) { return a + b; }
+    int f(int a, int b, int c) { return a * b * c; }
+    int main() {
+        cout << f(2, 3) << f(4) << f(2, 2, 3);
+    }
+  options:
+  - "547"
+  - "6412"
+  - "5412"
+  - "21"
+  answer: C
+  why: "The number of inputs picks the function: 2 + 3, then 4, then 2 x 2 x 3."
+  wrong:
+    A: "With three inputs, the function multiplies."
+    B: "With two inputs, the function adds."
+    D: "The numbers are printed side by side. They are not added."
+
+- id: "mock2-38"
+  group: mock2
+  topic: recursion
+  kind: idea
+  ask: "`f(5)` calls `f(4)`. Which call finishes first?"
+  options:
+  - "No call finishes"
+  - "`f(4)`"
+  - "`f(5)`"
+  - "Both at the same time"
+  answer: B
+  why: "`f(5)` waits until `f(4)` is done."
+  wrong:
+    A: "With a stop, every call finishes."
+    C: "It starts first, but it waits."
+    D: "Only one call works. The other one waits."
+
+- id: "mock2-39"
+  group: mock2
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[5] = {1, 2, 3, 4, 5};
+    for (int i = 0; i < 2; i++) {
+        int t = a[i];
+        a[i] = a[4 - i];
+        a[4 - i] = t;
+    }
+    cout << a[0] << a[1] << a[2] << a[3] << a[4];
+  options:
+  - "54321"
+  - "52341"
+  - "12345"
+  - "54345"
+  answer: A
+  why: "Box 0 and box 4 change places. Then box 1 and box 3 do."
+  wrong:
+    B: "This is after one round. There are two."
+    C: "The boxes do change places."
+    D: "`t` keeps the old value and puts it on the right side."
+
+- id: "mock2-40"
+  group: mock2
+  topic: pointers
+  kind: type
+  ask: "`int *p = &x;` What is the data type of `*p + 0.5`?"
+  setup: "int x = 1; int *p = &x;"
+  expr: "*p + 0.5"
+  options:
+  - "float"
+  - "double"
+  - "int"
+  - "int *"
+  answer: B
+  why: "`*p` is an `int`. With `0.5` the result is a `double`."
+  wrong:
+    A: "`0.5` is a `double`."
+    C: "`*p` alone is an `int`. But `0.5` changes it."
+    D: "`p` is an `int *`. `*p` is the value."
