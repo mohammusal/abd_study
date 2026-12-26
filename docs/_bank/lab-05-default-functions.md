@@ -15,6 +15,29 @@
 
     4 x 5 = 20. Then `h` is missing, so it is 2: 4 x 2 = 8. `1.5` is a `double`, so the second function runs.
 
+??? example "Watch how it works"
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../../assets/functions/how-05-default-poster.png"
+             aria-label="Video: how 05_default works, one line at a time">
+        <source src="../../assets/functions/how-05-default.mp4" type="video/mp4">
+      </video>
+    </figure>
+
+    The same steps in a table. Each row shows the boxes **after** that line.
+
+    | Line | `w` | `h` | `r` | Comes back | Prints |
+    | --- | --- | --- | --- | --- | --- |
+    | 15 | 4 | 5 |  |  |  |
+    | 7 |  |  |  | 20 |  |
+    | 15 |  |  |  |  | `20` |
+    | 16 | 4 | 2 |  |  |  |
+    | 7 |  |  |  | 8 |  |
+    | 16 |  |  |  |  | `8` |
+    | 17 |  |  | 1.5 |  |  |
+    | 11 |  |  |  | 4.5 |  |
+    | 17 |  |  |  |  | `4.5` |
+
 !!! try-it "Change and observe"
     **Change 1.** Make `h = 2` into `h = 10`
 

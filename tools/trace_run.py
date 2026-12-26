@@ -24,8 +24,8 @@ def plain(value, places):
         return places.get(value.GetValueAsUnsigned(), "?")
     if kind.IsArrayType():
         return [plain(value.GetChildAtIndex(i), places) for i in range(value.GetNumChildren())]
-    if kind.GetBasicType() == lldb.eBasicTypeChar:
-        number = value.GetValueAsUnsigned()
+    if kind.GetBasicType() in (lldb.eBasicTypeChar, lldb.eBasicTypeSignedChar):
+        number = value.GetValueAsUnsigned() & 0xFF  # an empty box can hold anything
         return "\\0" if number == 0 else chr(number)
     text = value.GetValue()
     if kind.GetBasicType() in (lldb.eBasicTypeDouble, lldb.eBasicTypeFloat):
@@ -83,6 +83,9 @@ while process.GetState() == lldb.eStateStopped and len(stops) < limit:
         for in_scope in (True, False):
             for value in own_values(frame, in_scope):
                 values.setdefault(value.GetName().lstrip(":"), plain(value, places))
+                box = value.Dereference() if value.GetType().IsPointerType() else None
+                if box and box.GetValue():  # *p is the box that p points to
+                    values.setdefault("*" + value.GetName(), plain(box, places))
         frames.append({"name": frame.GetFunctionName().split("(")[0], "values": values})
     with open(printed, "rb") as out:
         text = out.read().decode()

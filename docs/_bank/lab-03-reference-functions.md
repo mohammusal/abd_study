@@ -15,6 +15,27 @@
 
     `a` is another name for `x`, and `b` is another name for `y`. `keep` saves the 3 before it is lost.
 
+??? example "Watch how it works"
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../assets/functions/how-03-reference-poster.png"
+             aria-label="Video: how 03_reference works, one line at a time">
+        <source src="../assets/functions/how-03-reference.mp4" type="video/mp4">
+      </video>
+    </figure>
+
+    The same steps in a table. Each row shows the boxes **after** that line.
+
+    | Line | `x` | `y` | `a` | `b` | `keep` | Prints |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | 13 | 3 | 8 |  |  |  |  |
+    | 14 | 3 | 8 | 3 | 8 |  |  |
+    | 7 | 3 | 8 | 3 | 8 | 3 |  |
+    | 8 | 8 | 8 | 8 | 8 | 3 |  |
+    | 9 | 8 | 3 | 8 | 3 | 3 |  |
+    | 10 | 8 | 3 |  |  |  |  |
+    | 15 | 8 | 3 |  |  |  | `8 3` |
+
 !!! try-it "Change and observe"
     **Change 1.** Make `int &b)` into `int b)`
 

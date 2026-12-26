@@ -16,13 +16,25 @@
 
     The function changes its own copy. The box in `main` is still 5.
 
+??? example "Watch how it works"
     <figure class="lab-media">
       <video class="lab-video" controls muted playsinline preload="metadata"
-             poster="../assets/functions/copy-poster.png"
-             aria-label="Video: only the copy changes">
-        <source src="../assets/functions/copy.mp4" type="video/mp4">
+             poster="../assets/functions/how-02-copy-poster.png"
+             aria-label="Video: how 02_copy works, one line at a time">
+        <source src="../assets/functions/how-02-copy.mp4" type="video/mp4">
       </video>
     </figure>
+
+    The same steps in a table. Each row shows the boxes **after** that line.
+
+    | Line | n in main | n in addTen | Prints |
+    | --- | --- | --- | --- |
+    | 12 | 5 |  |  |
+    | 13 | 5 | 5 |  |
+    | 7 | 5 | 15 |  |
+    | 8 | 5 | 15 | `in 15` |
+    | 9 | 5 |  |  |
+    | 14 | 5 |  | `main 5` |
 
 !!! try-it "Change and observe"
     **Change 1.** Make `int n)` into `int &n)`

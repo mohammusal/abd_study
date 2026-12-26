@@ -15,6 +15,32 @@
 
     The first call gives 5, and `x` keeps it. The next call uses that 5: 5 + 4 = 9. The last one is 9 + 9.
 
+??? example "Watch how it works"
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../assets/functions/how-01-call-poster.png"
+             aria-label="Video: how 01_call works, one line at a time">
+        <source src="../assets/functions/how-01-call.mp4" type="video/mp4">
+      </video>
+    </figure>
+
+    The same steps in a table. Each row shows the boxes **after** that line.
+
+    | Line | `a` | `b` | `sum` | `x` | `y` | Comes back | Prints |
+    | --- | --- | --- | --- | --- | --- | --- | --- |
+    | 12 | 2 | 3 |  |  |  |  |  |
+    | 7 | 2 | 3 | 5 |  |  |  |  |
+    | 8 |  |  |  |  |  | 5 |  |
+    | 12 |  |  |  | 5 |  |  |  |
+    | 13 | 5 | 4 |  | 5 |  |  |  |
+    | 7 | 5 | 4 | 9 | 5 |  |  |  |
+    | 8 |  |  |  | 5 |  | 9 |  |
+    | 13 |  |  |  | 5 | 9 |  |  |
+    | 14 | 9 | 9 |  | 5 | 9 |  | `5 9` |
+    | 7 | 9 | 9 | 18 | 5 | 9 |  |  |
+    | 8 |  |  |  | 5 | 9 | 18 |  |
+    | 14 |  |  |  | 5 | 9 |  | `18` |
+
 !!! try-it "Change and observe"
     **Change 1.** Make `add(x, 4)` into `add(x, x)`
 

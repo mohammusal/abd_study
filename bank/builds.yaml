@@ -41,3 +41,125 @@
   check: "Type three wrong PINs. It must stop after the 3rd. Run it again and type `1111`, then `4321`. It must print `Welcome`. Take 3 points."
   more:
     - {stdin: "1111 4321", output: "PIN: Wrong\nPIN: Welcome"}
+
+- file: 02_functions/build_shop_bill.cpp
+  title: "Shop bill"
+  given: "Shoes 150, shirt 50\nTotal 150\nYou save 0"
+  output: "Shoes 150, shirt 50\nTotal 200\nYou save 20\nPay 180"
+  first: "It runs, but the total is only the shoes, and there is no `Pay` line. Now you make it work."
+  pieces:
+    - task: "Add `shirt` to `total`."
+      hint: "`+=` adds to a box. For a box `age` it is `age += 5;`"
+      code: "total += shirt;"
+    - task: "Call `discount` with `total`. Put the answer in `save`."
+      hint: "A call with an answer looks like this: `x = add(2, 3);`"
+      code: "save = discount(total);"
+    - task: "Print `Pay` and what is left: `total - save`."
+      hint: "You can do math inside `cout`: `cout << \"Left \" << a - b << endl;`"
+      code: "cout << \"Pay \" << total - save << endl;"
+  bug:
+    output: "Shoes 150, shirt 50\nTotal 200\nYou save 0\nPay 200"
+    see: "Run it. It prints `You save 0` and `Pay 200`. You save nothing!"
+    watch:
+      line: "double part = 10 / 100;"
+      keys: "++f10++ one time"
+      do: "Watch `part` on the left."
+      ask: "10% is 0.1. What is in `part`?"
+    why: "`10` and `100` are whole numbers (`int`). So `10 / 100` cuts off the `.1` and gives 0. The box `part` is a `double`, but it is too late: the 0 is already there."
+    find: "double part = 10 / 100;"
+    replace: "double part = 10.0 / 100;"
+  check: "It must print `You save 20` and `Pay 180`. Now change the shoes to 250. First say the answer, then run it: `You save 30`, `Pay 270`. Take 3 points."
+  changes:
+    - {find: "shoes = 150", replace: "shoes = 250", output: "Shoes 250, shirt 50\nTotal 300\nYou save 30\nPay 270"}
+
+- file: 03_recursion/build_phone_chain.cpp
+  title: "Phone chain"
+  given: "Rounds of calls: 3\nPeople who know: 0"
+  output: "Rounds of calls: 3\nPeople who know: 15\nWithout you: 14"
+  first: "It runs, but it says 0 people know the news. Now you make it work."
+  pieces:
+    - task: "Inside `people`: call `people` with `rounds - 1`. Put **2 times** the answer in `others`."
+      hint: "A function can call itself: `x = 3 * f(n - 1);`"
+      code: "others = 2 * people(rounds - 1);"
+    - task: "In `main`: call `people` with `rounds`. Put the answer in `all`."
+      hint: "A call with an answer looks like this: `x = add(2, 3);`"
+      code: "all = people(rounds);"
+    - task: "Print `Without you:` and `all - 1`."
+      hint: "You can do math inside `cout`: `cout << \"Left: \" << a - b << endl;`"
+      code: "cout << \"Without you: \" << all - 1 << endl;"
+  bug:
+    output: "Rounds of calls: 3\nPeople who know: 7\nWithout you: 6"
+    see: "Run it. It prints `People who know: 7`. But 1 + 2 + 4 + 8 = 15. The last 8 people are missing!"
+    watch:
+      line: "return 1 + others;"
+      do: "Look at `rounds` and `others` on the left."
+      ask: "`rounds` is 1, so this person calls 2 friends. What is in `others`?"
+    why: "`others` is 0, but it must be 2. The last friends call nobody, so `rounds` is 0. But they **know** the news! Each of them is 1 person, not 0."
+    find: "if (rounds == 0) return 0;"
+    replace: "if (rounds == 0) return 1;"
+  check: "It must print `People who know: 15`. Now change `rounds` in `main` to 4. First say the answer, then run it: 31. Take 3 points."
+  changes:
+    - {find: "int rounds = 3;", replace: "int rounds = 4;", output: "Rounds of calls: 4\nPeople who know: 31\nWithout you: 30"}
+
+- file: 04_arrays/build_coldest_day.cpp
+  title: "Coldest day"
+  given: "Day 1 is 12\nWeek:\nLowest 0"
+  output: "Day 1 is 12\nWeek: 12 9 14 5 8 11 7\nLowest 5 on day 4"
+  first: "It runs, but the week is empty and the lowest is 0. Now you make it work."
+  pieces:
+    - task: "In the loop: print `temp[i]` and a space."
+      hint: "For an array `a` it is `cout << a[i] << \" \";`"
+      code: "cout << temp[i] << \" \";"
+    - task: "If `temp[i]` is less than `low`, put it in `low`. Put `i` in `day`."
+      hint: "Two lines go in the `if`, so it needs `{ }`."
+      code: |
+        if (temp[i] < low) {
+            low = temp[i];
+            day = i;
+        }
+    - task: "Print ` on day ` and `day + 1`. Box 0 is day 1."
+      hint: "You can do math inside `cout`: `cout << \" of \" << a + b;`"
+      code: "cout << \" on day \" << day + 1;"
+  bug:
+    output: "Day 1 is 12\nWeek: 12 9 14 5 8 11 7\nLowest 0 on day 1"
+    see: "Run it. It prints `Lowest 0 on day 1`. But no day has 0!"
+    watch:
+      line: "if (temp[i] < low) {"
+      do: "Does the program ever go inside the `if`?"
+      ask: "`low` is 0. Is 12 less than 0? Is any day less than 0?"
+    why: "`low` starts at 0, and all days are warmer than 0. So the `if` is never true. Start with a real day: the first one."
+    find: "int low = 0;"
+    replace: "int low = temp[0];"
+  check: "It must print `Lowest 5 on day 4`. Now change the 8 to 2. First say the answer, then run it: `Lowest 2 on day 5`. Take 3 points."
+  changes:
+    - {find: "5, 8, 11", replace: "5, 2, 11", output: "Day 1 is 12\nWeek: 12 9 14 5 2 11 7\nLowest 2 on day 5"}
+
+- file: 05_pointers/build_send_money.cpp
+  title: "Send money"
+  given: "Before: you 100, Sami 20"
+  output: "Before: you 100, Sami 20\nSami had 20\nAfter: you 70, Sami 50"
+  first: "It runs, but no money moves. Now you make it work."
+  pieces:
+    - task: "In `sendMoney`: add `amount` to the box that `to` points to."
+      hint: "`*p` is the box. To add 5 to it: `*p = *p + 5;`"
+      code: "*to = *to + amount;"
+    - task: "In `main`: call `sendMoney`. Send 30 from `you` to `sami`."
+      hint: "The function wants addresses. `&x` is the address of `x`."
+      code: "sendMoney(&you, &sami, 30);"
+    - task: "Print `After: you` and `you`, then `, Sami` and `sami`."
+      hint: "Look at the `Before` line. It is almost the same."
+      code: "cout << \"After: you \" << you << \", Sami \" << sami << endl;"
+  bug:
+    output: "Before: you 100, Sami 20\nSami had 20\nAfter: you 100, Sami 50"
+    see: "Run it. Sami has 50, but you still have 100. The bank made 30 from nothing!"
+    watch:
+      line: "money = money - amount;"
+      keys: "++f10++ one time"
+      do: "Look at `money` on the left. Then click the small arrow next to `from`."
+      ask: "`money` is 70. Is `*from` 70 too?"
+    why: "`money` is a **copy** of `*from`. The copy changes, but your box does not. Put the answer in `*from`."
+    find: "money = money - amount;"
+    replace: "*from = money - amount;"
+  check: "It must print `After: you 70, Sami 50`. Now send 45. First say the answer, then run it: `you 55, Sami 65`. Take 3 points."
+  changes:
+    - {find: "&sami, 30", replace: "&sami, 45", output: "Before: you 100, Sami 20\nSami had 20\nAfter: you 55, Sami 65"}

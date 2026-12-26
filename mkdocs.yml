@@ -84,6 +84,7 @@ nav:
       - Traps and Quiz: loops/quiz.md
   - Functions:
       - Call, Copy or Original: functions/index.md
+      - "Build: Shop Bill": functions/build.md
       - Names and Defaults: functions/names-defaults.md
       - Traps and Quiz: functions/quiz.md
   - Recursion:

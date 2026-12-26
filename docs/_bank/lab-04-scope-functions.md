@@ -15,6 +15,32 @@
 
     `show()` makes its own `x` each time: 5, then 6. The `x++` in `main` uses the `x` at the top: 1, then 2.
 
+??? example "Watch how it works"
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../../assets/functions/how-04-scope-poster.png"
+             aria-label="Video: how 04_scope works, one line at a time">
+        <source src="../../assets/functions/how-04-scope.mp4" type="video/mp4">
+      </video>
+    </figure>
+
+    The same steps in a table. Each row shows the boxes **after** that line.
+
+    | Line | x at the top | x in show | Prints |
+    | --- | --- | --- | --- |
+    | 15 | 1 |  |  |
+    | 9 | 1 | 5 |  |
+    | 10 | 1 | 6 |  |
+    | 11 | 1 | 6 | `6` |
+    | 12 | 1 |  |  |
+    | 16 | 2 |  |  |
+    | 17 | 2 |  | `2` |
+    | 18 | 2 |  |  |
+    | 9 | 2 | 5 |  |
+    | 10 | 2 | 6 |  |
+    | 11 | 2 | 6 | `6` |
+    | 19 | 2 |  | `2` |
+
 !!! try-it "Change and observe"
     **Change 1.** Make `int x = 5;` into `x = 5;`
 

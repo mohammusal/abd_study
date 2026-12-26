@@ -329,9 +329,9 @@ def check_build(build: dict) -> list[str]:
     if text.count(build["bug"]["find"]) != 1:
         fail("the bug must be one time in the code we give him")
         return bad
-    if build["bug"]["watch"]["line"] not in text:
-        fail("the line to stop at is not in the file")
     stages = build_stages(text, build)
+    if build["bug"]["watch"]["line"] not in stages["bug"]:  # it can be a line that he wrote
+        fail("the line to stop at is not in the program")
     if code_lines(stages["fixed"]) > 40:
         fail(f"{code_lines(stages['fixed'])} code lines, the limit is 40")
     want = {"given": build["given"], "bug": build["bug"]["output"], "fixed": build["output"]}
@@ -349,17 +349,24 @@ def check_build(build: dict) -> list[str]:
         res = run(stages["fixed"], more.get("stdin", ""))
         if res["status"] != "ok" or tidy(res["out"]) != tidy(more["output"]):
             fail(f"extra run: expected {tidy(more['output'])!r}, got {res['status']} {tidy(res['out'])!r}")
+    for change in build.get("changes", []):  # a change that the page asks for at the end
+        res = run(stages["fixed"].replace(change["find"], change["replace"]), build.get("stdin", ""))
+        if res["status"] != "ok" or tidy(res["out"]) != tidy(change["output"]):
+            fail(f"change: expected {tidy(change['output'])!r}, got {res['status']} {tidy(res['out'])!r}")
     return bad
 
 
 # ---------------------------------------------------------------------- traces
 
-NOT_VALUES = {"line", "test", "out", "why", "open"}
+NOT_VALUES = {"line", "test", "out", "why", "open", "back"}
 
 
 def cell(value: object) -> str:
     """[4, 7, 0] is written as 4 7 0."""
     return " ".join(map(str, value)) if isinstance(value, list) else str(value)
+
+
+HEADS = {"calls": "Open calls"}
 
 
 def table_columns(steps: list[dict]) -> list[str]:
@@ -388,13 +395,26 @@ def record(text: str, name: str) -> dict:
     return json.loads(done.stdout)
 
 
+def comes_back(line: str, values: dict, last_back: object) -> str:
+    """The value of a return line. A call inside it has the value that came back just before."""
+    found = re.search(r"return (.+);", line)
+    if not found:
+        return "nothing"
+    rule = re.sub(r"\b[a-zA-Z_]\w*\([^()]*\)", str(last_back), found[1]).replace("/", "//")
+    names = {k: float(v) if "." in v else int(v) for k, v in values.items() if re.fullmatch(r"-?\d+(\.\d+)?", str(v))}
+    try:
+        return f"{eval(rule, {'__builtins__': {}}, names):g}"  # only text from our own files
+    except Exception:
+        return "unknown"
+
+
 def check_trace(lab: dict, real: dict | None = None, hits: list | None = None) -> list[str]:
     """Every row must be a real step: same line, same values after it, same text printed.
 
     hits collects the number of the stop for each row. The video maker needs it.
     """
     real = real or record((LABS / lab["file"]).read_text(), Path(lab["file"]).name)
-    stops, at, printed, bad = real["stops"], 0, "", []
+    stops, at, printed, bad, last_back = real["stops"], 0, "", [], None
     for number, row in enumerate(lab["steps"], 1):
         where = f"{lab['file']}: step {number}"
         if row.get("test"):
@@ -407,6 +427,7 @@ def check_trace(lab: dict, real: dict | None = None, hits: list | None = None) -
                 bad.append(f"{where}: {rule!r} is {truth}, the table says {answer!r}")
         printed += row.get("out", "")
         if "skip" in row:
+            last_back = row.get("back", last_back)
             if hits is not None:
                 hits.append(None)
             continue
@@ -419,13 +440,20 @@ def check_trace(lab: dict, real: dict | None = None, hits: list | None = None) -
             for frame in reversed(after["frames"]):  # the open call is last, so it wins
                 values.update({f"{frame['name']}.{k}": v for k, v in frame["values"].items()})
                 values.update(frame["values"])
+            # calls: the n of each open call, the first call first
+            values["calls"] = " ".join(f["values"].get("n", "?") for f in reversed(after["frames"]) if f["name"] != "main")
             wrong = {k: cell(values.get(k)) for k, v in row.items()
                      if k not in NOT_VALUES and v != "" and cell(values.get(k)) != cell(v)}
             if after["out"] != printed:
                 wrong["printed so far"] = after["out"]
             if "open" in row and len(after["frames"]) != row["open"]:
                 wrong["open"] = str(len(after["frames"]))
+            if "back" in row:  # work out the return line again, with the real values
+                answer = comes_back((LABS / lab["file"]).read_text().split("\n")[row["line"] - 1], stops[i]["frames"][0]["values"], last_back)
+                if answer != str(row["back"]):
+                    wrong["back"] = answer
             if not wrong:
+                last_back = row.get("back", last_back)
                 at, found = i + 1, True
                 break
             if not (number > 1 and "skip" in lab["steps"][number - 2]):
@@ -520,16 +548,17 @@ def how_file(lab: dict) -> str:
     return f"{folder[3:]}/how-{Path(name).stem.replace('_', '-')}"
 
 
-def steps_md(steps: list[dict]) -> str:
+def steps_md(steps: list[dict], heads: dict) -> str:
     """The same table as in the video."""
-    names, tests = table_columns(steps), any("test" in row for row in steps)
-    head = ["Line", *(f"`{n}`" for n in names), *(["Test"] if tests else []), "Prints"]
+    names, tests, backs = table_columns(steps), any("test" in row for row in steps), any("back" in row for row in steps)
+    head = ["Line", *({**HEADS, **heads}.get(n, f"`{n}`") for n in names), *(["Test"] if tests else []), *(["Comes back"] if backs else []), "Prints"]
     rows = ["| " + " | ".join(head) + " |", "| " + " | ".join(["---"] * len(head)) + " |"]
     for row in steps:
         out = row.get("out", "").strip("\n").strip()
         prints = f"`{out}`" if out else ("new line" if "\n" in row.get("out", "") else "")
         cells = ["..." if "skip" in row else str(row["line"]), *(cell(row.get(n, "")) for n in names)]
-        rows.append("| " + " | ".join([*cells, *([row.get("test", "")] if tests else []), prints]) + " |")
+        rows.append("| " + " | ".join([*cells, *([row.get("test", "")] if tests else []),
+                                    *([str(row.get("back", ""))] if backs else []), prints]) + " |")
     return "\n".join(rows)
 
 
@@ -540,7 +569,7 @@ def how_md(lab: dict, prefix: str) -> str:
     name = Path(lab["file"]).stem
     return '??? example "Watch how it works"\n' + indent(
         video_md(f"{prefix}assets/{how_file(lab)}", f"Video: how {name} works, one line at a time")
-        + "\n\nThe same steps in a table. Each row shows the boxes **after** that line.\n\n" + steps_md(lab["steps"])) + "\n"
+        + "\n\nThe same steps in a table. Each row shows the boxes **after** that line.\n\n" + steps_md(lab["steps"], lab.get("heads", {}))) + "\n"
 
 
 def on_screen(output: str, build: dict, typed: str) -> str:
@@ -570,7 +599,7 @@ def build_md(build: dict, prefix: str) -> str:
     for n, piece in enumerate(build["pieces"], 1):
         out += [f"**Piece {n}.** {piece['task']}", "", f'??? tip "Hint for piece {n}"', indent(piece["hint"].strip()), ""]
     out += ["## 3. Find the bug", "", f"{bug['see']} Your pieces are fine. One line that **we** gave you is wrong.", "",
-            f"1. Put a red dot on the line `{watch['line']}`.", f"2. Press ++f5++, then ++f10++ again and again. {watch['do']}",
+            f"1. Put a red dot on the line `{watch['line']}`.", f"2. Press ++f5++, then {watch.get('keys', '++f10++ again and again')}. {watch['do']}",
             f"3. {watch['ask']}", "4. Change one line. Run it again.", "",
             '??? bug "Show the bug and the fix"', indent("\n".join([
                 f"**The bug:** {bug['why']}", "", "**Change this:**", "", f"```cpp\n{dedent(bug['find']).strip()}\n```", "",

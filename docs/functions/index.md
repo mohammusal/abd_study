@@ -72,4 +72,4 @@ It prints `1 2`. Books call these **by value** (copy) and **by reference** (`&`)
 
 ## Next step
 
-Go to [Names and Defaults](names-defaults.md).
+Use your functions: [build a shop bill](build.md).
