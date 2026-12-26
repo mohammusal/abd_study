@@ -1,0 +1,342 @@
+# ---------------------------------------------------------------- in the lessons
+- id: loops-while-1
+  group: lesson
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int i = 10;
+    while (i > 4) {
+        cout << i << " ";
+        i -= 3;
+    }
+  options: ["10 7 4", "10 7", "7 4", "10 7 4 1"]
+  answer: B
+  why: "`i` is 10, then 7, then 4. The test `4 > 4` is false, so 4 is not printed."
+  wrong:
+    A: "4 is not bigger than 4. The loop stops before the print."
+    C: "The print comes before `i -= 3`, so 10 is printed first."
+    D: "The loop stops at 4. It never gets to 1."
+
+- id: loops-while-2
+  group: lesson
+  topic: loops
+  kind: type
+  ask: "What is the data type of `i < 5`?"
+  setup: "int i = 1;"
+  expr: "i < 5"
+  options: ["int", "double", "char", "bool"]
+  answer: D
+  why: "A test has only two results: true or false. That type is `bool`."
+  wrong:
+    A: "`i` is an `int`, but the question is about the whole test."
+    B: "There is no number with a decimal point here."
+    C: "`char` is for one letter, such as `'A'`."
+
+- id: loops-for-1
+  group: lesson
+  topic: loops
+  kind: output
+  change: true
+  ask: "This code printed `1 3 5`. Then `i < 6` was changed to `i < 5`. What does it print now?"
+  code: |
+    for (int i = 1; i < 5; i += 2) {
+        cout << i << " ";
+    }
+  options: ["1 3", "1 3 5", "1 2 3 4", "3 5"]
+  answer: A
+  why: "`i` is 1, 3, 5. Now `5 < 5` is false, so 5 is not printed."
+  wrong:
+    B: "This is the old output. 5 is not less than 5."
+    C: "`i += 2` adds 2 each time, not 1."
+    D: "`i` starts at 1, so 1 is printed first."
+
+- id: loops-do-1
+  group: lesson
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int x = 10;
+    do {
+        cout << x << " ";
+        x += 5;
+    } while (x < 10);
+    cout << "end " << x;
+  options: ["end 10", "10 15 end 20", "10 end 15", "10 end 10"]
+  answer: C
+  why: "The body runs one time before the test. Then `15 < 10` is false."
+  wrong:
+    A: "This is what a `while` loop does. A `do-while` runs at least one time."
+    B: "After the first round the test is false. There is no second round."
+    D: "`x += 5` already ran, so `x` is 15."
+
+- id: loops-stop-1
+  group: lesson
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    for (int i = 1; i <= 6; i++) {
+        if (i % 2 == 0) continue;
+        if (i == 5) break;
+        cout << i;
+    }
+  options: ["135", "13", "246", "1356"]
+  answer: B
+  why: "2 and 4 are skipped. At 5 the loop ends before the print."
+  wrong:
+    A: "At 5, `break` runs before `cout`. So 5 is not printed."
+    C: "Even numbers are the ones that are skipped."
+    D: "After `break`, no more rounds happen."
+
+- id: loops-nested-1
+  group: lesson
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int count = 0;
+    for (int a = 1; a <= 3; a++) {
+        for (int b = 1; b <= 4; b++) {
+            count++;
+        }
+    }
+    cout << count;
+  options: ["7", "4", "3", "12"]
+  answer: D
+  why: "The outer loop runs 3 times. Each time, the inner loop runs 4 times. 3 x 4 = 12."
+  wrong:
+    A: "Do not add 3 and 4. The inner loop runs again for every `a`."
+    B: "This is only one round of the outer loop."
+    C: "This is only the number of outer rounds."
+
+# ------------------------------------------------------------------------- quiz
+- id: loops-quiz-1
+  group: quiz
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int p = 1;
+    for (int i = 1; i <= 4; i++) {
+        p *= i;
+    }
+    cout << p;
+  options: ["10", "24", "4", "6"]
+  answer: B
+  why: "`p` is 1, 2, 6, 24. The code multiplies: 1 x 2 x 3 x 4."
+  wrong:
+    A: "10 is the sum. Look again: `*=` multiplies."
+    C: "4 is the last `i`, not `p`."
+    D: "You stopped one round early. `i <= 4` lets 4 in."
+
+- id: loops-quiz-2
+  group: quiz
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int n = 472, s = 0;
+    while (n > 0) {
+        s += n % 10;
+        n /= 10;
+    }
+    cout << s;
+  options: ["274", "472", "13", "3"]
+  answer: C
+  why: "`n % 10` takes the last digit. `n / 10` removes it. So `s` is 2 + 7 + 4 = 13."
+  wrong:
+    A: "The digits come in this order, but the code adds them."
+    B: "`s` starts at 0 and only gets digits."
+    D: "3 is the number of digits, not their sum."
+
+- id: loops-quiz-3
+  group: quiz
+  topic: loops
+  kind: output
+  warn_ok: true
+  ask: "What does it print? Look at every `;`"
+  code: |
+    int s = 0, i;
+    for (i = 1; i <= 3; i++);
+    {
+        s += i;
+    }
+    cout << s;
+  options: ["4", "6", "3", "0"]
+  answer: A
+  why: "The Sneaky Semicolon! The loop body is empty. After the loop `i` is 4, and `s += i` runs one time."
+  wrong:
+    B: "This would be right without the `;` after `for (...)`."
+    C: "The loop stops when `i` is 4, not 3."
+    D: "The `{ }` part still runs one time."
+
+- id: loops-quiz-4
+  group: quiz
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int x = 4;
+    while (x-- > 1) {
+        cout << x << " ";
+    }
+    cout << "end " << x;
+  options: ["4 3 2 end 1", "3 2 end 1", "3 2 1 end 1", "3 2 1 end 0"]
+  answer: D
+  why: "`x--` tests the old value, then takes 1 away. The last test is `1 > 1`: false, but `x` still becomes 0."
+  wrong:
+    A: "`x` goes down before the print. So 3 is first."
+    B: "When `x` is 2, the test `2 > 1` is true. Then `x` is 1 and is printed."
+    C: "The last test also takes 1 away. So `x` is 0."
+
+- id: loops-quiz-5
+  group: quiz
+  topic: loops
+  kind: output
+  expect: endless
+  ask: "What happens when it runs?"
+  code: |
+    int i = 1;
+    while (i <= 5) {
+        if (i == 3) continue;
+        cout << i << " ";
+        i++;
+    }
+  options: ["It prints 1 2 4 5", "It prints 1 2 and stops", "It prints 1 2 and never stops", "It does not compile"]
+  answer: C
+  why: "At 3, `continue` skips `i++`. So `i` stays 3 forever."
+  wrong:
+    A: "This is true for a `for` loop. In a `while`, `continue` can skip the `i++` line."
+    B: "`continue` does not end the loop. `break` does."
+    D: "The code is correct C++. The problem is in the idea."
+
+- id: loops-quiz-6
+  group: quiz
+  topic: loops
+  kind: output
+  change: true
+  ask: "This code printed `1 12 123`. Then the inner loop was changed to start at `i` and stop at 3. What does it print now?"
+  code: |
+    for (int i = 1; i <= 3; i++) {
+        for (int j = i; j <= 3; j++) {
+            cout << j;
+        }
+        cout << " ";
+    }
+  options: ["123 23 3", "123 123 123", "1 12 123", "321 32 3"]
+  answer: A
+  why: "`j` starts at `i`. So the rows are 1 to 3, 2 to 3, and 3 to 3."
+  wrong:
+    B: "This happens when `j` always starts at 1."
+    C: "This is the old output."
+    D: "`j++` counts up, not down."
+
+- id: loops-quiz-7
+  group: quiz
+  topic: loops
+  kind: error
+  line: 5
+  ask: "Which line has the error?"
+  code: |
+    int sum = 0;
+    for (int i = 1; i <= 3; i++) {
+        sum += i;
+    }
+    cout << i << " " << sum;
+  fixed: |
+    int sum = 0;
+    for (int i = 1; i <= 3; i++) {
+        sum += i;
+    }
+    cout << sum;
+  options: ["Line 1", "Line 2", "Line 3", "Line 5"]
+  answer: D
+  why: "`i` is made inside the `for` line. After the loop, `i` does not exist."
+  wrong:
+    A: "This line is correct. It makes `sum` and gives it 0."
+    B: "This line is correct. It has two `;` and no `;` at the end."
+    C: "Inside the loop, `i` exists. This is fine."
+
+- id: loops-quiz-8
+  group: quiz
+  topic: loops
+  kind: error
+  line: 4
+  ask: "Which line has the error?"
+  code: |
+    int x = 0;
+    do {
+        x++;
+    } while (x < 3)
+    cout << x;
+  fixed: |
+    int x = 0;
+    do {
+        x++;
+    } while (x < 3);
+    cout << x;
+  options: ["Line 2", "Line 4", "Line 3", "Line 5"]
+  answer: B
+  why: "A `do-while` needs a `;` after the test."
+  wrong:
+    A: "`do {` is correct. The test comes at the end."
+    C: "`x++;` is correct."
+    D: "This line is correct. The problem is just before it."
+
+- id: loops-quiz-9
+  group: quiz
+  topic: loops
+  kind: type
+  ask: "`sum` is an `int`. What is the data type of `sum / 2.0`?"
+  setup: "int sum = 7;"
+  expr: "sum / 2.0"
+  options: ["int", "bool", "double", "float"]
+  answer: C
+  why: "`2.0` is a `double`. When an `int` meets a `double`, the result is a `double`."
+  wrong:
+    A: "This is true for `sum / 2`. But here it is `2.0`."
+    B: "This is not a test. It is a number."
+    D: "A number like `2.0` is a `double`. A `float` is written `2.0f`."
+
+- id: loops-quiz-10
+  group: quiz
+  topic: loops
+  kind: same
+  ask: "Which loop prints the same as this one?"
+  code: |
+    for (int i = 0; i < 3; i++) {
+        cout << i;
+    }
+  options:
+    - |
+      int i = 0;
+      while (i < 3) {
+          cout << i;
+          i++;
+      }
+    - |
+      int i = 0;
+      while (i < 3) {
+          i++;
+          cout << i;
+      }
+    - |
+      int i = 1;
+      while (i <= 3) {
+          cout << i;
+          i++;
+      }
+    - |
+      int i = 0;
+      while (i <= 3) {
+          cout << i;
+          i++;
+      }
+  answer: A
+  why: "Same start, same test, and the change comes after the print. Both print `012`."
+  wrong:
+    B: "Here `i++` comes before the print. It prints `123`."
+    C: "It starts at 1. It prints `123`."
+    D: "`<=` gives one more round. It prints `0123`."

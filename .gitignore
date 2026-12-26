@@ -1,0 +1,14 @@
+# Planning files stay on the owner's computer
+openspec/
+
+.venv/
+__pycache__/
+site/
+.cache/
+.raw-captures/
+.DS_Store
+
+# Built programs
+labs/**/*.exe
+labs/**/*.dSYM/
+labs/build/

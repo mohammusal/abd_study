@@ -1,0 +1,12 @@
+[project]
+name = "abd-study"
+version = "0.1.0"
+description = "A simple, visual C++ exam guide with tiny programs to run"
+requires-python = ">=3.12"
+dependencies = ["mkdocs-material>=9.5,<10", "mkdocs-glightbox", "pyyaml"]
+
+[dependency-groups]
+visuals = ["pillow", "imageio-ffmpeg"]
+
+[tool.uv]
+package = false
