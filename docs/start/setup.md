@@ -19,17 +19,17 @@ You need three things:
     winget install -e --id BrechtSanders.WinLibs.POSIX.UCRT
     ```
 
-3. If it asks a question, type `Y` and press ++enter++. Wait until it says **Successfully installed**.
+3. If it asks a question, type `Y` and press ++enter++. Wait until it says **Successfully installed**. This can take 5 minutes.
 4. Do the same with this line:
 
     ```powershell
     winget install -e --id Git.Git
     ```
 
-5. **Close** the dark window. Close VS Code too, if it is open.
+5. **Close** every dark window. Close VS Code too, if it is open. Old windows do not know the new tools.
 
 !!! success "Check"
-    Open PowerShell again. Type each line and press ++enter++.
+    Open PowerShell again **from the Start menu**. Type each line and press ++enter++.
 
     ```powershell
     g++ --version
