@@ -74,6 +74,34 @@ A different return type alone is **not** enough. It does not compile.
 
 --8<-- "_bank/lab-05-default-functions.md"
 
+## Words and ready functions
+
+<p class="exam-line"><strong>Exam:</strong> The question may use these words from your slides.</p>
+
+For `int add(int a, int b)` and the call `add(2, 3)`:
+
+| Word | Means | Here |
+| --- | --- | --- |
+| Formal parameter | the name in the function | `a` and `b` |
+| Actual parameter | the value you send | `2` and `3` |
+| Prototype | the first line, with `;`, above `main` | `int add(int, int);` |
+
+You need a prototype when the function is written **below** `main`.
+
+Some functions are ready. Add `#include <cmath>`. They give a `double`.
+
+| Code | Value | Means |
+| --- | --- | --- |
+| `pow(2, 3)` | 8 | 2 x 2 x 2 |
+| `sqrt(16)` | 4 | square root |
+| `floor(2.7)` | 2 | go down |
+| `ceil(2.1)` | 3 | go up |
+| `floor(-2.1)` | -3 | down, so -3 |
+
+--8<-- "_bank/functions-math-1.md"
+
+--8<-- "_bank/functions-prototype-1.md"
+
 ## Next step
 
 Go to [Traps and Quiz](quiz.md).

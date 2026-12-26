@@ -15,6 +15,14 @@
 
     Coming back: 1, then 2 x 1 = 2, then 3 x 2 = 6, then 4 x 6 = 24.
 
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../assets/recursion/factorial-poster.png"
+             aria-label="Video: calls go down, then come back">
+        <source src="../assets/recursion/factorial.mp4" type="video/mp4">
+      </video>
+    </figure>
+
 !!! try-it "Change and observe"
     **Change 1.** Make `n * small` into `n + small`
 

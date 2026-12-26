@@ -15,6 +15,14 @@
 
     `a[2]` is 4 + 7 = 11, and `a[4]` is 11 - 1 = 10. Nobody gave `a[3]` a value, so it is 0.
 
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../assets/arrays/index-poster.png"
+             aria-label="Video: the boxes fill up">
+        <source src="../assets/arrays/index.mp4" type="video/mp4">
+      </video>
+    </figure>
+
 !!! try-it "Change and observe"
     **Change 1.** Make `{4, 7}` into `{4}`
 

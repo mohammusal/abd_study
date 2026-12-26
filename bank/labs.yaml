@@ -105,6 +105,7 @@
 - file: 02_functions/02_copy.cpp
   output: "in 15\nmain 5"
   why: "The function changes its own copy. The box in `main` is still 5."
+  video: {file: functions/copy, label: "Video: only the copy changes"}
   watch: {line: 8, has: "cout << \"in \"", vars: "`n`"}
   changes:
     - find: "int n)"
@@ -199,6 +200,7 @@
 - file: 03_recursion/03_factorial.cpp
   output: "24"
   why: "Coming back: 1, then 2 x 1 = 2, then 3 x 2 = 6, then 4 x 6 = 24."
+  video: {file: recursion/factorial, label: "Video: calls go down, then come back"}
   watch: {line: 9, has: "return n * small", vars: "`n` and `small`"}
   changes:
     - find: "n * small"
@@ -238,6 +240,7 @@
 - file: 04_arrays/01_index.cpp
   output: "4 7 11 0 10"
   why: "`a[2]` is 4 + 7 = 11, and `a[4]` is 11 - 1 = 10. Nobody gave `a[3]` a value, so it is 0."
+  video: {file: arrays/index, label: "Video: the boxes fill up"}
   watch: {line: 9, has: "a[4] =", vars: "`a` (click the small arrow to open it)"}
   changes:
     - find: "{4, 7}"
@@ -319,7 +322,8 @@
 - file: 05_pointers/01_address.cpp
   output: "7 7 20"
   why: "`*p` and `x` are the same box. If one changes, the other one does too."
-  watch: {line: 9, has: "*p = *p", vars: "`x` and `p`"}
+  video: {file: pointers/address, label: "Video: change one, and both change"}
+  watch: {line: 9, has: "*p = *p", vars: "`x` and `p` (click the small arrow to see `*p`)"}
   changes:
     - find: "*p + 2"
       replace: "*p * 2"

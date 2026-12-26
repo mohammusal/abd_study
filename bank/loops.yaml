@@ -111,6 +111,49 @@
     B: "This is only one round of the outer loop."
     C: "This is only the number of outer rounds."
 
+- id: loops-sentinel-1
+  group: lesson
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  stdin: "4 6 -1 9"
+  code: |
+    int x, sum = 0;
+    cin >> x;
+    while (x != -1) {
+        sum += x;
+        cin >> x;
+    }
+    cout << sum;
+  options: ["9", "10", "18", "19"]
+  answer: B
+  why: "4 + 6 = 10. Then `x` is -1, so the loop stops. Nobody reads the 9."
+  wrong:
+    A: "The -1 only stops the loop. It is not added."
+    C: "The loop stops at -1, so the 9 is never read. The -1 is not added."
+    D: "The loop stops at -1, so the 9 is never read."
+
+- id: loops-flag-1
+  group: lesson
+  topic: loops
+  kind: output
+  ask: "What does it print?"
+  code: |
+    bool found = false;
+    int i = 5;
+    while (!found) {
+        i++;
+        if (i % 4 == 0) found = true;
+    }
+    cout << i;
+  options: ["4", "7", "8", "9"]
+  answer: C
+  why: "`i` is 6, 7, 8. Then `8 % 4` is 0, so `found` is true and the loop stops."
+  wrong:
+    A: "`i` starts at 5 and goes up. It never gets to 4."
+    B: "`7 % 4` is 3, not 0. There is one more round."
+    D: "The loop stops right after 8. There is no `i++` after that."
+
 # ------------------------------------------------------------------------- quiz
 - id: loops-quiz-1
   group: quiz

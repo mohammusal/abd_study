@@ -370,3 +370,50 @@
     A: "`i` starts at 0. It prints `024`."
     B: "It prints `234`."
     C: "It prints `135`."
+
+- id: arrays-copy-1
+  group: lesson
+  topic: arrays
+  kind: error
+  line: 3
+  ask: "Which line is wrong?"
+  code: |
+    int a[3] = {1, 2, 3};
+    int b[3];
+    b = a;
+    cout << b[0] << a[2];
+  fixed: |
+    int a[3] = {1, 2, 3};
+    int b[3];
+    for (int i = 0; i < 3; i++) b[i] = a[i];
+    cout << b[0] << a[2];
+  options: ["Line 1", "Line 2", "Line 3", "Line 4"]
+  answer: C
+  why: "You cannot copy an array with `=`. Use a loop: `b[i] = a[i];`"
+  wrong:
+    A: "3 boxes and 3 values. This is fine."
+    B: "An array can be made with no values. Fill it before you read it."
+    D: "`b[0]` and `a[2]` are real boxes."
+
+- id: arrays-search-1
+  group: lesson
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[5] = {4, 9, 2, 9, 7};
+    int place = -1;
+    for (int i = 0; i < 5; i++) {
+        if (a[i] == 9) {
+            place = i;
+            break;
+        }
+    }
+    cout << place;
+  options: ["9", "1", "2", "3"]
+  answer: B
+  why: "The first 9 is in box 1. Then `break` stops the search."
+  wrong:
+    A: "9 is the value. The code saves the box number."
+    C: "It is the second box, but we count from 0."
+    D: "Without `break` it would be 3. The search stops at the first 9."

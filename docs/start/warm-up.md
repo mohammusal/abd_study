@@ -60,6 +60,16 @@ Open a note only if you need it.
 ??? note "Note 15: && and ||"
     <a id="note-15"></a>`&&` means and: both sides must be true. `||` means or: one true side is enough.
 
+??? note "Note 16: More small facts from your slides"
+    | Code | What it means |
+    | --- | --- |
+    | `2box`, `my box`, `int` | Bad names. No digit first, no space, no C++ word. |
+    | `static_cast<double>(7) / 2` | 7 becomes 7.0 first, so the answer is 3.5. |
+    | `x > 5 ? 1 : 2` | If true, take 1. If false, take 2. |
+    | `setw(5)` | The next print takes 5 places. |
+    | `cin.get(c)` | Reads one letter. A space counts too. |
+    | `"Air" < "Bill"` | With `string`, compare letter by letter: A is before B. |
+
 ## Old class code
 
 !!! class-code "Class code and modern code"

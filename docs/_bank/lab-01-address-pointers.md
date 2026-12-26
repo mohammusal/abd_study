@@ -6,7 +6,7 @@
 
 1. **Predict** the output. Write it on paper.
 2. **Run** it with ++f5++. Were you right? Take 1 point.
-3. **Watch** it: put a red dot on line 9. Press ++f5++, then ++f10++ again and again. Look at `x` and `p` on the left.
+3. **Watch** it: put a red dot on line 9. Press ++f5++, then ++f10++ again and again. Look at `x` and `p` (click the small arrow to see `*p`) on the left.
 
 ??? example "Show the real output"
     ```text
@@ -14,6 +14,14 @@
     ```
 
     `*p` and `x` are the same box. If one changes, the other one does too.
+
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../assets/pointers/address-poster.png"
+             aria-label="Video: change one, and both change">
+        <source src="../assets/pointers/address.mp4" type="video/mp4">
+      </video>
+    </figure>
 
 !!! try-it "Change and observe"
     **Change 1.** Make `*p + 2` into `*p * 2`

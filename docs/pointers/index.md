@@ -87,6 +87,23 @@ After `delete p;` do not use `*p`. The box is gone.
 
 --8<-- "_bank/pointers-new-1.md"
 
+## Small rules for pointers
+
+<p class="exam-line"><strong>Exam:</strong> "What is the type of <code>q</code>?"</p>
+
+| Code | What it means |
+| --- | --- |
+| `int *p, q;` | Only `p` is a pointer. `q` is a normal `int`. |
+| `p == q` | Is it the same **box**? |
+| `*p == *q` | Is it the same **value**? |
+| `p + 1` | One box, not one byte. An `int` has 4 bytes, a `double` has 8. |
+
+`new` without `delete` is a **memory leak**: the box is lost, but still used up.
+
+--8<-- "_bank/pointers-names-1.md"
+
+--8<-- "_bank/pointers-compare-1.md"
+
 ## Next step
 
 Go to [Traps and Quiz](quiz.md).

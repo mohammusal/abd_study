@@ -61,6 +61,23 @@ It adds each **column**.
 
 --8<-- "_bank/lab-04-grid-arrays.md"
 
+## Small rules for arrays
+
+<p class="exam-line"><strong>Exam:</strong> "Which line is wrong?"</p>
+
+| Code | What happens |
+| --- | --- |
+| `b = a;` | Does not compile. Copy box by box, with a loop. |
+| `int a[] = {5, 6, 7};` | C++ counts for you: 3 boxes. |
+| `void f(const int a[])` | `f` can read the array, but not change it. |
+| `void f(int m[][3])` | A grid needs its number of columns. |
+
+**Search** means: look at box 0, then 1, then 2. Stop when you find it.
+
+--8<-- "_bank/arrays-copy-1.md"
+
+--8<-- "_bank/arrays-search-1.md"
+
 ## Next step
 
 Go to [Traps and Quiz](quiz.md).

@@ -16,6 +16,14 @@
 
     The function changes its own copy. The box in `main` is still 5.
 
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../assets/functions/copy-poster.png"
+             aria-label="Video: only the copy changes">
+        <source src="../assets/functions/copy.mp4" type="video/mp4">
+      </video>
+    </figure>
+
 !!! try-it "Change and observe"
     **Change 1.** Make `int n)` into `int &n)`
 

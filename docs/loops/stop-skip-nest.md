@@ -63,6 +63,30 @@ The inner loop **starts again** for every row. Think of a clock: the small steps
 
 --8<-- "_bank/loops-nested-1.md"
 
+## Which loop, and how does it stop?
+
+<p class="exam-line"><strong>Exam:</strong> "Which loop is best here?"</p>
+
+| You know | Best loop |
+| --- | --- |
+| how many rounds | `for` |
+| maybe zero rounds | `while` |
+| at least one round | `do-while` |
+
+A loop can stop in different ways. Your slides give each way a name:
+
+| Code | Stops when | Name in the slides |
+| --- | --- | --- |
+| `while (i <= 5)` | the count is done | counter |
+| `while (x != -1)` | the user types -1 | sentinel |
+| `while (!found)` | a yes/no box changes | flag |
+| `while (cin >> x)` | there is no more input | EOF |
+| `for (;;)` | never, without `break` | infinite |
+
+--8<-- "_bank/loops-sentinel-1.md"
+
+--8<-- "_bank/loops-flag-1.md"
+
 ## Next step
 
 Go to [Traps and Quiz](quiz.md).

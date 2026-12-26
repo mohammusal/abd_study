@@ -367,3 +367,37 @@
     B: "This is 3 + 2. It prints `5`."
     C: "Box 3 has 12."
     D: "Box 1 has 6."
+
+- id: pointers-names-1
+  group: lesson
+  topic: pointers
+  kind: type
+  ask: "What is the data type of `q`?"
+  setup: "int *p, q;"
+  code: |
+    int *p, q;
+  expr: "q"
+  options: ["int*", "char", "double", "int"]
+  answer: D
+  why: "The `*` belongs to `p` only. For two pointers, write `int *p, *q;`."
+  wrong:
+    A: "Only `p` has a `*`. Each pointer needs its own `*`."
+    B: "The line starts with `int`, not `char`."
+    C: "The line starts with `int`, not `double`."
+
+- id: pointers-compare-1
+  group: lesson
+  topic: pointers
+  kind: output
+  ask: "What does it print? Remember: true is 1 and false is 0."
+  code: |
+    int a = 5, b = 5;
+    int *p = &a, *q = &b;
+    cout << (p == q) << " " << (*p == *q);
+  options: ["1 1", "0 1", "1 0", "0 0"]
+  answer: B
+  why: "`p` and `q` point to two different boxes, so 0. Both boxes have 5 inside, so 1."
+  wrong:
+    A: "The values are equal, but `a` and `b` are two boxes."
+    C: "This is the other way: `p == q` asks about the box."
+    D: "`*p` is 5 and `*q` is 5, so the second test is true."
