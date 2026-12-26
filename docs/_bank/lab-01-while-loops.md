@@ -15,20 +15,31 @@
 
     `i` goes 1, 3, 5, 7. The test `7 <= 5` is false, so the loop stops. `i` keeps the value 7.
 
-    | Round | i | i <= 5 ? | Prints | i after |
-    | --- | --- | --- | --- | --- |
-    | 1 | 1 | true | `1` | 3 |
-    | 2 | 3 | true | `3` | 5 |
-    | 3 | 5 | true | `5` | 7 |
-    | - | 7 | false | `end 7` | 7 |
-
+??? example "Watch how it works"
     <figure class="lab-media">
       <video class="lab-video" controls muted playsinline preload="metadata"
-             poster="../assets/loops/while-poster.png"
-             aria-label="Video: press F10 and watch i go 1, 3, 5, 7">
-        <source src="../assets/loops/while.mp4" type="video/mp4">
+             poster="../assets/loops/how-01-while-poster.png"
+             aria-label="Video: how 01_while works, one line at a time">
+        <source src="../assets/loops/how-01-while.mp4" type="video/mp4">
       </video>
     </figure>
+
+    The same steps in a table. Each row shows the boxes **after** that line.
+
+    | Line | `i` | Test | Prints |
+    | --- | --- | --- | --- |
+    | 7 | 1 |  |  |
+    | 8 | 1 | 1 <= 5 true |  |
+    | 9 | 1 |  | `1` |
+    | 10 | 3 |  |  |
+    | 8 | 3 | 3 <= 5 true |  |
+    | 9 | 3 |  | `3` |
+    | 10 | 5 |  |  |
+    | 8 | 5 | 5 <= 5 true |  |
+    | 9 | 5 |  | `5` |
+    | 10 | 7 |  |  |
+    | 8 | 7 | 7 <= 5 false |  |
+    | 12 | 7 |  | `end 7` |
 
 !!! try-it "Change and observe"
     **Change 1.** Make `i <= 5` into `i < 5`

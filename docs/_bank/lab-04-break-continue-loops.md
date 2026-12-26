@@ -15,6 +15,35 @@
 
     3 is skipped by `continue`. At 5, `break` ends the loop, so 6 never happens.
 
+??? example "Watch how it works"
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../../assets/loops/how-04-break-continue-poster.png"
+             aria-label="Video: how 04_break_continue works, one line at a time">
+        <source src="../../assets/loops/how-04-break-continue.mp4" type="video/mp4">
+      </video>
+    </figure>
+
+    The same steps in a table. Each row shows the boxes **after** that line.
+
+    | Line | `i` | Test | Prints |
+    | --- | --- | --- | --- |
+    | 7 | 1 | 1 <= 6 true |  |
+    | 8 | 1 | 1 == 3 false |  |
+    | 11 | 1 | 1 == 5 false |  |
+    | 14 | 1 |  | `1` |
+    | ... |  |  | `2` |
+    | 7 | 3 | 3 <= 6 true |  |
+    | 8 | 3 | 3 == 3 true |  |
+    | 9 | 3 |  |  |
+    | 7 | 4 | 4 <= 6 true |  |
+    | ... |  |  | `4` |
+    | 7 | 5 | 5 <= 6 true |  |
+    | 8 | 5 | 5 == 3 false |  |
+    | 11 | 5 | 5 == 5 true |  |
+    | 12 | 5 |  |  |
+    | 16 |  |  | new line |
+
 !!! try-it "Change and observe"
     **Change 1.** Make `continue;` into `break;`
 

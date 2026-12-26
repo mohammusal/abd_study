@@ -86,4 +86,4 @@ The body runs **at least one time**. Do not forget the `;` after the test.
 
 ## Next step
 
-Go to [Stop, Skip, Nest](stop-skip-nest.md).
+Use your loops: [build a cash machine](build.md).

@@ -15,6 +15,25 @@
 
     The body runs before the test. It prints 8, and `i` becomes 9. Then `9 <= 5` is false.
 
+??? example "Watch how it works"
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../assets/loops/how-03-do-while-poster.png"
+             aria-label="Video: how 03_do_while works, one line at a time">
+        <source src="../assets/loops/how-03-do-while.mp4" type="video/mp4">
+      </video>
+    </figure>
+
+    The same steps in a table. Each row shows the boxes **after** that line.
+
+    | Line | `i` | Test | Prints |
+    | --- | --- | --- | --- |
+    | 7 | 8 |  |  |
+    | 9 | 8 |  | `8` |
+    | 10 | 9 |  |  |
+    | 11 | 9 | 9 <= 5 false |  |
+    | 12 | 9 |  | `end 9` |
+
 !!! try-it "Change and observe"
     **Change 1.** Make `int i = 8;` into `int i = 4;`
 

@@ -3,6 +3,7 @@
 
     uv run python tools/check.py            check everything, write docs/_bank
     uv run python tools/check.py loops      check only some topics
+    uv run python tools/check.py --traces   check the "how it works" tables (Mac only)
     uv run python tools/check.py --selftest prove that bad data is rejected
 
 Nothing is written if a check fails, so a wrong answer key cannot reach a page.
@@ -10,6 +11,7 @@ Nothing is written if a check fails, so a wrong answer key cannot reach a page.
 
 from __future__ import annotations
 
+import json
 import re
 import subprocess
 import sys
@@ -23,6 +25,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 BANK, LABS, OUT = ROOT / "bank", ROOT / "labs", ROOT / "docs" / "_bank"
+ASSETS = ROOT / "docs" / "assets"
 
 HEAD = "#include <iostream>\n#include <iomanip>\n#include <cmath>\n#include <string>\nusing namespace std;\n"
 FLAGS = ["-std=c++17", "-g", "-O0", "-Wall", "-Wextra", "-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
@@ -292,6 +295,152 @@ def check_lab(lab: dict) -> list[str]:
     return bad
 
 
+# ---------------------------------------------------------------------- builds
+
+def build_stages(text: str, build: dict) -> dict[str, str]:
+    """The three programs: as given, with the three pieces, and with the bug fixed."""
+    lines = []
+    for line in text.split("\n"):
+        lines.append(line)
+        if found := re.match(r"( *)// ([123])\. ", line):
+            code = build["pieces"][int(found[2]) - 1]["code"].rstrip()
+            lines += [found[1] + part if part else "" for part in code.split("\n")]
+    pieces = "\n".join(lines)
+    return {"given": text, "bug": pieces, "fixed": pieces.replace(build["bug"]["find"], build["bug"]["replace"])}
+
+
+def check_build(build: dict) -> list[str]:
+    bad: list[str] = []
+    path = LABS / build["file"]
+
+    def fail(msg: str) -> None:
+        bad.append(f"{build['file']}: {msg}")
+
+    if not path.is_file():
+        return [f"{build['file']}: file not found"]
+    text = path.read_text()
+    if not path.name.startswith("build_"):
+        fail("the file name must start with build_")
+    if not text.startswith("//"):
+        fail("needs a comment at the top")
+    if re.findall(r"^ *// (\d)\. ", text, re.M) != ["1", "2", "3"] or len(build["pieces"]) != 3:
+        fail("needs exactly three numbered pieces, in order")
+        return bad
+    if text.count(build["bug"]["find"]) != 1:
+        fail("the bug must be one time in the code we give him")
+        return bad
+    if build["bug"]["watch"]["line"] not in text:
+        fail("the line to stop at is not in the file")
+    stages = build_stages(text, build)
+    if code_lines(stages["fixed"]) > 40:
+        fail(f"{code_lines(stages['fixed'])} code lines, the limit is 40")
+    want = {"given": build["given"], "bug": build["bug"]["output"], "fixed": build["output"]}
+    for stage, code in stages.items():
+        res = run(code, build.get("stdin", ""))
+        if res["status"] != "ok":
+            fail(f"{stage}: {res['status']} {res['log'][:300]}")
+        elif tidy(res["out"]) != tidy(want[stage]):
+            fail(f"{stage}: expected {tidy(want[stage])!r}, got {tidy(res['out'])!r}")
+        if res["warnings"]:
+            fail(f"{stage}: compiler warning: {res['warnings'][0]}")
+    if tidy(want["bug"]) == tidy(want["fixed"]):
+        fail("the bug changes nothing he can see")
+    for more in build.get("more", []):
+        res = run(stages["fixed"], more.get("stdin", ""))
+        if res["status"] != "ok" or tidy(res["out"]) != tidy(more["output"]):
+            fail(f"extra run: expected {tidy(more['output'])!r}, got {res['status']} {tidy(res['out'])!r}")
+    return bad
+
+
+# ---------------------------------------------------------------------- traces
+
+NOT_VALUES = {"line", "test", "out", "why", "open"}
+
+
+def cell(value: object) -> str:
+    """[4, 7, 0] is written as 4 7 0."""
+    return " ".join(map(str, value)) if isinstance(value, list) else str(value)
+
+
+def table_columns(steps: list[dict]) -> list[str]:
+    names: list[str] = []
+    for row in steps:
+        names += [k for k in row if k not in NOT_VALUES | {"skip"} and k not in names]
+    return names
+
+
+def record(text: str, name: str) -> dict:
+    """Run the lab in the debugger. Every stop is saved by trace_run.py."""
+    # A loop variable is gone when its loop ends. Declared just before the loop,
+    # on the same line, its last value can still be read.
+    text = re.sub(r"for \(int (\w+) =", r"int \1; for (\1 =", text)
+    # Without this, all text would appear only at the end of the program.
+    text += "\n#include <cstdio>\nstatic int at_once = setvbuf(stdout, nullptr, _IONBF, 0);\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        src, exe = Path(tmp, name), Path(tmp, "p")
+        src.write_text(text)
+        subprocess.run(["g++", "-std=c++17", "-g", "-O0", str(src), "-o", str(exe)], check=True, capture_output=True)
+        python = subprocess.run(["xcrun", "-f", "python3"], capture_output=True, text=True, check=True).stdout.strip()
+        done = subprocess.run([python, str(ROOT / "tools/trace_run.py"), str(exe), name, str(Path(tmp, "out"))],
+                              capture_output=True, text=True, timeout=120)
+    if done.returncode:
+        raise RuntimeError(done.stderr.strip()[-300:])
+    return json.loads(done.stdout)
+
+
+def check_trace(lab: dict, real: dict | None = None, hits: list | None = None) -> list[str]:
+    """Every row must be a real step: same line, same values after it, same text printed.
+
+    hits collects the number of the stop for each row. The video maker needs it.
+    """
+    real = real or record((LABS / lab["file"]).read_text(), Path(lab["file"]).name)
+    stops, at, printed, bad = real["stops"], 0, "", []
+    for number, row in enumerate(lab["steps"], 1):
+        where = f"{lab['file']}: step {number}"
+        if row.get("test"):
+            rule, answer = row["test"].rsplit(" ", 1)
+            try:
+                truth = str(eval(rule, {"__builtins__": {}})).lower()  # only text from our own files
+            except Exception:  # a test the reader can check, but Python cannot
+                truth = "unknown"
+            if truth != answer:
+                bad.append(f"{where}: {rule!r} is {truth}, the table says {answer!r}")
+        printed += row.get("out", "")
+        if "skip" in row:
+            if hits is not None:
+                hits.append(None)
+            continue
+        found = False
+        for i in range(at, len(stops)):
+            if stops[i]["line"] != row["line"]:
+                continue
+            after = stops[i + 1] if i + 1 < len(stops) else {"frames": stops[i]["frames"], "out": real["out"]}
+            values = {}
+            for frame in reversed(after["frames"]):  # the open call is last, so it wins
+                values.update({f"{frame['name']}.{k}": v for k, v in frame["values"].items()})
+                values.update(frame["values"])
+            wrong = {k: cell(values.get(k)) for k, v in row.items()
+                     if k not in NOT_VALUES and v != "" and cell(values.get(k)) != cell(v)}
+            if after["out"] != printed:
+                wrong["printed so far"] = after["out"]
+            if "open" in row and len(after["frames"]) != row["open"]:
+                wrong["open"] = str(len(after["frames"]))
+            if not wrong:
+                at, found = i + 1, True
+                break
+            if not (number > 1 and "skip" in lab["steps"][number - 2]):
+                bad.append(f"{where}, line {row['line']}: the real run has {wrong}")
+                at, found = i + 1, True
+                break
+        if hits is not None:
+            hits.append(at - 1)
+        if not found:
+            bad.append(f"{where}, line {row['line']}: this step never happens")
+    if printed != real["out"]:
+        bad.append(f"{lab['file']}: the table prints {printed!r}, the program prints {real['out']!r}")
+    return bad
+
+
 # -------------------------------------------------------------------- snippets
 
 def indent(text: str, by: int = 4) -> str:
@@ -338,24 +487,103 @@ def answer_md(q: dict, title: str, drawer: bool = True) -> str:
     return f"**{title}** {text}\n"
 
 
-def lab_extra(lab: dict) -> str:
-    """The trace table and the debugger video, for labs that have them."""
-    text = f"\n\n{lab['trace'].strip()}" if lab.get("trace") else ""
-    if lab.get("video"):
-        src = f"../assets/{lab['video']['file']}"
-        text += f"""
+def page_prefix(snippet: str) -> str:
+    """The way from the page that shows this snippet to the site's first folder."""
+    for page in (ROOT / "docs").rglob("*.md"):
+        if page.parent != OUT and f'"_bank/{snippet}.md"' in page.read_text():
+            parts = page.relative_to(ROOT / "docs").with_suffix("").parts
+            return "../" * (len(parts) - (parts[-1] == "index"))
+    return "../"
 
-<figure class="lab-media">
+
+def video_md(src: str, label: str) -> str:
+    return f"""<figure class="lab-media">
   <video class="lab-video" controls muted playsinline preload="metadata"
          poster="{src}-poster.png"
-         aria-label="{lab['video']['label']}">
+         aria-label="{label}">
     <source src="{src}.mp4" type="video/mp4">
   </video>
 </figure>"""
+
+
+def lab_extra(lab: dict, prefix: str) -> str:
+    """The trace table and the debugger video, for labs that have them."""
+    text = f"\n\n{lab['trace'].strip()}" if lab.get("trace") else ""
+    if lab.get("video"):
+        text += "\n\n" + video_md(f"{prefix}assets/{lab['video']['file']}", lab["video"]["label"])
     return text
 
 
-def lab_md(lab: dict) -> str:
+def how_file(lab: dict) -> str:
+    """loops/how-01-while for labs/01_loops/01_while.cpp"""
+    folder, name = lab["file"].split("/")
+    return f"{folder[3:]}/how-{Path(name).stem.replace('_', '-')}"
+
+
+def steps_md(steps: list[dict]) -> str:
+    """The same table as in the video."""
+    names, tests = table_columns(steps), any("test" in row for row in steps)
+    head = ["Line", *(f"`{n}`" for n in names), *(["Test"] if tests else []), "Prints"]
+    rows = ["| " + " | ".join(head) + " |", "| " + " | ".join(["---"] * len(head)) + " |"]
+    for row in steps:
+        out = row.get("out", "").strip("\n").strip()
+        prints = f"`{out}`" if out else ("new line" if "\n" in row.get("out", "") else "")
+        cells = ["..." if "skip" in row else str(row["line"]), *(cell(row.get(n, "")) for n in names)]
+        rows.append("| " + " | ".join([*cells, *([row.get("test", "")] if tests else []), prints]) + " |")
+    return "\n".join(rows)
+
+
+def how_md(lab: dict, prefix: str) -> str:
+    """The closed "Watch how it works" drawer. It waits until the video is there."""
+    if not lab.get("steps") or not (ASSETS / f"{how_file(lab)}.mp4").is_file():
+        return ""
+    name = Path(lab["file"]).stem
+    return '??? example "Watch how it works"\n' + indent(
+        video_md(f"{prefix}assets/{how_file(lab)}", f"Video: how {name} works, one line at a time")
+        + "\n\nThe same steps in a table. Each row shows the boxes **after** that line.\n\n" + steps_md(lab["steps"])) + "\n"
+
+
+def on_screen(output: str, build: dict, typed: str) -> str:
+    """What the screen looks like when he types the input himself."""
+    prompt, answers = build.get("prompt"), iter(typed.split())
+    if not prompt:
+        return tidy(output)
+    parts = output.split(prompt)
+    return tidy(parts[0] + "".join(prompt + next(answers, "") + "\n" + part for part in parts[1:]))
+
+
+def build_md(build: dict, prefix: str) -> str:
+    name, bug, watch = build["file"], build["bug"], build["bug"]["watch"]
+    text = (LABS / name).read_text()
+    fixed = build_stages(text, build)["fixed"]
+    done = [line + "  // fixed" if bug["replace"].strip() in line else line for line in fixed.rstrip().split("\n")]
+    typed = build.get("stdin", "")
+    out = [f"**Lab file:** `{name}`", "", "It must print this:", "", "```text", on_screen(build["output"], build, typed), "```", ""]
+    if build.get("typing"):
+        out += [build["typing"], ""]
+    out += ["## 1. Run it", "", f"Open `{name}`. Press ++f5++.", "", "```cpp linenums=\"1\"", f'--8<-- "labs/{name}"', "```", "",
+            build["first"], "",
+            '??? note "I do not have this file"',
+            f"    Open PowerShell. Type `cd C:\\cpp\\abd_study`, then `git pull`. Your own changes stay. "
+            f"More help: [get new files]({prefix}start/setup/#get-new-files-later).", "",
+            "## 2. Add three pieces", "", "Write each piece under its number. Press ++f5++ after each one.", ""]
+    for n, piece in enumerate(build["pieces"], 1):
+        out += [f"**Piece {n}.** {piece['task']}", "", f'??? tip "Hint for piece {n}"', indent(piece["hint"].strip()), ""]
+    out += ["## 3. Find the bug", "", f"{bug['see']} Your pieces are fine. One line that **we** gave you is wrong.", "",
+            f"1. Put a red dot on the line `{watch['line']}`.", f"2. Press ++f5++, then ++f10++ again and again. {watch['do']}",
+            f"3. {watch['ask']}", "4. Change one line. Run it again.", "",
+            '??? bug "Show the bug and the fix"', indent("\n".join([
+                f"**The bug:** {bug['why']}", "", "**Change this:**", "", f"```cpp\n{dedent(bug['find']).strip()}\n```", "",
+                "**To this:**", "", f"```cpp\n{dedent(bug['replace']).strip()}\n```"])), "",
+            "## 4. Check", "", build["check"], "", '??? success "Show the finished code"',
+            indent("```cpp linenums=\"1\"\n" + "\n".join(done) + "\n```"), ""]
+    video = f"{name.split('/')[0][3:]}/build"
+    if (ASSETS / f"{video}.mp4").is_file():
+        out += ['??? example "Stuck? Watch the full build"', indent(video_md(f"{prefix}assets/{video}", f"Video: {build['title']}, from start to end")), ""]
+    return "\n".join(out)
+
+
+def lab_md(lab: dict, prefix: str = "../") -> str:
     name = lab["file"]
     out = [f"**Lab file:** `{name}`", "", "```cpp linenums=\"1\"", f'--8<-- "labs/{name}"', "```", ""]
     if lab.get("bug"):
@@ -374,7 +602,8 @@ def lab_md(lab: dict) -> str:
     out += ["1. **Predict** the output. Write it on paper.", "2. **Run** it with ++f5++. Were you right? Take 1 point.",
             f"3. **Watch** it: put a red dot on line {watch['line']}. Press ++f5++, then ++f10++ again and again. "
             f"Look at {watch['vars']} on the left.", "",
-            '??? example "Show the real output"', indent(f"```text\n{tidy(lab['output'])}\n```\n\n{lab['why'].strip()}{lab_extra(lab)}"), "",
+            '??? example "Show the real output"', indent(f"```text\n{tidy(lab['output'])}\n```\n\n{lab['why'].strip()}{lab_extra(lab, prefix)}"), "",
+            *([how_md(lab, prefix)] if how_md(lab, prefix) else []),
             '!!! try-it "Change and observe"']
     rows = []
     for n, change in enumerate(lab["changes"], 1):
@@ -391,13 +620,17 @@ def lab_md(lab: dict) -> str:
     return "\n".join(out)
 
 
-def write_snippets(labs: list[dict], questions: list[dict]) -> int:
+def write_snippets(labs: list[dict], questions: list[dict], builds: list[dict]) -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("*.md"):
         old.unlink()
     files: dict[str, str] = {}
     for lab in labs:
-        files["lab-" + Path(lab["file"]).stem.replace("_", "-") + "-" + lab["file"].split("/")[0][3:]] = lab_md(lab)
+        name = "lab-" + Path(lab["file"]).stem.replace("_", "-") + "-" + lab["file"].split("/")[0][3:]
+        files[name] = lab_md(lab, page_prefix(name))
+    for build in builds:
+        name = "build-" + build["file"].split("/")[0][3:]
+        files[name] = build_md(build, page_prefix(name))
     for q in questions:
         if q["group"] == "lesson":
             files[q["id"]] = question_md(q, "Quick check.") + "\n" + answer_md(q, "Show the answer")
@@ -433,13 +666,14 @@ def write_snippets(labs: list[dict], questions: list[dict]) -> int:
 
 # ------------------------------------------------------------------------ main
 
-def load() -> tuple[list[dict], list[dict]]:
-    labs = yaml.safe_load((BANK / "labs.yaml").read_text()) if (BANK / "labs.yaml").is_file() else []
+def load() -> tuple[list[dict], list[dict], list[dict]]:
+    labs, builds = (yaml.safe_load((BANK / name).read_text()) if (BANK / name).is_file() else []
+                    for name in ("labs.yaml", "builds.yaml"))
     questions = []
     for path in sorted(BANK.glob("*.yaml")):
-        if path.name != "labs.yaml":
+        if path.name not in ("labs.yaml", "builds.yaml"):
             questions += yaml.safe_load(path.read_text()) or []
-    return labs or [], questions
+    return labs or [], questions, builds or []
 
 
 def pool(fn, items) -> list[str]:
@@ -486,31 +720,63 @@ def selftest() -> int:
         lab["changes"][0]["output"] = "3"
         if not check_lab(lab):
             problems.append("a wrong change result was accepted")
+        (LABS / "build_t.cpp").write_text(
+            "// Adds up\n#include <iostream>\nusing namespace std;\nint main() {\n    int sum = 1;\n    // 1. Add 2.\n"
+            "    // 2. Add 3.\n    // 3. Print it.\n    return sum - sum;\n}\n")
+        build = {"file": "build_t.cpp", "given": "", "output": "5", "pieces": [
+                     {"code": "sum += 2;"}, {"code": "sum += 3;"}, {"code": "cout << sum;"}],
+                 "bug": {"find": "sum = 1;", "replace": "sum = 0;", "output": "6", "watch": {"line": "int sum"}}}
+        if r := check_build(build):
+            problems.append(f"good build was rejected: {r}")
+        bug, pieces = build["bug"], build["pieces"]
+        bad_builds = {
+            "wrong output": {**build, "output": "7"},
+            "wrong bug output": {**build, "bug": {**bug, "output": "5"}},
+            "bug that changes nothing": {**build, "output": "6", "bug": {**bug, "replace": "sum = 1 ;"}},
+            "compiler warning": {**build, "pieces": [{"code": "sum += 2; int extra;"}, *pieces[1:]]},
+            "too long": {**build, "pieces": [{"code": "sum += 2;" + "\nsum += 0;" * 40}, *pieces[1:]]},
+        }
+        problems += [f"bad build '{k}' was accepted" for k, b in bad_builds.items() if not check_build(b)]
     LABS = keep
-    print("\n".join(problems) or f"selftest passed: {len(good) + 1} good samples accepted, {len(bad) + 2} bad ones rejected")
+    real = {"out": "1 ", "stops": [
+        {"line": n, "out": o, "frames": [{"name": "main", "values": {"i": i}}]} for n, i, o in ((1, "9", ""), (2, "1", ""), (3, "1", "1 "))]}
+    trace = {"file": "t", "steps": [{"line": 1, "i": 1}, {"line": 2, "test": "1 <= 5 true", "out": "1 "}]}
+    if r := check_trace(trace, real):
+        problems.append(f"good trace was rejected: {r}")
+    bad_steps = {"value": {"line": 1, "i": 2}, "line": {"line": 7, "i": 1}, "test": {"line": 1, "i": 1, "test": "6 <= 5 true"},
+                 "print": {"line": 1, "i": 1, "out": "2 "}}
+    problems += [f"a trace with a wrong {k} was accepted" for k, row in bad_steps.items()
+                 if not check_trace({**trace, "steps": [row, trace["steps"][1]]}, real)]
+    print("\n".join(problems) or f"selftest passed: {len(good) + 3} good samples accepted, {len(bad) + 2 + len(bad_builds) + len(bad_steps)} bad ones rejected")
     return bool(problems)
 
 
 def main() -> int:
     if "--selftest" in sys.argv:
         return selftest()
-    only = sys.argv[1:]
-    labs, questions = load()
+    only = [a for a in sys.argv[1:] if not a.startswith("--")]
+    labs, questions, builds = load()
     run_labs = [l for l in labs if not only or l["file"].split("/")[0][3:] in only]
+    if "--traces" in sys.argv:
+        traced = [l for l in run_labs if l.get("steps")]
+        problems = [msg for lab in traced for msg in check_trace(lab)]
+        print("\n".join(problems + [f"checked {len(traced)} trace tables: {'FAILED' if problems else 'OK'}"]))
+        return bool(problems)
+    run_builds = [b for b in builds if not only or b["file"].split("/")[0][3:] in only]
     run_questions = [q for q in questions if not only or q["topic"] in only or q["group"] in only]
-    problems = pool(check_lab, run_labs) + pool(check_question, run_questions)
+    problems = pool(check_lab, run_labs) + pool(check_build, run_builds) + pool(check_question, run_questions)
     if not problems:
         problems += check_sets(questions)
     print("\n".join(problems))
     groups = Counter(f"{q['topic']}/{q['group']}" for q in questions)
-    print(f"checked {len(run_labs)} labs and {len(run_questions)} questions; bank has {len(questions)}: {dict(groups)}")
+    print(f"checked {len(run_labs)} labs, {len(run_builds)} builds and {len(run_questions)} questions; bank has {len(questions)}: {dict(groups)}")
     if problems:
         print(f"FAILED: {len(problems)} problem(s). No snippets were written.")
         return 1
     if only:
         print("OK. Run without a topic name to write the snippets.")
         return 0
-    print(f"OK. Wrote {write_snippets(labs, questions)} snippets to docs/_bank")
+    print(f"OK. Wrote {write_snippets(labs, questions, builds)} snippets to docs/_bank")
     return 0
 
 

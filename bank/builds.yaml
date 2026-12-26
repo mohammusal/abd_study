@@ -1,0 +1,43 @@
+# One build for each topic. tools/check.py runs each one three times:
+# as given, with the three pieces, and with the bug fixed.
+# The finished code is made from these parts, so it is never in the labs folder.
+
+- file: 01_loops/build_cash_machine.cpp
+  title: "Cash machine"
+  prompt: "PIN: "
+  stdin: "1111 2222 3333 4444"
+  typing: "You type the numbers yourself. **Click next to `PIN:` first.** Then type a number and press ++enter++."
+  given: "PIN: PIN: PIN: PIN:"
+  output: "PIN: Wrong\nPIN: Wrong\nPIN: Wrong\nCard blocked"
+  first: "It runs, but it only prints `PIN:` and does not wait for you. Now you make it work."
+  pieces:
+    - task: "Read the number that the user types. Put it in `pin`."
+      hint: "`cin >>` reads a number. For a box `age` it is `cin >> age;`"
+      code: "cin >> pin;"
+    - task: "If the PIN is wrong, print `Wrong` and a new line."
+      hint: "\"Is not the same\" is `!=`. Compare `pin` with `secret` in an `if`."
+      code: |
+        if (pin != secret) {
+            cout << "Wrong" << endl;
+        }
+    - task: "After the loop, print `Welcome` or `Card blocked`."
+      hint: "Use `if` and `else`. \"Is the same\" is `==`, with **two** signs."
+      code: |
+        if (pin == secret) {
+            cout << "Welcome" << endl;
+        } else {
+            cout << "Card blocked" << endl;
+        }
+  bug:
+    output: "PIN: Wrong\nPIN: Wrong\nPIN: Wrong\nPIN: Wrong\nCard blocked"
+    see: "Run it. Type `1111`, `2222`, `3333`. It asks for a **4th** PIN!"
+    watch:
+      line: "while (tries <= 3 && pin != secret)"
+      do: "Type a wrong PIN each time. Watch `tries` on the left."
+      ask: "Stop when `tries` is 3. He had 3 tries. Is the test still true?"
+    why: "`tries` starts at 0. So `tries <= 3` is true for 0, 1, 2 and 3. That is 4 rounds. One small `=` gives a thief one more try."
+    find: "while (tries <= 3 && pin != secret) {"
+    replace: "while (tries < 3 && pin != secret) {"
+  check: "Type three wrong PINs. It must stop after the 3rd. Run it again and type `1111`, then `4321`. It must print `Welcome`. Take 3 points."
+  more:
+    - {stdin: "1111 4321", output: "PIN: Wrong\nPIN: Welcome"}

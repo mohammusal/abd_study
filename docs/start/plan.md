@@ -7,7 +7,7 @@ Study 2 to 3 hours each day. Take a short break after each part.
 
 ## Day 1
 
-**Set up, warm up, first loops.** 2 h 30 min
+**Set up, warm up, first loops.** 2 h 40 min
 
 | Do | Time | |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Study 2 to 3 hours each day. Take a short break after each part.
 | [Warm-up: 15 questions](warm-up.md) | 30 min | First |
 | [How to trace](how-to-trace.md) | 20 min | First |
 | [Three loops](../loops/index.md), files `01` to `03` | 45 min | First |
-| Do the "change and observe" steps again without help | 10 min | Skip |
+| [Build a cash machine](../loops/build.md) | 20 min | First |
 
 ## Day 2
 

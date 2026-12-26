@@ -79,6 +79,7 @@ nav:
       - Trace Sheet: start/trace-sheet.md
   - Loops:
       - Three Loops: loops/index.md
+      - "Build: Cash Machine": loops/build.md
       - Stop, Skip, Nest: loops/stop-skip-nest.md
       - Traps and Quiz: loops/quiz.md
   - Functions:

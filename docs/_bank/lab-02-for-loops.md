@@ -15,6 +15,33 @@
 
     `sum` grows: 0+1, 1+2, 3+3, 6+4. The print is inside the loop, so you see every step.
 
+??? example "Watch how it works"
+    <figure class="lab-media">
+      <video class="lab-video" controls muted playsinline preload="metadata"
+             poster="../assets/loops/how-02-for-poster.png"
+             aria-label="Video: how 02_for works, one line at a time">
+        <source src="../assets/loops/how-02-for.mp4" type="video/mp4">
+      </video>
+    </figure>
+
+    The same steps in a table. Each row shows the boxes **after** that line.
+
+    | Line | `sum` | `i` | Test | Prints |
+    | --- | --- | --- | --- | --- |
+    | 7 | 0 |  |  |  |
+    | 8 | 0 | 1 | 1 <= 4 true |  |
+    | 9 | 1 | 1 |  |  |
+    | 10 | 1 | 1 |  | `1` |
+    | 8 | 1 | 2 | 2 <= 4 true |  |
+    | 9 | 3 | 2 |  |  |
+    | 10 | 3 | 2 |  | `3` |
+    | ... |  |  |  | `6` |
+    | 8 | 6 | 4 | 4 <= 4 true |  |
+    | 9 | 10 | 4 |  |  |
+    | 10 | 10 | 4 |  | `10` |
+    | 8 | 10 | 5 | 5 <= 4 false |  |
+    | 12 | 10 |  |  | new line |
+
 !!! try-it "Change and observe"
     **Change 1.** Make `i++` into `i += 2`
 
