@@ -46,10 +46,10 @@ Study 2 to 3 hours each day. Take a short break after each part.
 
 | Do | Time | |
 | --- | --- | --- |
-| [Arrays](../arrays/index.md): boxes in a row | 50 min | First |
-| [Arrays](../arrays/index.md): text in an array | 35 min | First |
-| [Arrays](../arrays/index.md): rows and columns | 40 min | Skip |
-| Arrays quiz | 35 min | First |
+| [Boxes in a row](../arrays/index.md), files `01`, `02` and `05` | 50 min | First |
+| [Text in an array](../arrays/text-grids.md), file `03` | 35 min | First |
+| [Rows and columns](../arrays/text-grids.md#rows-and-columns), file `04` | 40 min | Skip |
+| [Arrays quiz](../arrays/quiz.md), file `06` | 35 min | First |
 
 ## Day 5
 
@@ -57,8 +57,8 @@ Study 2 to 3 hours each day. Take a short break after each part.
 
 | Do | Time | |
 | --- | --- | --- |
-| [Pointers](../pointers/index.md): lesson and files | 60 min | First |
-| Pointers quiz | 30 min | Skip |
+| [Pointers](../pointers/index.md), files `01` to `04` | 60 min | First |
+| [Pointers quiz](../pointers/quiz.md), file `05` | 30 min | Skip |
 | [Mock exam 1](../mock/index.md) | 60 min | First |
 | Check your answers | 20 min | First |
 

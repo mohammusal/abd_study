@@ -88,6 +88,11 @@ nav:
   - Recursion:
       - Recursion: recursion/index.md
       - Traps and Quiz: recursion/quiz.md
-  - Arrays (soon): arrays/index.md
-  - Pointers (soon): pointers/index.md
+  - Arrays:
+      - Boxes in a Row: arrays/index.md
+      - Text and Grids: arrays/text-grids.md
+      - Traps and Quiz: arrays/quiz.md
+  - Pointers:
+      - Pointers: pointers/index.md
+      - Traps and Quiz: pointers/quiz.md
   - Mock Exams (soon): mock/index.md

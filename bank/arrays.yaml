@@ -1,0 +1,372 @@
+# 6 questions for the lessons, then 10 for the quiz.
+- id: "arrays-index-1"
+  group: lesson
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[4] = {2, 4, 6, 8};
+    int i = 1;
+    a[i] = a[i + 1];
+    a[i + 1] = 0;
+    cout << a[0] << a[1] << a[2] << a[3];
+  options:
+  - "2468"
+  - "2608"
+  - "2668"
+  - "4608"
+  answer: B
+  why: "`a[1]` gets the value of `a[2]`: 6. Then `a[2]` gets 0."
+  wrong:
+    A: "Two boxes change."
+    C: "The last line puts 0 in `a[2]`."
+    D: "The first box is `a[0]`. It does not change."
+
+- id: "arrays-fill-1"
+  group: lesson
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[5] = {3, 1};
+    int s = 0;
+    for (int i = 0; i < 5; i++) s += a[i];
+    cout << s << " " << a[4];
+  options:
+  - "4 1"
+  - "It does not compile"
+  - "4 0"
+  - "5 0"
+  answer: C
+  why: "Only two values are given. The other boxes are 0. So the sum is 3 + 1 = 4."
+  wrong:
+    A: "`a[4]` is the last box, not the last value you wrote."
+    B: "Fewer values than boxes is fine."
+    D: "3 + 1 is 4. The number 5 is the size."
+
+- id: "arrays-fun-1"
+  group: lesson
+  topic: arrays
+  kind: output
+  ask: "With `f(a, 3)` this code printed `234`. Then the call was changed to `f(a, 2)`. What does it print now?"
+  change: true
+  code: |
+    void f(int b[], int n) {
+        for (int i = 0; i < n; i++) b[i]++;
+    }
+    int main() {
+        int a[3] = {1, 2, 3};
+        f(a, 2);
+        cout << a[0] << a[1] << a[2];
+    }
+  options:
+  - "233"
+  - "234"
+  - "123"
+  - "223"
+  answer: A
+  why: "The function changes the real array, but only 2 boxes. The last box stays 3."
+  wrong:
+    B: "This is the old output. The loop now stops after 2 boxes."
+    C: "An array is not copied. The boxes do change."
+    D: "Two boxes change, not one."
+
+- id: "arrays-text-1"
+  group: lesson
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    char s[] = "code";
+    cout << sizeof(s) << s[3];
+  options:
+  - "4e"
+  - "4d"
+  - "5d"
+  - "5e"
+  answer: D
+  why: "4 letters and the end mark make 5 boxes. `s[3]` is the fourth letter: `e`."
+  wrong:
+    A: "Do not forget the box for `\\0`."
+    B: "Count from 0: c is 0, o is 1, d is 2, e is 3."
+    C: "5 is right. But `d` is `s[2]`."
+
+- id: "arrays-type-1"
+  group: lesson
+  topic: arrays
+  kind: type
+  ask: "`char s[] = \"hi\";` What is the data type of `s[0]`?"
+  setup: "char s[] = \"hi\";"
+  expr: "s[0]"
+  options:
+  - "string"
+  - "int"
+  - "char"
+  - "bool"
+  answer: C
+  why: "`s` is a row of `char` boxes. One box is a `char`."
+  wrong:
+    A: "The whole text has many letters. But `s[0]` is only one."
+    B: "0 is the number of the box. The box has a letter."
+    D: "It is a letter, not true or false."
+
+- id: "arrays-grid-1"
+  group: lesson
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int m[2][2] = {{1, 2}, {3, 4}};
+    cout << m[0][1] << m[1][0];
+  options:
+  - "23"
+  - "32"
+  - "14"
+  - "12"
+  answer: A
+  why: "`m[0][1]` is row 0, column 1: 2. `m[1][0]` is row 1, column 0: 3."
+  wrong:
+    B: "The row number comes first."
+    C: "These are `m[0][0]` and `m[1][1]`."
+    D: "The second number is in row 1."
+
+- id: "arrays-quiz-1"
+  group: quiz
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[5] = {4, 9, 2, 9, 1};
+    int k = 0;
+    for (int i = 1; i < 5; i++) {
+        if (a[i] > a[k]) k = i;
+    }
+    cout << k;
+  options:
+  - "9"
+  - "1"
+  - "3"
+  - "0"
+  answer: B
+  why: "`k` is the place of the biggest number, not the number. 9 is first seen in box 1. The second 9 is not bigger."
+  wrong:
+    A: "9 is `a[k]`. The code prints `k`."
+    C: "`9 > 9` is false, so `k` does not move to 3."
+    D: "`a[1]` is bigger than `a[0]`, so `k` changes."
+
+- id: "arrays-quiz-2"
+  group: quiz
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[4] = {1, 2, 3, 4};
+    for (int i = 0; i < 3; i++) {
+        a[i + 1] = a[i];
+    }
+    cout << a[0] << a[1] << a[2] << a[3];
+  options:
+  - "1123"
+  - "2344"
+  - "1234"
+  - "1111"
+  answer: D
+  why: "`a[1]` gets 1. Then `a[2]` gets the new `a[1]`: 1 again. The 1 goes to every box."
+  wrong:
+    A: "This happens if the loop starts from the end."
+    B: "The value moves to the right, not to the left."
+    C: "The boxes do change."
+
+- id: "arrays-quiz-3"
+  group: quiz
+  topic: arrays
+  kind: output
+  ask: "With a loop from the start, this code printed `1111`. Now the loop goes from the end. What does it print?"
+  change: true
+  code: |
+    int a[4] = {1, 2, 3, 4};
+    for (int i = 3; i > 0; i--) {
+        a[i] = a[i - 1];
+    }
+    cout << a[0] << a[1] << a[2] << a[3];
+  options:
+  - "1123"
+  - "1111"
+  - "4321"
+  - "1234"
+  answer: A
+  why: "`a[3]` gets 3, `a[2]` gets 2, and `a[1]` gets 1. No value is lost too early."
+  wrong:
+    B: "This is the old output."
+    C: "The values move one box. They do not turn around."
+    D: "Three boxes change."
+
+- id: "arrays-quiz-4"
+  group: quiz
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    char s[] = "banana";
+    int n = 0;
+    for (int i = 0; s[i] != '\0'; i++) {
+        if (s[i] == 'a') n++;
+    }
+    cout << n;
+  options:
+  - "6"
+  - "1"
+  - "3"
+  - "0"
+  answer: C
+  why: "The loop goes over each letter until `\\0`. It counts the letter `a`: 3 times."
+  wrong:
+    A: "6 is the number of letters."
+    B: "It does not stop at the first `a`."
+    D: "`n` starts at 0 and goes up for each `a`."
+
+- id: "arrays-quiz-5"
+  group: quiz
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    int s = 0;
+    for (int i = 0; i < 3; i++) {
+        s += m[i][i];
+    }
+    cout << s;
+  options:
+  - "45"
+  - "15"
+  - "6"
+  - "12"
+  answer: B
+  why: "`m[i][i]` has the same row and column: 1, 5, 9. The sum is 15."
+  wrong:
+    A: "45 is the sum of all boxes."
+    C: "6 is the sum of row 0."
+    D: "12 is the sum of column 0."
+
+- id: "arrays-quiz-6"
+  group: quiz
+  topic: arrays
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[4] = {2, 0, 3, 1};
+    cout << a[a[0]] << a[a[3]];
+  options:
+  - "21"
+  - "03"
+  - "31"
+  - "30"
+  answer: D
+  why: "Inside first. `a[0]` is 2, and `a[2]` is 3. Then `a[3]` is 1, and `a[1]` is 0."
+  wrong:
+    A: "These are `a[0]` and `a[3]`. Go one step more."
+    B: "The order is wrong. `a[a[0]]` is printed first."
+    C: "`a[a[3]]` is `a[1]`, and that is 0."
+
+- id: "arrays-quiz-7"
+  group: quiz
+  topic: arrays
+  kind: error
+  ask: "Which line has the error?"
+  line: 1
+  code: |
+    int a[3] = {1, 2, 3, 4};
+    int s = 0;
+    for (int i = 0; i < 3; i++) s += a[i];
+    cout << s;
+  fixed: |
+    int a[4] = {1, 2, 3, 4};
+    int s = 0;
+    for (int i = 0; i < 3; i++) s += a[i];
+    cout << s;
+  options:
+  - "Line 1"
+  - "Line 2"
+  - "Line 3"
+  - "Line 4"
+  answer: A
+  why: "4 values do not fit in 3 boxes."
+  wrong:
+    B: "This line is correct."
+    C: "The boxes are 0, 1 and 2. The loop is correct."
+    D: "This line is correct."
+
+- id: "arrays-quiz-8"
+  group: quiz
+  topic: arrays
+  kind: error
+  ask: "It compiles, but it goes outside the array. Which line is wrong?"
+  expect: unsafe
+  line: 3
+  code: |
+    int a[4] = {1, 2, 3, 4};
+    int s = 0;
+    for (int i = 0; i <= 4; i++)
+        s += a[i];
+    cout << s;
+  fixed: |
+    int a[4] = {1, 2, 3, 4};
+    int s = 0;
+    for (int i = 0; i < 4; i++)
+        s += a[i];
+    cout << s;
+  options:
+  - "Line 1"
+  - "Line 4"
+  - "Line 3"
+  - "Line 5"
+  answer: C
+  why: "`i <= 4` lets 4 in. But the last box is `a[3]`."
+  wrong:
+    A: "4 values in 4 boxes. This is fine."
+    B: "This line is fine if `i` is right. The loop line gives a wrong `i`."
+    D: "This line only prints."
+
+- id: "arrays-quiz-9"
+  group: quiz
+  topic: arrays
+  kind: type
+  ask: "`char s[] = \"exam\";` What is the data type of `s[0] + 1`?"
+  setup: "char s[] = \"exam\";"
+  expr: "s[0] + 1"
+  options:
+  - "char"
+  - "int"
+  - "string"
+  - "double"
+  answer: B
+  why: "A `char` plus an `int` gives an `int`. The letter becomes its number."
+  wrong:
+    A: "`s[0]` alone is a `char`. But `+ 1` changes the type."
+    C: "`+ 1` does not add text here."
+    D: "There is no number with a point."
+
+- id: "arrays-quiz-10"
+  group: quiz
+  topic: arrays
+  kind: same
+  ask: "It must print `246`. What goes in the empty place?"
+  goal: "246"
+  code: |
+    int a[3];
+    for (int i = 0; i < 3; i++) {
+        a[i] = ____;
+        cout << a[i];
+    }
+  options:
+  - "i * 2"
+  - "i + 2"
+  - "2 * i + 1"
+  - "(i + 1) * 2"
+  answer: D
+  why: "`i` is 0, 1, 2. So `i + 1` is 1, 2, 3. Times 2 is 2, 4, 6."
+  wrong:
+    A: "`i` starts at 0. It prints `024`."
+    B: "It prints `234`."
+    C: "It prints `135`."

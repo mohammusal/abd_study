@@ -1,0 +1,369 @@
+# 6 questions for the lessons, then 10 for the quiz.
+- id: "pointers-value-1"
+  group: lesson
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int x = 3, y = 8;
+    int *p = &x;
+    *p = y;
+    p = &y;
+    *p = 1;
+    cout << x << y;
+  options:
+  - "31"
+  - "88"
+  - "81"
+  - "38"
+  answer: C
+  why: "First `p` points to `x`, so `x` gets 8. Then `p` points to `y`, so `y` gets 1."
+  wrong:
+    A: "`*p = y` changes `x` to 8."
+    B: "After `p = &y`, the 1 goes in `y`."
+    D: "Both boxes change."
+
+- id: "pointers-type-1"
+  group: lesson
+  topic: pointers
+  kind: type
+  ask: "`int x = 5;` What is the data type of `&x`?"
+  setup: "int x = 5;"
+  expr: "&x"
+  options:
+  - "int *"
+  - "int"
+  - "char"
+  - "double"
+  answer: A
+  why: "`&x` is the address of an `int`. Its type is `int *`, a pointer to an `int`."
+  wrong:
+    B: "`x` is an `int`. `&x` is its address."
+    C: "An address is not a letter."
+    D: "An address is not a number with a point."
+
+- id: "pointers-array-1"
+  group: lesson
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[3] = {5, 6, 7};
+    int *p = a;
+    cout << *(p + 2) << *p + 2;
+  options:
+  - "75"
+  - "77"
+  - "79"
+  - "67"
+  answer: B
+  why: "`*(p + 2)` moves 2 boxes: 7. `*p + 2` opens the first box, then adds 2: 5 + 2 = 7."
+  wrong:
+    A: "The second one adds 2 to 5."
+    C: "`*p` is still 5. `p` did not move."
+    D: "`p + 2` is box 2, not box 1."
+
+- id: "pointers-change-1"
+  group: lesson
+  topic: pointers
+  kind: output
+  ask: "With `int p` and `f(x)`, this code printed `4`. Now it uses a pointer. What does it print?"
+  change: true
+  code: |
+    void f(int *p) {
+        *p = *p + 6;
+    }
+    int main() {
+        int x = 4;
+        f(&x);
+        cout << x;
+    }
+  options:
+  - "4"
+  - "6"
+  - "46"
+  - "10"
+  answer: D
+  why: "The function gets the address of `x`. So `*p` is `x`, and 4 + 6 = 10."
+  wrong:
+    A: "This is the old output, with a copy."
+    B: "The 6 is added to 4."
+    C: "It adds. It does not put them side by side."
+
+- id: "pointers-two-1"
+  group: lesson
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int x = 1;
+    int *p = &x;
+    int *q = p;
+    (*q)++;
+    (*p)++;
+    cout << x;
+  options:
+  - "1"
+  - "2"
+  - "3"
+  - "4"
+  answer: C
+  why: "`p` and `q` point to the same box, `x`. It goes up two times."
+  wrong:
+    A: "`(*q)++` changes the box, not a copy."
+    B: "Both lines change `x`."
+    D: "There are two steps, not three."
+
+- id: "pointers-new-1"
+  group: lesson
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int *p = new int[3]{4, 5, 6};
+    p[1] = p[0] + p[2];
+    cout << p[1];
+    delete[] p;
+  options:
+  - "10"
+  - "5"
+  - "9"
+  - "11"
+  answer: A
+  why: "`p[1]` gets `p[0] + p[2]`: 4 + 6 = 10. You use `p` like an array."
+  wrong:
+    B: "5 is the old value of `p[1]`."
+    C: "9 is 4 + 5. Box 2 has 6."
+    D: "11 is 5 + 6. Box 0 has 4."
+
+- id: "pointers-quiz-1"
+  group: quiz
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[4] = {1, 3, 5, 7};
+    int *p = a + 1;
+    p++;
+    cout << *p << p[1];
+  options:
+  - "35"
+  - "13"
+  - "57"
+  - "77"
+  answer: C
+  why: "`a + 1` is box 1. `p++` moves to box 2: 5. `p[1]` is the next box: 7."
+  wrong:
+    A: "Do not forget `p++`."
+    B: "`p` does not start at box 0."
+    D: "`*p` is box 2, not box 3."
+
+- id: "pointers-quiz-2"
+  group: quiz
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[3] = {4, 8, 9};
+    int *p = a;
+    int x = *p++;
+    cout << x << *p;
+  options:
+  - "48"
+  - "58"
+  - "88"
+  - "44"
+  answer: A
+  why: "`*p++` gives the old box first: 4. Then `p` moves to the next box: 8."
+  wrong:
+    B: "`++` moves `p`. It does not add 1 to 4."
+    C: "`x` gets the value before the move."
+    D: "After the move, `p` is at 8."
+
+- id: "pointers-quiz-3"
+  group: quiz
+  topic: pointers
+  kind: output
+  ask: "What does it print? Look at which things change places."
+  code: |
+    int x = 1, y = 2;
+    int *p = &x, *q = &y;
+    int *t = p;
+    p = q;
+    q = t;
+    cout << x << y << *p << *q;
+  options:
+  - "2121"
+  - "1212"
+  - "2112"
+  - "1221"
+  answer: D
+  why: "Only the pointers change places. `x` and `y` stay 1 and 2. Now `*p` is 2 and `*q` is 1."
+  wrong:
+    A: "`x` and `y` do not change. There is no `*` in the swap."
+    B: "After the swap, `p` points to `y`."
+    C: "The boxes stay. Only the arrows move."
+
+- id: "pointers-quiz-4"
+  group: quiz
+  topic: pointers
+  kind: output
+  ask: "This code printed `6`. Then `*p + 1` was changed to `*(p + 1)`. What does it print now?"
+  change: true
+  code: |
+    int a[3] = {5, 8, 2};
+    int *p = a;
+    cout << *(p + 1);
+  options:
+  - "6"
+  - "8"
+  - "9"
+  - "2"
+  answer: B
+  why: "With `( )`, the pointer moves first. The next box has 8."
+  wrong:
+    A: "This is the old output: 5 + 1."
+    C: "It opens box 1. It does not add 1 to 8."
+    D: "`p + 1` is box 1, not box 2."
+
+- id: "pointers-quiz-5"
+  group: quiz
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int x = 5;
+    int *p = &x;
+    (*p)++;
+    *p *= 2;
+    cout << x;
+  options:
+  - "12"
+  - "10"
+  - "5"
+  - "11"
+  answer: A
+  why: "`(*p)++` makes `x` 6. Then `*p *= 2` makes it 12."
+  wrong:
+    B: "You missed the `++`."
+    C: "`p` points to `x`, so `x` changes."
+    D: "`++` comes first, then `x 2`."
+
+- id: "pointers-quiz-6"
+  group: quiz
+  topic: pointers
+  kind: output
+  ask: "What does it print?"
+  code: |
+    int a[5] = {0};
+    int *p = &a[1];
+    int *q = &a[4];
+    cout << q - p;
+  options:
+  - "12"
+  - "4"
+  - "3"
+  - "5"
+  answer: C
+  why: "`q - p` is the number of boxes between them: 4 - 1 = 3."
+  wrong:
+    A: "It counts boxes, not bytes."
+    B: "`p` starts at box 1, not at box 0."
+    D: "5 is the size of the array."
+
+- id: "pointers-quiz-7"
+  group: quiz
+  topic: pointers
+  kind: error
+  ask: "Which line has the error?"
+  line: 3
+  code: |
+    int x = 5;
+    int *p;
+    p = x;
+    cout << *p;
+  fixed: |
+    int x = 5;
+    int *p;
+    p = &x;
+    cout << *p;
+  options:
+  - "Line 1"
+  - "Line 2"
+  - "Line 4"
+  - "Line 3"
+  answer: D
+  why: "`p` needs an address. Write `p = &x;`."
+  wrong:
+    A: "This line is correct."
+    B: "This line is correct. It makes a pointer."
+    C: "`*p` is the right way to open the box."
+
+- id: "pointers-quiz-8"
+  group: quiz
+  topic: pointers
+  kind: error
+  ask: "Which line has the error?"
+  line: 3
+  code: |
+    int x = 5;
+    int *p = &x;
+    cout << *x;
+    cout << x;
+  fixed: |
+    int x = 5;
+    int *p = &x;
+    cout << *p;
+    cout << x;
+  options:
+  - "Line 2"
+  - "Line 3"
+  - "Line 1"
+  - "Line 4"
+  answer: B
+  why: "`x` is an `int`, not a pointer. You cannot use `*` on it."
+  wrong:
+    A: "This line is correct. `p` gets the address of `x`."
+    C: "This line is correct."
+    D: "Printing `x` is fine."
+
+- id: "pointers-quiz-9"
+  group: quiz
+  topic: pointers
+  kind: type
+  ask: "`double *p;` What is the data type of `*p`?"
+  setup: "double d = 1.5; double *p = &d;"
+  expr: "*p"
+  options:
+  - "double *"
+  - "int"
+  - "double"
+  - "char"
+  answer: C
+  why: "`p` is a `double *`. The `*` opens the box, and the box has a `double`."
+  wrong:
+    A: "This is the type of `p`, not of `*p`."
+    B: "The pointer is made for a `double`, not for an `int`."
+    D: "There is no letter here."
+
+- id: "pointers-quiz-10"
+  group: quiz
+  topic: pointers
+  kind: same
+  ask: "It must print `9`. What goes in the empty place?"
+  goal: "9"
+  code: |
+    int a[4] = {3, 6, 9, 12};
+    int *p = a;
+    cout << ____;
+  options:
+  - "*(p + 2)"
+  - "*p + 2"
+  - "p[3]"
+  - "*(a + 1)"
+  answer: A
+  why: "9 is in box 2. `*(p + 2)` is the same as `p[2]` and `a[2]`."
+  wrong:
+    B: "This is 3 + 2. It prints `5`."
+    C: "Box 3 has 12."
+    D: "Box 1 has 6."

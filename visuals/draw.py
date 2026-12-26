@@ -375,6 +375,149 @@ def no_stop():
     return p
 
 
+# --------------------------------------------------------------------- arrays
+
+@picture("arrays/row-of-boxes")
+def row_of_boxes():
+    """int a[5] = {4, 7};"""
+    p = Picture(206)
+    p.text(360, 34, "int a[5] = {4, 7};", 18, 700, mono=True)
+    p.row(170, 66, [4, 7, 0, 0, 0], name="a", w=80, h=62, styles={2: "dashed", 3: "dashed", 4: "dashed"})
+    p.text(120, 145, "index", 13, 600, SOFT)
+    p.text(250, 178, "your values", 13, 600, MID)
+    p.text(450, 178, "the rest is 0", 13, 600, MID)
+    return p
+
+
+@picture("arrays/same-array")
+def same_array():
+    """void f(int b[]) { b[0] = 9; }  f(a);"""
+    p = Picture(210)
+    p.text(90, 50, "main: a", 16, 700, mono=True)
+    p.text(90, 160, "f: b", 16, 700, mono=True)
+    p.row(290, 76, [9, 2, 3], w=84, h=62, focus=[0])
+    p.arrow((90, 66), (90, 97), (280, 97), strong=True)
+    p.arrow((90, 144), (90, 117), (280, 117), strong=True)
+    p.pill(628, 107, "no copy", dark=True)
+    return p
+
+
+@picture("arrays/sort-rounds")
+def sort_rounds():
+    """int a[4] = {5, 2, 8, 1};"""
+    p = Picture(316)
+    rows = [("start", [5, 2, 8, 1], []), ("round 1", [2, 5, 1, 8], [3]), ("round 2", [2, 1, 5, 8], [2, 3]), ("round 3", [1, 2, 5, 8], [0, 1, 2, 3])]
+    for i, (name, vals, done) in enumerate(rows):
+        y = 28 + i * 68
+        p.text(130, y + 26, name, 15, 600, MID)
+        p.row(220, y, vals, w=74, h=52, index=False, focus=done)
+    p.pill(604, 122, "8 in place")
+    p.pill(604, 190, "5 in place")
+    p.pill(604, 258, "sorted", dark=True)
+    return p
+
+
+@picture("arrays/text-end")
+def text_end():
+    """char s[] = "Hello";"""
+    p = Picture(206)
+    p.text(360, 34, 'char s[] = "Hello";', 18, 700, mono=True)
+    p.row(140, 66, ["H", "e", "l", "l", "o", "\\0"], name="s", w=76, h=62, focus=[5])
+    p.text(330, 178, "5 letters", 13, 600, MID)
+    p.text(558, 178, "end mark", 13, 700)
+    return p
+
+
+@picture("arrays/grid")
+def grid():
+    """int m[2][3] = {{1, 2, 3}, {4, 5, 6}};"""
+    p = Picture(256)
+    for c in range(3):
+        p.text(262 + c * 92, 40, f"col {c}", 15, 600, MID, mono=True)
+    for r, vals in enumerate([[1, 2, 3], [4, 5, 6]]):
+        y = 62 + r * 74
+        p.text(158, y + 37, f"row {r}", 15, 600, MID, mono=True)
+        p.row(216, y, vals, w=92, h=74, index=False, focus=[2] if r else [])
+    p.arrow((594, 173), (500, 173), strong=True)
+    p.text(642, 173, "m[1][2]", 18, 700, mono=True)
+    p.text(354, 232, "row first, then column", 13, 600, SOFT)
+    return p
+
+
+@picture("arrays/too-far")
+def too_far():
+    """int a[4]; a[4]"""
+    p = Picture(190)
+    p.row(120, 54, [3, 9, 2, 7], name="a", w=84, h=62)
+    p.rect(478, 54, 84, 62, "dashed", rx=4)
+    p.text(520, 85, "?", 24, 700, SOFT, mono=True)
+    p.text(520, 133, "4", 13, 700, mono=True)
+    p.text(288, 164, "boxes 0 to 3", 13, 600, MID)
+    p.text(520, 164, "not your box", 13, 700)
+    return p
+
+
+# ------------------------------------------------------------------- pointers
+
+@picture("pointers/address")
+def address():
+    """int x = 5;  int *p = &x;"""
+    p = Picture(222)
+    p.box(120, 76, "p", "&x", w=120)
+    p.arrow((248, 107), (412, 107), strong=True)
+    p.text(330, 88, "points to", 13, 600, SOFT)
+    p.box(422, 76, "x", 5, w=120, style="focal")
+    p.text(180, 164, "p", 17, 700, mono=True)
+    p.text(180, 190, "the address", 13, 600, SOFT)
+    p.text(482, 164, "*p", 17, 700, mono=True)
+    p.text(482, 190, "the box itself", 13, 600, SOFT)
+    return p
+
+
+@picture("pointers/walk")
+def walk():
+    """int a[4] = {10, 20, 30, 40}; int *p = a;"""
+    p = Picture(224)
+    p.row(200, 104, [10, 20, 30, 40], name="a", w=92, h=62, focus=[0])
+    for i, name in enumerate(["p", "p + 1", "p + 2"]):
+        p.text(246 + i * 92, 44, name, 16, 700, mono=True)
+        p.arrow((246 + i * 92, 60), (246 + i * 92, 97), strong=i == 0)
+    p.text(384, 208, "+ 1 means one box", 13, 600, SOFT)
+    return p
+
+
+@picture("pointers/new-delete")
+def new_delete():
+    """int *p = new int(5); delete p;"""
+    p = Picture(236)
+    for i, (code, val, style) in enumerate([("int *p = new int(5);", 5, "focal"), ("*p = 9;", 9, "normal"), ("delete p;", "", "dashed")]):
+        x = 28 + i * 230
+        p.rect(x, 28, 204, 180, "quiet")
+        p.text(x + 102, 54, code, 14, 700, mono=True)
+        p.box(x + 18, 116, "p", "", w=54)
+        p.box(x + 124, 116, "", val, w=62, style=style)
+        p.arrow((x + 78, 147), (x + 117, 147), dashed=i == 2)
+        if i == 2:
+            p.text(x + 155, 147, "gone", 13, 600, SOFT)
+        if i < 2:
+            p.arrow((x + 208, 118), (x + 226, 118))
+    return p
+
+
+@picture("pointers/empty")
+def empty():
+    """int *p = nullptr; *p = 8;"""
+    p = Picture(170)
+    p.box(100, 66, "p", "nullptr", w=150)
+    p.arrow((258, 97), (372, 97), dashed=True)
+    p.rect(382, 66, 100, 62, "dashed")
+    p.text(432, 97, "no box", 14, 600, SOFT)
+    p.arrow((490, 97), (536, 97))
+    p.rect(546, 66, 100, 62, "ink")
+    p.text(596, 97, "crash", 16, 700, "#FFFFFF")
+    return p
+
+
 # ------------------------------------------------------------------------ run
 
 def check(path: Path) -> str:
