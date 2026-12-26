@@ -966,6 +966,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#words-and-ready-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words and ready functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1644,6 +1655,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#words-and-ready-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Words and ready functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1985,6 +2007,119 @@
 <div class="highlight"><pre><span></span><code>20 8 6
 </code></pre></div>
 <p><code>2.0</code> is still a <code>double</code>. The answer is 6.0, but <code>cout</code> prints <code>6</code>.</p>
+</details>
+<h2 id="words-and-ready-functions">Words and ready functions<a class="headerlink" href="#words-and-ready-functions" title="Permanent link">¶</a></h2>
+<p class="exam-line"><strong>Exam:</strong> The question may use these words from your slides.</p>
+
+<p>For <code>int add(int a, int b)</code> and the call <code>add(2, 3)</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Means</th>
+<th>Here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formal parameter</td>
+<td>the name in the function</td>
+<td><code>a</code> and <code>b</code></td>
+</tr>
+<tr>
+<td>Actual parameter</td>
+<td>the value you send</td>
+<td><code>2</code> and <code>3</code></td>
+</tr>
+<tr>
+<td>Prototype</td>
+<td>the first line, with <code>;</code>, above <code>main</code></td>
+<td><code>int add(int, int);</code></td>
+</tr>
+</tbody>
+</table>
+<p>You need a prototype when the function is written <strong>below</strong> <code>main</code>.</p>
+<p>Some functions are ready. Add <code>#include &lt;cmath&gt;</code>. They give a <code>double</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Value</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pow(2, 3)</code></td>
+<td>8</td>
+<td>2 x 2 x 2</td>
+</tr>
+<tr>
+<td><code>sqrt(16)</code></td>
+<td>4</td>
+<td>square root</td>
+</tr>
+<tr>
+<td><code>floor(2.7)</code></td>
+<td>2</td>
+<td>go down</td>
+</tr>
+<tr>
+<td><code>ceil(2.1)</code></td>
+<td>3</td>
+<td>go up</td>
+</tr>
+<tr>
+<td><code>floor(-2.1)</code></td>
+<td>-3</td>
+<td>down, so -3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quick check.</strong> What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">floor</span><span class="p">(</span><span class="mf">5.9</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ceil</span><span class="p">(</span><span class="mf">3.1</span><span class="p">);</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">pow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>10 9</code></li>
+<li><strong>B.</strong> <code>8 9</code></li>
+<li><strong>C.</strong> <code>9 6</code></li>
+<li><strong>D.</strong> <code>9 9</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>D.</strong> <code>9 9</code></p>
+<p><code>floor</code> goes down to 5. <code>ceil</code> goes up to 4. 5 + 4 = 9. And 3 x 3 = 9.</p>
+<ul>
+<li><strong>A:</strong> <code>floor(5.9)</code> is 5, not 6. It always goes down.</li>
+<li><strong>B:</strong> <code>ceil(3.1)</code> is 4, not 3. It always goes up.</li>
+<li><strong>C:</strong> <code>pow(3, 2)</code> is 3 x 3, not 3 x 2.</li>
+</ul>
+</details>
+<p><strong>Quick check.</strong> The function is below <code>main</code>. Which line is missing, so that it prints <code>8</code>?</p>
+<div class="highlight"><pre><span></span><code><span class="n">____</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">twice</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">twice</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>int twice(int);</code></li>
+<li><strong>B.</strong> <code>int twice(int)</code></li>
+<li><strong>C.</strong> <code>twice(int);</code></li>
+<li><strong>D.</strong> <code>void twice(int);</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>A.</strong> <code>int twice(int);</code></p>
+<p>A prototype is the first line of the function with a <code>;</code>. The name <code>n</code> is not needed.</p>
+<ul>
+<li><strong>B:</strong> The <code>;</code> is missing.</li>
+<li><strong>C:</strong> The return type is missing.</li>
+<li><strong>D:</strong> The function gives back an <code>int</code>, so <code>void</code> is wrong.</li>
+</ul>
 </details>
 <h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">¶</a></h2>
 <p>Go to <a href="../quiz/">Traps and Quiz</a>.</p>

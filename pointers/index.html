@@ -1344,6 +1344,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#small-rules-for-pointers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Small rules for pointers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1666,6 +1677,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#small-rules-for-pointers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Small rules for pointers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1797,13 +1819,18 @@
 <ol>
 <li><strong>Predict</strong> the output. Write it on paper.</li>
 <li><strong>Run</strong> it with <span class="keys"><kbd class="key-f5">F5</kbd></span>. Were you right? Take 1 point.</li>
-<li><strong>Watch</strong> it: put a red dot on line 9. Press <span class="keys"><kbd class="key-f5">F5</kbd></span>, then <span class="keys"><kbd class="key-f10">F10</kbd></span> again and again. Look at <code>x</code> and <code>p</code> on the left.</li>
+<li><strong>Watch</strong> it: put a red dot on line 9. Press <span class="keys"><kbd class="key-f5">F5</kbd></span>, then <span class="keys"><kbd class="key-f10">F10</kbd></span> again and again. Look at <code>x</code> and <code>p</code> (click the small arrow to see <code>*p</code>) on the left.</li>
 </ol>
 <details class="example">
 <summary>Show the real output</summary>
 <div class="highlight"><pre><span></span><code>7 7 20
 </code></pre></div>
 <p><code>*p</code> and <code>x</code> are the same box. If one changes, the other one does too.</p>
+<p></p><figure class="lab-media">
+  <video class="lab-video" controls="" muted="" playsinline="" preload="metadata" poster="../assets/pointers/address-poster.png" aria-label="Video: change one, and both change">
+    <source src="../assets/pointers/address.mp4" type="video/mp4">
+  </video>
+</figure><p></p>
 </details>
 <div class="admonition try-it">
 <p class="admonition-title">Change and observe</p>
@@ -2216,6 +2243,76 @@
 <li><strong>B:</strong> 5 is the old value of <code>p[1]</code>.</li>
 <li><strong>C:</strong> 9 is 4 + 5. Box 2 has 6.</li>
 <li><strong>D:</strong> 11 is 5 + 6. Box 0 has 4.</li>
+</ul>
+</details>
+<h2 id="small-rules-for-pointers">Small rules for pointers<a class="headerlink" href="#small-rules-for-pointers" title="Permanent link">¶</a></h2>
+<p class="exam-line"><strong>Exam:</strong> "What is the type of <code>q</code>?"</p>
+
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int *p, q;</code></td>
+<td>Only <code>p</code> is a pointer. <code>q</code> is a normal <code>int</code>.</td>
+</tr>
+<tr>
+<td><code>p == q</code></td>
+<td>Is it the same <strong>box</strong>?</td>
+</tr>
+<tr>
+<td><code>*p == *q</code></td>
+<td>Is it the same <strong>value</strong>?</td>
+</tr>
+<tr>
+<td><code>p + 1</code></td>
+<td>One box, not one byte. An <code>int</code> has 4 bytes, a <code>double</code> has 8.</td>
+</tr>
+</tbody>
+</table>
+<p><code>new</code> without <code>delete</code> is a <strong>memory leak</strong>: the box is lost, but still used up.</p>
+<p><strong>Quick check.</strong> What is the data type of <code>q</code>?</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>int*</code></li>
+<li><strong>B.</strong> <code>char</code></li>
+<li><strong>C.</strong> <code>double</code></li>
+<li><strong>D.</strong> <code>int</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>D.</strong> <code>int</code></p>
+<p>The <code>*</code> belongs to <code>p</code> only. For two pointers, write <code>int *p, *q;</code>.</p>
+<ul>
+<li><strong>A:</strong> Only <code>p</code> has a <code>*</code>. Each pointer needs its own <code>*</code>.</li>
+<li><strong>B:</strong> The line starts with <code>int</code>, not <code>char</code>.</li>
+<li><strong>C:</strong> The line starts with <code>int</code>, not <code>double</code>.</li>
+</ul>
+</details>
+<p><strong>Quick check.</strong> What does it print? Remember: true is 1 and false is 0.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">;</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">q</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">*</span><span class="n">q</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>1 1</code></li>
+<li><strong>B.</strong> <code>0 1</code></li>
+<li><strong>C.</strong> <code>1 0</code></li>
+<li><strong>D.</strong> <code>0 0</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>B.</strong> <code>0 1</code></p>
+<p><code>p</code> and <code>q</code> point to two different boxes, so 0. Both boxes have 5 inside, so 1.</p>
+<ul>
+<li><strong>A:</strong> The values are equal, but <code>a</code> and <code>b</code> are two boxes.</li>
+<li><strong>C:</strong> This is the other way: <code>p == q</code> asks about the box.</li>
+<li><strong>D:</strong> <code>*p</code> is 5 and <code>*q</code> is 5, so the second test is true.</li>
 </ul>
 </details>
 <h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">¶</a></h2>

@@ -1209,6 +1209,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#small-rules-for-arrays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Small rules for arrays
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1622,6 +1633,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#small-rules-for-arrays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Small rules for arrays
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#next-step" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1939,6 +1961,94 @@ HeLlo
 <div class="highlight"><pre><span></span><code>3 12
 </code></pre></div>
 <p>The last column is left out: 1 + 2, then + 4 + 5.</p>
+</details>
+<h2 id="small-rules-for-arrays">Small rules for arrays<a class="headerlink" href="#small-rules-for-arrays" title="Permanent link">¶</a></h2>
+<p class="exam-line"><strong>Exam:</strong> "Which line is wrong?"</p>
+
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b = a;</code></td>
+<td>Does not compile. Copy box by box, with a loop.</td>
+</tr>
+<tr>
+<td><code>int a[] = {5, 6, 7};</code></td>
+<td>C++ counts for you: 3 boxes.</td>
+</tr>
+<tr>
+<td><code>void f(const int a[])</code></td>
+<td><code>f</code> can read the array, but not change it.</td>
+</tr>
+<tr>
+<td><code>void f(int m[][3])</code></td>
+<td>A grid needs its number of columns.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Search</strong> means: look at box 0, then 1, then 2. Stop when you find it.</p>
+<p><strong>Quick check.</strong> Which line is wrong?</p>
+<div class="highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span>
+<span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+</code></pre></div></td></tr></tbody></table></div>
+<ul>
+<li><strong>A.</strong> Line 1</li>
+<li><strong>B.</strong> Line 2</li>
+<li><strong>C.</strong> Line 3</li>
+<li><strong>D.</strong> Line 4</li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>C.</strong> Line 3</p>
+<p>You cannot copy an array with <code>=</code>. Use a loop: <code>b[i] = a[i];</code></p>
+<ul>
+<li><strong>A:</strong> 3 boxes and 3 values. This is fine.</li>
+<li><strong>B:</strong> An array can be made with no values. Fill it before you read it.</li>
+<li><strong>D:</strong> <code>b[0]</code> and <code>a[2]</code> are real boxes.</li>
+</ul>
+<p>Fixed code:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">[</span><span class="mi">3</span><span class="p">];</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
+</code></pre></div>
+</details>
+<p><strong>Quick check.</strong> What does it print?</p>
+<div class="highlight"><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">};</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">place</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">place</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">place</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li><strong>A.</strong> <code>9</code></li>
+<li><strong>B.</strong> <code>1</code></li>
+<li><strong>C.</strong> <code>2</code></li>
+<li><strong>D.</strong> <code>3</code></li>
+</ul>
+<details class="success">
+<summary>Show the answer</summary>
+<p><strong>B.</strong> <code>1</code></p>
+<p>The first 9 is in box 1. Then <code>break</code> stops the search.</p>
+<ul>
+<li><strong>A:</strong> 9 is the value. The code saves the box number.</li>
+<li><strong>C:</strong> It is the second box, but we count from 0.</li>
+<li><strong>D:</strong> Without <code>break</code> it would be 3. The search stops at the first 9.</li>
+</ul>
 </details>
 <h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">¶</a></h2>
 <p>Go to <a href="../quiz/">Traps and Quiz</a>.</p>
