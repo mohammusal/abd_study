@@ -10,7 +10,7 @@
         <link rel="canonical" href="https://mohammusal.github.io/abd_study/functions/names-defaults/">
       
       
-        <link rel="prev" href="../">
+        <link rel="prev" href="../build/">
       
       
         <link rel="next" href="../quiz/">
@@ -881,6 +881,34 @@
     
   
     Call, Copy or Original
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build: Shop Bill
   
 
     
@@ -1848,6 +1876,99 @@
 </code></pre></div>
 <p><code>show()</code> makes its own <code>x</code> each time: 5, then 6. The <code>x++</code> in <code>main</code> uses the <code>x</code> at the top: 1, then 2.</p>
 </details>
+<details class="example">
+<summary>Watch how it works</summary>
+<p></p><figure class="lab-media">
+  <video class="lab-video" controls="" muted="" playsinline="" preload="metadata" poster="../../assets/functions/how-04-scope-poster.png" aria-label="Video: how 04_scope works, one line at a time">
+    <source src="../../assets/functions/how-04-scope.mp4" type="video/mp4">
+  </video>
+</figure><p></p>
+<p>The same steps in a table. Each row shows the boxes <strong>after</strong> that line.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>x at the top</th>
+<th>x in show</th>
+<th>Prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>1</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>1</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>1</td>
+<td>6</td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>2</td>
+<td></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>18</td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>2</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>2</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>2</td>
+<td>6</td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>2</td>
+<td></td>
+<td><code>2</code></td>
+</tr>
+</tbody>
+</table>
+</details>
 <div class="admonition try-it">
 <p class="admonition-title">Change and observe</p>
 <p><strong>Change 1.</strong> Make <code>int x = 5;</code> into <code>x = 5;</code></p>
@@ -2046,6 +2167,101 @@
 </code></pre></div>
 <p>4 x 5 = 20. Then <code>h</code> is missing, so it is 2: 4 x 2 = 8. <code>1.5</code> is a <code>double</code>, so the second function runs.</p>
 </details>
+<details class="example">
+<summary>Watch how it works</summary>
+<p></p><figure class="lab-media">
+  <video class="lab-video" controls="" muted="" playsinline="" preload="metadata" poster="../../assets/functions/how-05-default-poster.png" aria-label="Video: how 05_default works, one line at a time">
+    <source src="../../assets/functions/how-05-default.mp4" type="video/mp4">
+  </video>
+</figure><p></p>
+<p>The same steps in a table. Each row shows the boxes <strong>after</strong> that line.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th><code>w</code></th>
+<th><code>h</code></th>
+<th><code>r</code></th>
+<th>Comes back</th>
+<th>Prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>4</td>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td></td>
+<td></td>
+<td></td>
+<td>20</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>20</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>4</td>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td></td>
+<td></td>
+<td></td>
+<td>8</td>
+<td></td>
+</tr>
+<tr>
+<td>16</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>8</code></td>
+</tr>
+<tr>
+<td>17</td>
+<td></td>
+<td></td>
+<td>1.5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td></td>
+<td></td>
+<td></td>
+<td>4.5</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>4.5</code></td>
+</tr>
+</tbody>
+</table>
+</details>
 <div class="admonition try-it">
 <p class="admonition-title">Change and observe</p>
 <p><strong>Change 1.</strong> Make <code>h = 2</code> into <code>h = 10</code></p>
@@ -2216,7 +2432,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer">
         
           
-          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Call, Copy or Original">
+          <a href="../build/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Build: Shop Bill">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
@@ -2226,7 +2442,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Call, Copy or Original
+                Build: Shop Bill
               </div>
             </div>
           </a>

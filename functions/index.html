@@ -13,7 +13,7 @@
         <link rel="prev" href="../loops/quiz/">
       
       
-        <link rel="next" href="names-defaults/">
+        <link rel="next" href="build/">
       
       
         
@@ -981,6 +981,34 @@
   
   
     <li class="md-nav__item">
+      <a href="build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build: Shop Bill
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="names-defaults/" class="md-nav__link">
         
   
@@ -1765,6 +1793,151 @@
 </code></pre></div>
 <p>The first call gives 5, and <code>x</code> keeps it. The next call uses that 5: 5 + 4 = 9. The last one is 9 + 9.</p>
 </details>
+<details class="example">
+<summary>Watch how it works</summary>
+<p></p><figure class="lab-media">
+  <video class="lab-video" controls="" muted="" playsinline="" preload="metadata" poster="../assets/functions/how-01-call-poster.png" aria-label="Video: how 01_call works, one line at a time">
+    <source src="../assets/functions/how-01-call.mp4" type="video/mp4">
+  </video>
+</figure><p></p>
+<p>The same steps in a table. Each row shows the boxes <strong>after</strong> that line.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th><code>a</code></th>
+<th><code>b</code></th>
+<th><code>sum</code></th>
+<th><code>x</code></th>
+<th><code>y</code></th>
+<th>Comes back</th>
+<th>Prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>2</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td></td>
+<td></td>
+<td></td>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>5</td>
+<td>4</td>
+<td></td>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>5</td>
+<td>4</td>
+<td>9</td>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td></td>
+<td></td>
+<td></td>
+<td>5</td>
+<td></td>
+<td>9</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td></td>
+<td></td>
+<td></td>
+<td>5</td>
+<td>9</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>9</td>
+<td>9</td>
+<td></td>
+<td>5</td>
+<td>9</td>
+<td></td>
+<td><code>5 9</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>9</td>
+<td>9</td>
+<td>18</td>
+<td>5</td>
+<td>9</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td></td>
+<td></td>
+<td></td>
+<td>5</td>
+<td>9</td>
+<td>18</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td></td>
+<td></td>
+<td></td>
+<td>5</td>
+<td>9</td>
+<td></td>
+<td><code>18</code></td>
+</tr>
+</tbody>
+</table>
+</details>
 <div class="admonition try-it">
 <p class="admonition-title">Change and observe</p>
 <p><strong>Change 1.</strong> Make <code>add(x, 4)</code> into <code>add(x, x)</code></p>
@@ -1926,11 +2099,63 @@
 main 5
 </code></pre></div>
 <p>The function changes its own copy. The box in <code>main</code> is still 5.</p>
+</details>
+<details class="example">
+<summary>Watch how it works</summary>
 <p></p><figure class="lab-media">
-  <video class="lab-video" controls="" muted="" playsinline="" preload="metadata" poster="../assets/functions/copy-poster.png" aria-label="Video: only the copy changes">
-    <source src="../assets/functions/copy.mp4" type="video/mp4">
+  <video class="lab-video" controls="" muted="" playsinline="" preload="metadata" poster="../assets/functions/how-02-copy-poster.png" aria-label="Video: how 02_copy works, one line at a time">
+    <source src="../assets/functions/how-02-copy.mp4" type="video/mp4">
   </video>
 </figure><p></p>
+<p>The same steps in a table. Each row shows the boxes <strong>after</strong> that line.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>n in main</th>
+<th>n in addTen</th>
+<th>Prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>5</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>5</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>5</td>
+<td>15</td>
+<td><code>in 15</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>5</td>
+<td></td>
+<td><code>main 5</code></td>
+</tr>
+</tbody>
+</table>
 </details>
 <div class="admonition try-it">
 <p class="admonition-title">Change and observe</p>
@@ -2027,6 +2252,93 @@ main 20
 </code></pre></div>
 <p><code>a</code> is another name for <code>x</code>, and <code>b</code> is another name for <code>y</code>. <code>keep</code> saves the 3 before it is lost.</p>
 </details>
+<details class="example">
+<summary>Watch how it works</summary>
+<p></p><figure class="lab-media">
+  <video class="lab-video" controls="" muted="" playsinline="" preload="metadata" poster="../assets/functions/how-03-reference-poster.png" aria-label="Video: how 03_reference works, one line at a time">
+    <source src="../assets/functions/how-03-reference.mp4" type="video/mp4">
+  </video>
+</figure><p></p>
+<p>The same steps in a table. Each row shows the boxes <strong>after</strong> that line.</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th><code>x</code></th>
+<th><code>y</code></th>
+<th><code>a</code></th>
+<th><code>b</code></th>
+<th><code>keep</code></th>
+<th>Prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13</td>
+<td>3</td>
+<td>8</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>3</td>
+<td>8</td>
+<td>3</td>
+<td>8</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>3</td>
+<td>8</td>
+<td>3</td>
+<td>8</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+<td>8</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>8</td>
+<td>3</td>
+<td>8</td>
+<td>3</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>8</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>8</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>8 3</code></td>
+</tr>
+</tbody>
+</table>
+</details>
 <div class="admonition try-it">
 <p class="admonition-title">Change and observe</p>
 <p><strong>Change 1.</strong> Make <code>int &amp;b)</code> into <code>int b)</code></p>
@@ -2075,7 +2387,7 @@ main 20
 </ul>
 </details>
 <h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">¶</a></h2>
-<p>Go to <a href="names-defaults/">Names and Defaults</a>.</p>
+<p>Use your functions: <a href="build/">build a shop bill</a>.</p>
 
 
 
@@ -2128,13 +2440,13 @@ main 20
         
         
           
-          <a href="names-defaults/" class="md-footer__link md-footer__link--next" aria-label="Next: Names and Defaults">
+          <a href="build/" class="md-footer__link md-footer__link--next" aria-label="Next: Build: Shop Bill">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Names and Defaults
+                Build: Shop Bill
               </div>
             </div>
             <div class="md-footer__button md-icon">
