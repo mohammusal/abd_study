@@ -36,6 +36,11 @@ It prints `1 15`. Books call the top one **global** and the inside one **local**
 
 --8<-- "_bank/lab-04-scope-functions.md"
 
+!!! tip "Extra { } inside a function"
+    An `int x` inside `{ }` is a new box. It is gone after the `}`. With no `int`, you use the box outside.
+
+--8<-- "_bank/functions-block-1.md"
+
 ## Default values
 
 <p class="exam-line"><strong>Exam:</strong> A call has fewer inputs than the function.</p>

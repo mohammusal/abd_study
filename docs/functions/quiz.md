@@ -23,7 +23,9 @@ Read this before the quiz.
 | **Inside First** | In `f(g(3))`, `g` runs first. |
 
 !!! warning "A strange one: `x + fun(++x)`"
-    C++ does not say which side goes first. Two computers can print two answers. If you see it in class, ask your teacher which answer is wanted.
+    C++ does not say which side goes first. Two computers can print two answers. Do not write code like this.
+
+    In your slides, `fun` stops and gives back `x` when `x > 4`. There, `++x` goes first. So `fun(1)` is 2 + 3 + 4 + 5 + 5 = **19**. With `x + fun(x + 1)` it is always 15.
 
 ## Quiz
 
