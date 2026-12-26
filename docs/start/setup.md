@@ -49,6 +49,14 @@ You need three things:
 
 ## 2. Get the lab files
 
+<figure class="lab-media">
+  <video class="lab-video" controls muted playsinline preload="metadata"
+         poster="../../assets/start/clone-poster.png"
+         aria-label="Video: make a folder, copy the lab files with git clone, and open them in VS Code">
+    <source src="../../assets/start/clone.mp4" type="video/mp4">
+  </video>
+</figure>
+
 In PowerShell, type these lines one by one:
 
 ```powershell
@@ -96,7 +104,7 @@ An **extension** adds something new to VS Code.
 
 1. On the left, open `01_loops`, then `01_while.cpp`.
 2. Press ++f5++. It asks about trust? Click **Trust Folder & Continue**.
-3. Wait. The first time is slow. It can take one minute.
+3. Wait. The first time is slow. It can take two minutes.
 
 !!! success "Check"
     At the bottom, in **Terminal**, look under the long blue text. You see `1 3 5 end 7`.
