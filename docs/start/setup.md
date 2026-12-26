@@ -44,12 +44,16 @@ You need three things:
 In PowerShell, type these lines one by one:
 
 ```powershell
-cd ~\Documents
+mkdir C:\cpp
+cd C:\cpp
 git clone https://github.com/mohammusal/abd_study.git
 code abd_study\labs
 ```
 
-VS Code opens the `labs` folder. If it asks "Do you trust the authors?", click **Yes**.
+VS Code opens the `labs` folder.
+
+- It asks you to sign in? Click **Continue without Signing In**.
+- It asks if you trust the authors? Click the button that says **Trust** or **Yes**.
 
 !!! success "Check"
     On the left you see the folder `01_loops`.
@@ -58,14 +62,16 @@ VS Code opens the `labs` folder. If it asks "Do you trust the authors?", click *
     1. Open [the project page](https://github.com/mohammusal/abd_study).
     2. Click the green **Code** button. Click **Download ZIP**.
     3. Right-click the ZIP file. Click **Extract All**.
-    4. In VS Code, click **File**, then **Open Folder**. Choose the `labs` folder inside.
+    4. Move the new folder to `C:\cpp`.
+    5. In VS Code, click **File**, then **Open Folder**. Choose the `labs` folder inside.
 
 ## 3. Add the C++ extension
 
 An **extension** adds something new to VS Code.
 
-1. VS Code asks to install the recommended extension. Click **Install**.
-2. No question? Press ++ctrl+shift+x++. Type `C/C++`. Install the one from **Microsoft**.
+1. Press ++ctrl+shift+x++. Type `C/C++`.
+2. Find the one named **C/C++** from **Microsoft**. Click **Install**.
+3. VS Code also offers an "Extension Pack"? You do not need it. Close the message.
 
 !!! success "Check"
     The button now says **Uninstall** or shows a small wheel.
@@ -73,10 +79,13 @@ An **extension** adds something new to VS Code.
 ## 4. Run your first program
 
 1. On the left, open `01_loops`, then `01_while.cpp`.
-2. Press ++f5++.
+2. Press ++f5++. It asks about trust? Click **Trust Folder & Continue**.
+3. Wait. The first time is slow. It can take one minute.
 
 !!! success "Check"
-    At the bottom, in **Terminal**, you see `1 3 5 end 7`.
+    At the bottom, in **Terminal**, look under the long blue text. You see `1 3 5 end 7`.
+
+The blue text is from VS Code. It is not your program. You can ignore it.
 
 ## 5. Watch it step by step
 
@@ -98,7 +107,7 @@ This is the same as your trace table. The computer fills it in for you.
 New topics come later. To get them, open PowerShell:
 
 ```powershell
-cd ~\Documents\abd_study
+cd C:\cpp\abd_study
 git pull
 ```
 
