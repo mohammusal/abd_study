@@ -45,7 +45,7 @@ def main_text(md: str) -> tuple[str, str]:
 
 def words(text: str) -> list[str]:
     text = re.sub(r"`[^`]*`", " code ", text)
-    text = re.sub(r"\+\+[^+]+(\+[^+]+)*\+\+", " key ", text)
+    text = re.sub(r"\+\+[a-z0-9]+(\+[a-z0-9]+)*\+\+", " key ", text)
     return re.findall(r"[A-Za-z][A-Za-z'-]*", text)
 
 
@@ -73,7 +73,8 @@ def main() -> int:
         long_page = "# Loop\n\n" + "A loop repeats code. " * 200
         long_sentence = "# Loop\n\n" + "a loop is a thing that " * 6 + "stops."
         tricky = "Look at `<` here.\n\n" + "A loop repeats code. " * 200 + "\n\n<p>End.</p>"
-        ok = problems("t", tricky) and not problems("s", short) and problems("l", long_page) and problems("x", long_sentence)
+        plus = "Install g++ now.\n\n" + "A loop repeats code. " * 200 + "\n\nPress ++f5++ now."
+        ok = problems("p", plus) and problems("t", tricky) and not problems("s", short) and problems("l", long_page) and problems("x", long_sentence)
         print("selftest passed" if ok else "selftest FAILED")
         return 0 if ok else 1
     bad = []
