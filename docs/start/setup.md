@@ -12,6 +12,14 @@ You need three things:
 
 ## 1. Install the tools
 
+<figure class="lab-media">
+  <video class="lab-video" controls muted playsinline preload="metadata"
+         poster="../../assets/start/install-poster.png"
+         aria-label="Video: install the two tools in PowerShell, then check the three version numbers">
+    <source src="../../assets/start/install.mp4" type="video/mp4">
+  </video>
+</figure>
+
 1. Press the ++win++ key. Type `powershell`. Press ++enter++. A dark window opens.
 2. Copy this line. Paste it with ++ctrl+v++. Press ++enter++.
 
@@ -77,6 +85,14 @@ An **extension** adds something new to VS Code.
     The button now says **Uninstall** or shows a small wheel.
 
 ## 4. Run your first program
+
+<figure class="lab-media">
+  <video class="lab-video" controls muted playsinline preload="metadata"
+         poster="../../assets/start/run-poster.png"
+         aria-label="Video: open 01_while.cpp, press F5, and find the output under the blue text">
+    <source src="../../assets/start/run.mp4" type="video/mp4">
+  </video>
+</figure>
 
 1. On the left, open `01_loops`, then `01_while.cpp`.
 2. Press ++f5++. It asks about trust? Click **Trust Folder & Continue**.
